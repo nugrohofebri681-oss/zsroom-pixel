@@ -1,0 +1,22 @@
+// plays the whole story through the real UI: clicks on the canvas, dialogue, choices
+const { chromium, devices } = require('playwright'); const mode = process.argv[2], part = process.argv[3] || 'all';
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const o = { desk: { viewport: { width: 960, height: 540 } }, port: { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }, land: { viewport: { width: 780, height: 360 }, hasTouch: true, isMobile: true } }[mode];
+  const p = await (await b.newContext(o)).newPage(), er = []; p.on('pageerror', e => er.push(e.stack)); p.on('console', m => m.type() === 'error' && er.push(m.text()));
+  const shot = n => p.screenshot({ path: `/home/user/zsroom-pixel/out/p_${mode}${part === 'all' ? '' : part}_${n}.png` }), T0 = Date.now(), log = (...a) => console.log(mode, ((Date.now() - T0) / 1000).toFixed(1), ...a);
+  if (part === 'b') await p.addInitScript(() => { if (!localStorage.getItem('zsroom-pixel-v1')) localStorage.setItem('zsroom-pixel-v1', JSON.stringify({ step: 2, done: { baju: 1, dandan: 1, oyen: 1, teh: 1 }, outfit: 'maroon', hour: 18.35, lamps: false })); }); await p.goto('http://localhost:8123/'); await p.waitForSelector('#start', { state: 'visible', timeout: 40000 }); await shot('0title'); await p.click(part === 'b' ? '#cont' : '#start');
+  const st = () => p.evaluate(() => ({ s: __zs.G.step, busy: __zs.G.busy, d: Object.keys(__zs.G.done).join(), talk: !document.getElementById('talk').hidden, panel: !document.getElementById('panel').hidden }));
+  const pump = async (tag, until) => { const seen = {}; for (let i = 0; i < 400; i++) { const s = await st(); if (until(s)) return s; const k = s.panel ? 'panel' : s.talk ? 'talk' : ''; if (k && !seen[k]) { seen[k] = 1; await p.waitForTimeout(k === 'panel' ? 900 : 350); await shot(tag + '_' + k); }
+      await p.evaluate(() => { const q = s => [...document.querySelectorAll(s)].filter(e => e.offsetParent); const a = q('#opts button')[0] || q('.rep button')[0] || q('.fits button')[1] || q('.paper .main,.card .main')[0]; if (a) a.click(); else if (!document.getElementById('talk').hidden) document.getElementById('talk').click(); }); await p.waitForTimeout(90); } throw new Error('stuck ' + tag + JSON.stringify(await st())); };
+  const hit = async id => { await p.waitForTimeout(700); const q = await p.evaluate(id => { const z = __zs, s = id === 'oyen' ? { r: [z.oyen.x - 4, z.oyen.y - 12, z.oyen.x + 4, z.oyen.y - 4] } : z.SPOT.find(s => s.id === id), R = z.R, c = document.getElementById('cv').getBoundingClientRect(), k = R.scale * c.width / document.getElementById('cv').width; return [(((s.r[0] + s.r[2]) / 2 + 20) * 2 - z.G.cam[0]) * k, (((id === 'table' ? 136 : (s.r[1] + s.r[3]) / 2) + 122) * 2 - z.G.cam[1]) * k, c.width, c.height]; }, id);
+    if (q[0] < 5 || q[0] > q[2] - 5 || q[1] < 60 || q[1] > q[3] - 5) { log(id, 'off screen, walking via story call'); await p.evaluate(id => { __zs.use(id === 'oyen' ? { oyen: true } : __zs.SPOT.find(s => s.id === id)); }, id); } else await (o.hasTouch ? p.touchscreen.tap(q[0], q[1]) : p.mouse.click(q[0], q[1])); };
+  try {
+    if (part !== 'b') { await pump('1wake', s => s.s === 1 && !s.busy); await shot('1room'); log('intro ok');
+    for (const [id, k] of [['ward', 'baju'], ['vanity', 'dandan'], ['oyen', 'oyen'], ['table', 'teh']]) { await hit(id); await pump('2' + k, s => s.d.includes(k) && !s.busy); log(id, 'ok'); }
+    await pump('3dusk', s => s.s === 2 && !s.busy && !s.talk); await p.waitForTimeout(500); await pump('3dusk', s => !s.busy); }
+    if (part === 'a') throw new Error('part a finished normally'); await p.waitForTimeout(800); await hit('lamp'); await pump('4lamp', s => s.s === 3 && !s.busy); await p.waitForTimeout(1200); await pump('4knock', s => !s.busy && !s.talk); log('knock ok');
+    await hit('door'); await pump('5door', s => s.s === 4 && !s.busy); log('door ok'); await hit('table'); await p.waitForTimeout(3500); await pump('6tea', s => s.s === 5 && !s.busy); await p.waitForTimeout(1500); await shot('7end'); log('END', JSON.stringify(await st()));
+  } catch (e) { log('FAIL', e.message); await shot('fail'); }
+  const f = await p.evaluate(() => new Promise(r => { let n = 0, t = performance.now(); const g = () => { if (++n === 30) r(30000 / (performance.now() - t)); else requestAnimationFrame(g); }; g(); })); log('errors', JSON.stringify(er), 'fps(software GPU)', f.toFixed(1)); await b.close();
+})();

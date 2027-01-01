@@ -1,0 +1,8 @@
+t=open('_game_tpl.js').read();assert t.count('@@EXPLORE@@')==1
+t=t.replace('@@EXPLORE@@\n',open('_explore.js').read()+open('_luar.js').read()+open('_kota.js').read()+open('_toko.js').read()+open('_kampus.js').read()+open('_pantai.js').read()+open('_masjid.js').read()).replace('@@MAPS@@\n',open('_maps.js').read())
+for k in('utama','mart','mentai','mixue','studio','kampus','pantai','semadu','islamic','masjid','kelas','perpus','seminar'): t=t.replace('@@W'+k.upper()+'@@',open('_wall_'+k+'.json').read())
+def rep(a,b):
+    global t
+    assert t.count(a)==1,(t.count(a),a[:60]);t=t.replace(a,b)
+rep("if (febri.follow && !febri.moving &&","if (febri.follow && !febri.hold && !febri.moving &&")
+open('../site/game.js','w').write(t)
