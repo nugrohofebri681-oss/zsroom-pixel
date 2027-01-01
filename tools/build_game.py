@@ -1,5 +1,5 @@
 t=open('_game_tpl.js').read();assert t.count('@@EXPLORE@@')==1
-t=t.replace('@@EXPLORE@@\n',open('_explore.js').read()+open('_luar.js').read()+open('_belanja.js').read().replace('@@PRODUK@@',open('_produk.json').read())+open('_kota.js').read()+open('_toko.js').read()+open('_kampus.js').read()+open('_pantai.js').read()+open('_masjid.js').read()+open('_duo.js').read()).replace('@@MAPS@@\n',open('_maps.js').read())
+t=t.replace('@@EXPLORE@@\n',open('_explore.js').read()+open('_luar.js').read()+open('_belanja.js').read().replace('@@PRODUK@@',open('_produk.json').read())+open('_kota.js').read()+open('_toko.js').read()+open('_kampus.js').read()+open('_pantai.js').read()+open('_masjid.js').read()+open('_duo.js').read().replace('/*@@LAGI@@*/',open('_lagi.js').read())+open('_ramai.js').read()).replace('@@MAPS@@\n',open('_maps.js').read())
 for k in('utama','mart','mentai','mixue','studio','kampus','pantai','semadu','islamic','masjid','kelas','perpus','seminar'): t=t.replace('@@W'+k.upper()+'@@',open('_wall_'+k+'.json').read())
 def rep(a,b):
     global t

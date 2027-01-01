@@ -19,6 +19,7 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
 - `site/` : gamenya, siap dijalankan. `art/` gambar hasil bake, `surat/` halaman dan video di dalam laptop Zila.
 - `tools/_*.js` : sumber kode game. Digabung jadi `site/game.js`, jadi jangan edit `game.js` langsung.
   `_belanja.js` = katalog belanja (nama, harga, komentar tiap barang), `_duo.js` = percakapan kalau Febri lagi ada.
+  `_lagi.js` = tambahan percakapan tiap benda dan orang (berdua / sendirian), `_ramai.js` = gelembung celetukan dan kegiatan kamar (Oyen, cermin, kasur, rias).
 - `tools/*.py` : pelukis peta, orang, dan barang.
   `produk.py` = gambar semua barang di katalog.
 - `site/render.js`, `site/talks.js`, `site/pc.js` : diedit langsung.

@@ -232,13 +232,13 @@ async function menu(title, items, last = 'Udahan') {
   const d = el('div', 'card menu'), g = el('div', 'pilih'); d.append(el('h2', '', title), g); [...items, last].forEach((t, i) => { const b = el('button', i === items.length ? 'akhir' : '', t); b.onclick = () => { audio.chime(); closeP?.(i === items.length ? -1 : i); }; g.append(b); }); const p = panel(d, 'low'); g.firstChild.focus({ preventScroll: true }); const r = await p; G.busy = true; return r ?? -1;
 }
 async function wardrobe() {
-  const d = el('div', 'card'), g = el('div', 'fits'); d.append(el('h2', '', 'Lemari Zila'), g); for (const k in OUTFITS) { const b = el('button', zila.outfit === k ? 'sel' : ''), c = el('canvas'); c.width = 112; c.height = 156; const i = images[k]; i && c.getContext('2d').drawImage(i, 8 * 112, 0, 112, 156, 0, 0, 112, 156); b.append(c, el('span', '', OUTFITS[k])); b.onclick = () => { closeP(k); }; g.append(b); } d.append(closer()); const k = await panel(d, 'dim'); G.busy = true; if (!k) return; audio.chime(); zila.outfit = k; burst(zila.x, zila.y, 14, 1); store(); return k;
+  const d = el('div', 'card'), g = el('div', 'fits'); d.append(el('h2', '', 'Lemari Zila'), g); for (const k in OUTFITS) { const b = el('button', zila.outfit === k ? 'sel' : ''), c = el('canvas'); c.width = 112; c.height = 156; const i = images[k]; i && c.getContext('2d').drawImage(i, 8 * 112, 0, 112, 156, 0, 0, 112, 156); b.append(c, el('span', '', OUTFITS[k])); b.onclick = () => { closeP(k); }; g.append(b); } d.append(closer()); const k = await panel(d, 'dim'); G.busy = true; if (!k) return; audio.chime(); zila.outfit = k; burst(zila.x, zila.y, 14, 1); store(); sesudahBaju(k); return k;
 }
 async function laptop() {
   const pc = PC.build({ el, icons: images.icons, view: images.view, clock: $('clk').textContent, toast, blip: () => audio.blip(), hush: v => audio.hush(v), seen: n => G.seen[n], see: n => { G.seen[n] = 1; store(); }, close: () => closeP?.() }); const p = panel(pc, 'dim full'); escape = pc.escape; await p; escape = null; pc.end(); G.busy = true;
 }
 const MEM = [['Sabang', 'Yang airnya kena cahaya itu. Sekarang kalau aku bilang "yang waktu itu", kamu tau yang mana.', 318, 80], ['Kita', 'Difotoin orang lewat. Kamu kedip, aku ketawa. Tetep dipajang.', 333, 82], ['Bromo', 'Dinginnya ga sopan. Tapi sunrise-nya bagus kali.', 317, 63], ['Es krim', 'Katanya cuma mau satu. Terus punyaku juga diabisin.', 332, 65], ['Jogja', 'Jalan pelan-pelan, ga ada yang dikejar.', 324, 46]];
-async function memories() { const d = el('div', 'card'), g = el('div', 'mems'); d.append(el('h2', '', 'Dinding kenangan'), g); MEM.forEach(([n, t, x, z]) => { const f = el('figure'), c = el('canvas'); c.width = 22; c.height = 20; images.room && c.getContext('2d').drawImage(images.room, (x + 21) * 2, Math.round((2.2 - z - 13 + 122) * 2), 22, 20, 0, 0, 22, 20); f.append(c, el('b', '', n), el('figcaption', '', t)); g.append(f); }); d.append(closer()); await panel(d, 'dim'); }
+async function memories() { const d = el('div', 'card'), g = el('div', 'mems'); d.append(el('h2', '', 'Dinding kenangan'), g); MEM.forEach(([n, t, x, z], i) => { const f = el('figure'), c = el('canvas'); c.width = 22; c.height = 20; images.room && c.getContext('2d').drawImage(images.room, (x + 21) * 2, Math.round((2.2 - z - 13 + 122) * 2), 22, 20, 0, 0, 22, 20); f.append(c, el('b', '', n), el('figcaption', '', t)); if (withF()) f.append(el('p', 'kf', 'Febri: ' + CAPSI[i][0])); else if (!febri.vis) f.append(el('p', 'kz', CAPSI[i][1])); g.append(f); }); d.append(closer()); await panel(d, 'dim'); }
 /* ---------- effects ---------- */
 function burst(x, y, n, k) { for (let i = 0; i < n; i++) G.parts.push({ x: x + (Math.random() - .5) * 26, y: y - 20 - Math.random() * 36, vx: (Math.random() - .5) * 14, vy: -12 - Math.random() * 16, life: 1 + Math.random() * .8, t: 0, k, s: k === 1 ? 16 : 6, c: k === 1 ? [1.5, .25, .45, 1] : [1.6, 1.1, .4, 1] }); }
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2800); }
@@ -291,34 +291,9 @@ async function febriMenu() {
 function rise() { const [p, q] = G.out || [[374, 178], [226, 178]], [a, b] = near(...p), [c, d] = near(...q); G.out = null; Object.assign(febri, { x: a, y: b, pose: 'idle', plane: undefined, lift: 0, dir: 7 }); stand(c, d, 1); }
 async function tea() {
   G.busy = true; febri.follow = false; const a = febri.go(374, 176); await zila.go(226, 176); await a; G.busy = true; Object.assign(zila, { x: 250, y: 165, plane: 175, lift: 2, pose: 'sit', dir: 1 }); Object.assign(febri, { x: 350, y: 165, plane: 175, lift: 4, pose: 'cross', dir: 7 }); audio.pour(); G.tea = G.time + 120; oyen.stop(); oyen.lift = 0; oyen.go(300, 190).then(() => { oyen.pose = 'loaf'; oyen.dir = 0; }); await wait(900);
-  await talk([['zila', 'Ini tehnya. Sama timphan. Tadi aku makan satu duluan, maaf.', 'happy'], ['febri', 'Satu apa tiga?', 'open'], ['zila', '...tiga.', 'blink'], ['febri', 'Hahaha. Gapapa sayangg. Sini, duduk aja dulu.', 'happy']]); await chats('Ngobrol sambil minum teh', TALKS.bareng); endTalk();
+  await talk(next('teh', TEH[0])); await chats('Ngobrol sambil minum teh', TALKS.bareng); endTalk();
 }
 /* ---- Oyen ---- */
-async function cat() {
-  const asleep = oyen.pose === 'sleep', side = zila.x < oyen.x ? -1 : 1; oyen.stop(); oyen.hold = 60; zila.dir = side < 0 ? 2 : 6; zila.pose = 'kneel';
-  const rest = () => { zila.pose = 'idle'; oyen.mood = 'open'; oyen.hold = 2; };
-  if (asleep) { audio.purr(); await say('oyen', 'Zzz... purrrr...'); await say('zila', 'Hehe... yang ini masih tidur. Mendengkur aja dari tadi.', 'happy'); box.hidden = true; if (await menu('Oyen lagi tidur', ['Bangunin pelan-pelan'], 'Biarin tidur') < 0) { rest(); endTalk(); return; } audio.meow(); Object.assign(oyen, { pose: 'sit', lift: 0, x: 478, y: 190, dir: 0 }); zila.pose = 'idle'; await zila.go(478 - 24, 192); zila.dir = 2; zila.pose = 'kneel'; }
-  oyen.pose = 'sit'; oyen.dir = zila.x < oyen.x ? 7 : 1; audio.meow(); await say('oyen', 'Meow~'); await say('zila', next('cat0', ['Meongg.. sini duluu. Mau dielus yaa? hehe', 'Mau apa, Oyen? Mau makan? Mm?']), 'happy'); if (withF() && febri.follow) for (const l of next('catF', [[['febri', 'Dia naik ke pangkuanku kemarin.', 'happy'], ['zila', 'Terus kamu ga bisa gerak dua jam kan?', 'happy'], ['febri', 'Kakiku kesemutan. Tapi terhormat.', 'happy']], [['zila', 'Oyen, pilih. Aku apa Febri?', 'happy'], ['oyen', 'Meow.'], ['febri', 'Dia jalan ke aku. Maaf yaa.', 'happy'], ['zila', 'Pengkhianat berbulu😭', 'wow']]])) await say(...l); box.hidden = true;
-  for (;;) {
-    const r = await menu('Oyen', ['Elus kepalanya', 'Ajak main', 'Ngobrol biasa', 'Dengerin meongnya'], 'Udah dulu, Oyen'); if (r < 0) break; oyen.mood = 'happy';
-    if (r === 0) { audio.purr(); burst(oyen.x, oyen.y + 8, 7, 1); await wait(900); await say('zila', next('elus', ['Ihh.. lembut kali😭 sini sini', 'Purrr.. hehe.. udah nyaman dia', 'Jangan gigit tanganku yaa🙄']), 'happy'); }
-    else if (r === 1) { await say('zila', 'Hap! Tangkap tanganku.. eh jangan dicakar😭', 'wow'); box.hidden = true; oyen.speed = 120; for (let i = 0; i < 3; i++) { const a = Math.random() * TAU; await oyen.go(...near(zila.x + Math.cos(a) * 44, zila.y + Math.sin(a) * 26)); audio.tone(900 + i * 120, audio.at(), .1, .04); } await oyen.go(...near(zila.x + 22, zila.y)); oyen.speed = 46; oyen.pose = 'sit'; oyen.dir = 7; zila.dir = 2; burst(oyen.x, oyen.y, 5, 0); }
-    else if (r === 2) { await say('zila', next('ngobrol', ['Kamu hari ini ngapain aja? Tidur lagi yaa.', 'Aku cape dikit nih, Yen. Kamu enak ya tidur terus.', 'Menurut kamu bajuku bagus ga?'])); audio.meow(); await say('oyen', 'Meong.'); await say('zila', 'Jawabannya pendek kali wkwk', 'happy'); }
-    else { audio.meow(); await say('oyen', 'Meooww..'); await say('zila', 'Meooww.. apa? Aku ga ngerti bahasa kamu😭 hahaha', 'happy'); }
-    box.hidden = true; oyen.mood = 'open';
-  }
-  rest(); endTalk();
-}
-/* ---- bed ---- */
-async function bed() {
-  Object.assign(zila, seat.bed); await say('zila', 'Aaghhhh... ga bisa tidur 😭', 'sad'); box.hidden = true;
-  for (;;) {
-    const r = await menu('Ga bisa tidur..', ['Scroll HP dulu', 'Coba tidur', 'Telpon sayangg aja'], 'Kembali dulu..'); if (r < 0) break; if (r === 2) { await say('zila', 'Mmm.. telpon sayangg aja kali yaa📞', 'happy'); box.hidden = true; await call(); G.busy = true; break; }
-    if (r === 0) { audio.click(); await say('zila', 'Satu video lagi dehh.. satu aja😭'); await say('zila', 'Eh ini lucuu.. bentar lagi yaa😭', 'happy'); await say('zila', 'Is.. malah ga ngantuk aku😭', 'sad'); }
-    else { zila.mood = 'happy'; await say('zila', 'Merem dulu.. ayo tidur dongg..', 'blink'); await say('zila', 'Udah merem.. kok masi mikir aja🙄', 'blink'); await say('zila', 'Huhu.. ga bisa tidur jugaa..', 'sad'); } box.hidden = true;
-  }
-  if (zila.plane !== undefined) stand(106, 84, 1); endTalk();
-}
 /* ---- make-up table ---- */
 const PT = { dahi: [150, 147, 'Dahi'], bawahL: [122, 192, 'Bawah mata kiri'], bawahR: [178, 192, 'Bawah mata kanan'], pipiL: [106, 196, 'Pipi kiri'], pipiR: [194, 196, 'Pipi kanan'], mataL: [120, 163, 'Mata kiri'], mataR: [180, 163, 'Mata kanan'], bibir: [150, 208, 'Bibir'], rambutL: [72, 176, 'Rambut kiri'], rambutR: [228, 176, 'Rambut kanan'] };
 const TOOLS = [
@@ -329,16 +304,17 @@ const TOOLS = [
 const SHADE = { blush: [['Rose', '#c85d7c'], ['Peach', '#dc926c'], ['Berry', '#a64b72']], shadow: [['Mauve', '#ad7894'], ['Coklat', '#94674f'], ['Champagne', '#d4b085']], lip: [['Maroon', '#8b2c46'], ['Rose', '#a63f62'], ['Nude', '#b77b69']] };
 async function makeup(kursi = seat.vanity, keluar = [352, 72]) {
   Object.assign(zila, kursi); await say('zila', 'Okayy... saatnya berdandan, dempul mode active haha...', 'happy'); box.hidden = true;
-  const d = el('div', 'card rias'), left = el('div', 'kaca'), c = el('canvas'), dots = el('div', 'titik'), line = el('p', 'kata'), shades = el('div', 'warna'), list = el('div', 'alat'), x = c.getContext('2d'), done = {}, color = { blush: '#c85d7c', shadow: '#ad7894', lip: '#a63f62' }; c.width = 300; c.height = 260; let tool = TOOLS[0], hit = new Set(), frame = 0, wink = 0;
+  const d = el('div', 'card rias'), left = el('div', 'kaca'), c = el('canvas'), dots = el('div', 'titik'), line = el('p', 'kata'), kom = el('p', 'komenr'), shades = el('div', 'warna'), list = el('div', 'alat'), x = c.getContext('2d'), done = {}, color = { blush: '#c85d7c', shadow: '#ad7894', lip: '#a63f62' }; c.width = 300; c.height = 260; let tool = TOOLS[0], hit = new Set(), frame = 0, wink = 0;
   const draw = () => { x.clearRect(0, 0, 300, 260); x.drawImage(images.rias, frame * 300, 0, 300, 260, 0, 0, 300, 260); const m = tint(images.rias_m, 900, 260, G.look); x.drawImage(m, frame * 300, 0, 300, 260, 0, 0, 300, 260); if (G.look.liner && !frame) { x.fillStyle = '#2a0f1e'; [[94, 158, 3, 2], [91, 156, 3, 2], [89, 154, 2, 2], [203, 158, 3, 2], [206, 156, 3, 2], [209, 154, 2, 2]].forEach(r => x.fillRect(...r)); } };
   const blink = f => { frame = f; draw(); clearTimeout(wink); wink = setTimeout(() => { frame = 0; draw(); }, 900); };
   const points = () => { dots.replaceChildren(); tool[2].forEach(k => { const [px, py, n] = PT[k], b = el('button', hit.has(k) ? 'ok' : ''); b.style.left = px / 3 + '%'; b.style.top = py / 2.6 + '%'; b.disabled = hit.has(k); b.setAttribute('aria-label', `${tool[1]}: ${n}`); b.onclick = () => dab(k); dots.append(b); }); };
   const swatch = () => { shades.replaceChildren(); (SHADE[tool[0]] || []).forEach(([n, v]) => { const b = el('button', color[tool[0]] === v ? 'sel' : '', n); b.style.setProperty('--c', v); b.onclick = () => { color[tool[0]] = v; if (G.look[tool[0]]) { G.look[tool[0]] = v; draw(); } swatch(); }; shades.append(b); }); };
-  const choose = t => { tool = t; hit = new Set(); line.textContent = t[3]; points(); swatch(); [...list.children].forEach((b, i) => b.classList.toggle('sel', TOOLS[i] === t)); };
-  const dab = k => { hit.add(k); audio.blip(700 + hit.size * 120); const id = tool[0]; if (id === 'remove') { G.look = {}; for (const q in done) delete done[q]; } else if (hit.size === tool[2].length) { done[id] = 1; if (SHADE[id]) G.look[id] = color[id]; if (id === 'liner') G.look.liner = 1; audio.chime(); } const end = hit.size === tool[2].length; line.textContent = end ? tool[4] : `Satu sisi lagi yaa.. ${hit.size}/${tool[2].length}`; blink(end ? 1 : 2); points(); [...list.children].forEach((b, i) => b.classList.toggle('ok', !!done[TOOLS[i][0]])); };
+  const komen = (k, u) => { const c = komenRias(k, u); kom.textContent = c ? (c[0] === 'febri' ? 'Febri: ' : '') + c[1] : '\u00a0'; kom.className = 'komenr ' + (c?.[0] || ''); };
+  const choose = t => { tool = t; hit = new Set(); line.textContent = t[3]; komen(t[0]); points(); swatch(); [...list.children].forEach((b, i) => b.classList.toggle('sel', TOOLS[i] === t)); };
+  const dab = k => { hit.add(k); audio.blip(700 + hit.size * 120); const id = tool[0]; if (id === 'remove') { G.look = {}; for (const q in done) delete done[q]; } else if (hit.size === tool[2].length) { done[id] = 1; if (SHADE[id]) G.look[id] = color[id]; if (id === 'liner') G.look.liner = 1; audio.chime(); } const end = hit.size === tool[2].length; line.textContent = end ? tool[4] : `Satu sisi lagi yaa.. ${hit.size}/${tool[2].length}`; if (end) komen(tool[0], 1); blink(end ? 1 : 2); points(); [...list.children].forEach((b, i) => b.classList.toggle('ok', !!done[TOOLS[i][0]])); };
   TOOLS.forEach((t, i) => { const b = el('button'), k = el('canvas'); k.width = k.height = 32; k.getContext('2d').drawImage(images.icons, (14 + i) * 32, 0, 32, 32, 0, 0, 32, 32); b.append(k, el('span', '', t[1])); b.onclick = () => { audio.blip(); choose(t); }; list.append(b); });
-  const face_ = el('div', 'wajah'); face_.append(c, dots); left.append(face_, line, shades); const right = el('div'); right.append(el('h2', '', 'Meja rias Zila'), list, closer('Selesai, ngaca dulu')); d.append(left, right); draw(); choose(tool); await panel(d, 'dim'); clearTimeout(wink); G.busy = true; applyLook(); store();
-  burst(kursi.x, kursi.y - 17, 10, 0); await say('zila', 'hehe.. im so prettyyy.. oh maygaddd.. sayangg liat dongg😌', 'happy'); if (withF()) await say('febri', 'Iyaa sayangg.. cantik kali.', 'happy'); stand(...keluar); endTalk();
+  const face_ = el('div', 'wajah'); face_.append(c, dots); left.append(face_, line, kom, shades); const right = el('div'); right.append(el('h2', '', 'Meja rias Zila'), list, closer('Selesai, ngaca dulu')); d.append(left, right); draw(); choose(tool); await panel(d, 'dim'); clearTimeout(wink); G.busy = true; applyLook(); store();
+  burst(kursi.x, kursi.y - 17, 10, 0); await say('zila', 'hehe.. im so prettyyy.. oh maygaddd.. sayangg liat dongg😌', 'happy'); for (const l of withF() ? next('urf', USAI_RIAS[0]) : !febri.vis ? next('urs', USAI_RIAS[1]) : []) await say(...l); stand(...keluar); endTalk();
 }
 /* ---- small activities ---- */
 function timerPanel(title, note) { const d = el('div', 'card jeda'), big = el('div', 'besar'), p = el('p', '', note), row = el('div', 'pilih'); d.append(el('h2', '', title), big, p, row); return { d, big, p, row }; }
@@ -348,10 +324,10 @@ async function focus() {
   const h = setInterval(() => { if (!end) return; left = Math.max(0, end - Date.now()); show(); if (!left) { end = 0; go.textContent = 'Mulai'; p.textContent = 'Udah satu langkah lagi. Aku bangga sama kamu, sayangg 🤍'; audio.chime(); } }, 250); await panel(d, 'low'); clearInterval(h); stand(204, 76); free_();
 }
 async function breathe() {
-  const { d, big, p } = timerPanel('Tarik napas pelan', 'Ikuti lingkarannya: tarik napas saat membesar, buang saat mengecil.'); big.className = 'napas'; const o = el('i'), t = el('b'); big.append(o, t); d.append(closer('Udah enakan')); let on = true; const step = k => { if (!on) return; o.style.transform = `scale(${k ? 1 : .42})`; t.textContent = k ? 'Tarik..' : 'Buang..'; }; setTimeout(() => step(1), 60); let k = 1; const h = setInterval(() => step(k ^= 1), 4000); await panel(d, 'low'); on = false; clearInterval(h); await talk([['zila', 'Mmm.. enakan dikit.', 'happy']]);
+  const { d, big, p } = timerPanel('Tarik napas pelan', 'Ikuti lingkarannya: tarik napas saat membesar, buang saat mengecil.'); big.className = 'napas'; const o = el('i'), t = el('b'); big.append(o, t); d.append(closer('Udah enakan')); let on = true; const step = k => { if (!on) return; o.style.transform = `scale(${k ? 1 : .42})`; t.textContent = k ? 'Tarik..' : 'Buang..'; }; setTimeout(() => step(1), 60); let k = 1; const h = setInterval(() => step(k ^= 1), 4000); await panel(d, 'low'); on = false; clearInterval(h); await talk(withF() ? next('np', GERAK.napas) : [['zila', 'Mmm.. enakan dikit.', 'happy']]);
 }
-async function stretch() { if (zila.plane !== undefined) stand(...near(zila.x, zila.y + 12)); G.busy = true; await say('zila', 'Mmm.. istirahat bentar', 'blink'); for (const k of [1, 2, 3, 4, 5, 6, 7, 0]) { zila.dir = k; await wait(130); } zila.mood = 'happy'; burst(zila.x, zila.y, 6, 0); await talk([['zila', 'Berdiri dulu, regangkan badan.. baru lanjut lagi yaa.', 'happy']]); }
-async function tidy() { await zila.go(...spot('desk').at); G.busy = true; zila.dir = 3; await say('zila', 'Beresin yang kecil dulu'); box.hidden = true; for (let i = 0; i < 3; i++) { audio.blip(500 + i * 110); burst(200 + i * 30, 52, 4, 0); await wait(420); } await talk([['zila', 'Mulai satu dulu yaa. Bukunya dirapihin, baru lanjut lagi.', 'happy']]); }
+async function stretch() { if (zila.plane !== undefined) stand(...near(zila.x, zila.y + 12)); G.busy = true; await say('zila', 'Mmm.. istirahat bentar', 'blink'); for (const k of [1, 2, 3, 4, 5, 6, 7, 0]) { zila.dir = k; if (withF() && febri.pose === 'idle') febri.dir = 7 - k; await wait(130); } zila.mood = 'happy'; burst(zila.x, zila.y, 6, 0); await talk(withF() ? next('rg', GERAK.regang) : [['zila', 'Berdiri dulu, regangkan badan.. baru lanjut lagi yaa.', 'happy']]); }
+async function tidy() { await zila.go(...spot('desk').at); G.busy = true; zila.dir = 3; await say('zila', 'Beresin yang kecil dulu'); box.hidden = true; for (let i = 0; i < 3; i++) { audio.blip(500 + i * 110); burst(200 + i * 30, 52, 4, 0); await wait(420); } await talk(withF() ? next('br', GERAK.beres) : [['zila', 'Mulai satu dulu yaa. Bukunya dirapihin, baru lanjut lagi.', 'happy']]); }
 async function aktivitas() {
   G.busy = true; zila.stop(); zila.vx = zila.vy = 0; const tel = [withF() ? 'Ngobrol sama Febri' : 'Telpon Febri', withF() ? () => febriMenu() : call], lamp = [G.lamps ? 'Redupkan lampu' : 'Terangkan lampu', async () => { audio.click(); G.lamps = !G.lamps; store(); }], home = ['Balik ke kamar', () => travel('kamar', 545, 46, 0)];
   const A = { kamar: [tel, ['Buka laptop', 'desk'], ['Dandan', 'vanity'], ['Buka lemari', 'ward'], ['Ngaca dulu', 'mirror'], ['Main sama Oyen', 'oyen'], ['Keluar kamar', 'door'], ['Fokus tugas sebentar', focus], ['Tarik napas pelan', breathe], ['Regangkan badan', stretch], ['Rapikan meja', tidy], lamp, tunggu()],
@@ -383,8 +359,8 @@ const SPOTS = {}; let SPOT = SPOTS.kamar = [
   { id: 'vanity', n: 'Meja rias', r: [334, -84, 412, 66], at: [352, 72], d: 4, f: makeup },
   { id: 'ward', n: 'Lemari', r: [420, -94, 514, 36], at: [466, 50], d: 4, f: async () => { await say('zila', next('ward', ['Mmm.. pake yg mana yaa? Ini lucuu.. yg itu juga😭', 'Hmm... masalah besar.', 'Outfit hari ini belum dipilih.'])); box.hidden = true; const k = await wardrobe(); if (!k) return endTalk(); zila.dir = 0; await talk([['zila', { maroon: 'Maroon dongg.. suka kali aku warnanya hehe', blue: 'Biru duluu.. lucu kali bunganya', cream: 'Ini ajaa.. lucu kali roknya', pink: 'Balik yg pink dulu dehh hehe', brown: 'Daster ajaa.. udah siap rebahan aku hahaha', black: 'Hitam dulu.. cantik kan😌', white: 'Putihh.. jangan kena saos yaa😭', casual: 'Santai ajaa. Gini juga cantik hehe' }[k], 'happy']]); } },
   { id: 'door', n: 'Pintu', r: [520, -96, 570, 28], at: [545, 40], d: 4, f: door },
-  { id: 'mirror', n: 'Cermin', r: [556, 30, 598, 110], at: [576, 126], d: 4, f: async () => { zila.mood = 'happy'; await say('zila', 'omayygaddd.. hehe.. im so prettyyy.. oh maygaddd..', 'happy'); for (;;) { box.hidden = true; const r = await menu('Ngaca dulu', ['Miring dikit', 'Muter pelan', 'Sayangg.. liat dongg'], 'Udahh'); if (r < 0) break; if (r === 0) { zila.dir = 3; await wait(300); await say('zila', 'Coba miring dikit.. ishh cantik kali😌', 'happy'); } else if (r === 1) { for (const k of [5, 6, 7, 0, 1, 2, 3, 4]) { zila.dir = k; await wait(190); } await say('zila', 'Bagus kan yg ini? hehe', 'happy'); } else { zila.dir = 4; burst(zila.x, zila.y, 8, 1); await say('zila', 'Sayangg.. liat dongg. Bagus kan yg ini? hehe', 'happy'); if (withF()) await say('febri', 'Iyaa sayangg.. aku liat dari tadi hehe', 'happy'); } } await talk([['zila', 'Udahh.. nanti malah ngaca terus aku😭', 'happy']]); } },
-  { id: 'table', n: 'Meja teh', r: [262, 104, 338, 158], at: [300, 168], d: 4, f: async () => { if (withF()) { const r = await menu('Meja teh', ['Duduk bareng Febri']); return r ? endTalk() : tea(); } if (G.tea > G.time) return talk([['zila', 'Tehnya masih anget.', 'happy']]); await say('zila', 'Ada lilin, tanaman kecil, dan beberapa benda mungil.'); box.hidden = true; if (await menu('Meja teh', ['Seduh teh']) < 0) return endTalk(); audio.pour(); G.tea = G.time + 120; await wait(900); await talk([['zila', 'Timphannya satu buat aku sekarang. Ngetes rasa.', 'happy']]); } },
+  { id: 'mirror', n: 'Cermin', r: [556, 30, 598, 110], at: [576, 126], d: 4, f: () => ngaca() },
+  { id: 'table', n: 'Meja teh', r: [262, 104, 338, 158], at: [300, 168], d: 4, f: async () => { if (withF()) { const r = await menu('Meja teh', ['Duduk bareng Febri']); return r ? endTalk() : tea(); } if (G.tea > G.time) return talk([['zila', 'Tehnya masih anget.', 'happy']]); await say('zila', 'Ada lilin, tanaman kecil, dan beberapa benda mungil.'); box.hidden = true; if (await menu('Meja teh', ['Seduh teh']) < 0) return endTalk(); audio.pour(); G.tea = G.time + 120; await wait(900); await talk(next('tehs', TEH[1])); } },
   { id: 'vinyl', n: 'Piringan hitam', r: [18, 146, 56, 176], at: [38, 180], d: 0, f: () => { audio.beat = 0; burst(36, 196, 6, 0); return talk([['zila', 'Lagu ini lagi. Ga bosen-bosen.', 'happy']]); } },
   { id: 'shelf', n: 'Rak buku', r: [4, 176, 108, 212], at: [118, 200], d: 6, f: () => talk([['zila', next('shelf', ['Separuhnya belum dibaca. Separuhnya lagi dibaca dua kali.', 'Dulu masih kosong. Sekarang udah ku isi hehe'])]]) },
   { id: 'plant', n: 'Tanaman', r: [556, 130, 600, 200], at: [548, 176], d: 2, f: () => talk([['zila', 'Kamu tumbuh terus yaa. Pelan-pelan aja, ga usah buru-buru.', 'happy']]) }];
@@ -1376,7 +1352,7 @@ const DUO = {
     guitar: { pra: async () => { for (const c of [[196, 247, 294, 392], [165, 196, 247, 330], [131, 196, 262, 330], [147, 220, 294, 370]]) { c.forEach((f, i) => audio.tone(f, audio.at() + i * .09, 1.9, .08, 'triangle', .7)); burst(febri.x, febri.y, 2, 1); await wait(720); } }, L: [[['', 'Febri nyetel senarnya sebentar, terus metik pelan-pelan.'], ['zila', 'Kok di tangan kamu bunyinya nurut.', 'wow'], ['febri', 'Dia cuma malu sama kamu.', 'happy'], ['zila', 'Sekali lagi. Yang tadi.', 'happy']], [['zila', 'Main lagu yang aku suka.', 'happy'], ['febri', 'Aku baru hafal reff-nya.'], ['zila', 'Ya udah, reff-nya aja diulang terus.', 'happy'], ['febri', 'Siap. Konser satu lagu.', 'happy']]] },
     mem: { f: async () => { await sebelah(spot('mem')); await memories(); await talk(next('dmm', KEDIP)); febri.follow = true; } },
     _mem: { E: [[['febri', 'Yang itu aku kedip.'], ['zila', 'Emang. Makanya kupajang.', 'happy']], [['febri', 'Masih ada tempat kosong di pojok.'], ['zila', 'Itu buat foto wisuda. Jangan diisi dulu.', 'happy']]] },
-    ward: { B: [[['febri', 'Aku nunggu sini. Balik badan nih.', 'happy']], [['febri', 'Yang mana aja. Beneran.', 'happy'], ['zila', 'Jawaban itu dilarang.', 'blink']]], E: [[['febri', 'Yang itu. Udah, ga usah ganti lagi.', 'happy'], ['zila', 'Tadi yang sebelumnya juga kamu bilang gitu.', 'blink'], ['febri', 'Dua-duanya bener.', 'happy']], [['febri', 'Wah.', 'wow'], ['zila', 'Wah aja?', 'blink'], ['febri', 'Kata-katanya lagi loading.', 'happy']]] },
+    ward: { B: [[['febri', 'Aku nunggu sini. Balik badan nih.', 'happy']], [['febri', 'Yang mana aja. Beneran.', 'happy'], ['zila', 'Jawaban itu dilarang.', 'blink']]], _E: [[['febri', 'Yang itu. Udah, ga usah ganti lagi.', 'happy'], ['zila', 'Tadi yang sebelumnya juga kamu bilang gitu.', 'blink'], ['febri', 'Dua-duanya bener.', 'happy']], [['febri', 'Wah.', 'wow'], ['zila', 'Wah aja?', 'blink'], ['febri', 'Kata-katanya lagi loading.', 'happy']]] },
     vinyl: { pra: async () => { audio.beat = 0; zila.mood = febri.mood = 'happy'; for (const k of [1, 2, 1, 0, 7, 6, 7, 0]) { zila.dir = k; febri.dir = (k + 4) % 8; burst((zila.x + febri.x) / 2, zila.y, 1, 1); await wait(330); } }, L: [[['', 'Mereka muter pelan di sebelah piringan hitam.'], ['febri', 'Aku ga bisa nari.'], ['zila', 'Ini bukan nari. Ini goyang kanan kiri.', 'happy'], ['febri', 'Kalau gini aku bisa seharian.', 'happy']], [['zila', 'Kaki kamu nginjek kakiku.', 'wow'], ['febri', 'Itu bagian dari koreografinya.', 'happy']]] },
     shelf: { L: [[['febri', 'Ini udah dibaca semua?'], ['zila', 'Separuh. Separuhnya dibaca sampulnya.', 'blink'], ['febri', 'Nanti kita baca bareng. Kamu yang bacain.', 'happy'], ['zila', 'Terus kamu ketiduran di halaman tiga.', 'happy']], [['febri', 'Yang ini ada tulisan namaku di belakangnya.', 'wow'], ['zila', 'JANGAN DIBUKA😭', 'wow'], ['febri', 'Ada hatinya tiga.', 'happy']]] },
     plant: { L: [[['febri', 'Dia lebih tinggi dari terakhir aku ke sini.'], ['zila', 'Tiap hari kuajak ngobrol.', 'happy'], ['febri', 'Ngobrolin apa?'], ['zila', 'Kamu.', 'blink']], [['zila', 'Kamu yang nyiram hari ini.', 'happy'], ['febri', 'Segini cukup?'], ['zila', 'Itu tanamannya berenang😭', 'wow']]] },
@@ -1524,6 +1500,223 @@ const KABAR = {
   pantai: { suar: [['zila', '(voice note suara ombak)'], ['fchat', 'Kudengerin sampai tidur.', 'happy']], kayu: [['zila', 'Kayaknya enak duduk di sini berdua.', 'sad']] },
   semadu: { hammock: [['zila', '(foto kaki sama langit)'], ['fchat', 'Itu ayunannya muat dua ga?', 'happy'], ['zila', 'Muat. Putus tapi.', 'blink']] }
 };
+/* ================= more words for both versions =================
+   one scene = "who mood text | who mood text"; who: z Zila, f Febri, c Febri's chat, m Mamak, o Oyen, n narration, p the person she talks to
+   mood: + happy, - sad, ! wow, ~ blink, = plain */
+const SIAPA = { z: 'zila', f: 'febri', c: 'fchat', m: 'mamak', o: 'oyen', n: '' }, RASA = { '+': 'happy', '-': 'sad', '!': 'wow', '~': 'blink', '=': 'open' };
+const adegan = (s, p) => s.split('|').map(l => [l[0] === 'p' ? p : SIAPA[l[0]], l.slice(2), RASA[l[1]]]);
+/* things: [with him, alone] */
+const LAGI = {
+  kamar: {
+    bed: [['z+Aku rebahan bentar yaa. Kamu duduk di karpet, jagain Oyen.|f+Siap. Kalau ngorok kurekam.', 'z=Capek kali kakiku. Bentar aja.|f+Rebahan aja. Aku di sini.', 'f=Bantalnya tiga. Kepalanya satu.|z~Yang dua buat dipeluk.|f-Oh. Itu tugasku dong harusnya.', 'z-Kasurku berantakan, jangan diliat.|f+Udah keliatan. Selimutnya kayak ombak.|z!Sayangg😭'], ['z-Kasurnya kegedean kalau lagi kangen.', 'n=HP-nya bunyi pas Zila baru rebahan.|c+Udah rebahan? Jangan sambil main HP.|z~(ngetik sambil rebahan) Engga kok.', 'z=Guling, malam ini kamu jadi sayangg dulu yaa.|z~Jangan gerak.']],
+    lamp: [['f=Lampunya kecil, tapi cukup yaa.|z+Cukup buat liat kamu senyum.|f!Eh. Siapa yang ngajarin gombal?|z~Kamu.', 'z=Kalau aku takut gelap gimana?|f+Ya nyalain. Atau pegang tanganku.|z+Dua-duanya aja.'], ['z+Nyala. Kode buat sayangg kalau aku belum tidur.|c=Aku ga bisa liat lampu kamu dari sini.|z-Ya pura-pura liat dong.', 'z-Kalau lampunya redup gini, kamarnya jadi kerasa sepi.']],
+    window: [['f=Itu kubah meunasahnya yaa? Kecil dari sini.|z+Iyaa. Kalau azan, kacanya ikut getar dikit.', 'z+Coba napas ke kacanya. Terus gambar.|f+(gambar hati, miring)|z!Itu kentang.|f-Itu hati aku.'], ['z=Langit di tempat sayangg warnanya sama ga yaa.|c+Sama. Barusan aku liat juga.', 'z+(nulis "F" di kaca yang berembun)|z~..hapus hapus. Nanti diliat Mamak.']],
+    desk: [['f=Buka apa? Skripsi?|z+Iya dong.|f~Itu kursornya ke arah galeri.|z!Pemanasan😭', 'z~Jangan ngintip.|f+Aku duduk sini aja, liatin yang ngetik.', 'f+Wallpaper-nya kok fotoku?|z!Itu.. bawaan laptopnya.|f+Laptop yang bagus.', 'f=Tab-nya ada tiga puluh.|z=Semuanya penting.|f~Yang ini resep seblak.|z+Apalagi yang itu.'], ['z-Biasanya ada yang duduk di sebelah, nanyain "udah sampai mana?"', 'c=Lagi ngerjain apa?|z=Skripsi.|c~Online-nya kok di game?|z!Ih, ngintip dari mana😭']],
+    guitar: [['z=Ajarin satu kunci aja.|f=Jari ini di sini. Yang ini di sini. Tekan.|z!Sakit!|f+Nah. Itu kunci C.', 'f=Ini kenapa ada stiker bebeknya?|z+Biar lucu.|f+Jadi fals karena diketawain bebek rupanya.'], ['z=(metik satu senar) ..Ting.|z-Kalau sama sayangg bunyinya lagu. Sama aku bunyinya ting.', 'c=Gitarnya masih ada?|z+Ada. Dia kangen kamu.|c+Gitarnya apa kamunya?|z~Gitarnya. ..Sama aku.']],
+    vanity: [['f=Aku boleh duduk sini liat?|z+Boleh. Jangan ngajak ketawa pas eyeliner.', 'f=Ini alatnya dua belas. Buat satu muka?|z~Muka ini proyek nasional.', 'z=Nilai yaa nanti. Jujur.|f+Sepuluh.|z~Belum mulai!'], ['z=Dandan padahal ga ke mana-mana. Biarin, buat aku sendiri.', 'c=Lagi apa?|z+Dandan.|c!Mau ke mana?|z+Ke cermin.']],
+    ward: [['f=Aku bantu pilih yaa. Yang ini.|z~Itu gantungannya, sayangg.', 'z=Bajuku sedikit kali.|f!..Ini pintunya sampai ga bisa nutup.|z-Tapi ga ada yang bisa dipakai.'], ['z=Kalau sayangg di sini, pasti bilang bagus semua. Ga membantu.', 'z=Ini baju yang dipakai pas ketemu dia pertama.|z+..Simpan lagi. Jangan sampai luntur.']],
+    mirror: [['f=Cerminnya dapet bagian enak. Tiap hari liat kamu.|z~Cemburu sama cermin?|f-Dikit.', 'z=Rambutku udah rapi belum?|f+Udah. Ada satu yang berdiri, tapi lucu. Biarin.', 'f+Boleh ikut ngaca? Mau liat kita cocok apa engga.|z+Cocok lah. Masih nanya.'], ['z=Kaca, kaca di dinding.. siapa yang lagi kangen?|z-..Iyaa, aku.', 'z+Hari ini cantik. Sayang ga ada saksinya.', 'z=Latihan dulu muka ngambeknya. Buat kalau sayangg telat bales.']],
+    table: [['f=Lilinnya baru yaa?|z+Iyaa. Wanginya vanila. Kamu kan suka.', 'z=Duduk duluu. Tamu ga boleh berdiri.|f+Aku masih tamu?|z~Tamu tetap.'], ['z-Cangkirnya dua. Yang satu belum ada yang minum.', 'c=Jangan lupa minum anget yaa.|z+Ini lagi bikin teh. Kok tau?|c+Hafal jamnya.']],
+    vinyl: [['f=Ini lagu yang waktu itu kan?|z+Yang kamu nyanyiin salah liriknya.|f+Versi aku lebih jujur.', 'n=Zila naikin volumenya sedikit, terus nyender ke bahu Febri.|f+Lagunya jangan habis dulu yaa.'], ['n=Zila goyang kanan kiri sendirian.|z+Kalau ada yang liat, aku lagi senam.', 'z=Lagu kita. Diputer sendiri juga boleh kan yaa.|z-Boleh. Tapi kurang.']],
+    shelf: [['f=Bukunya disusun gimana sih? Warna?|z+Perasaan.|f=Maksudnya?|z~Yang sedih di bawah, biar susah diambil.', 'z+Tebak buku kesukaanku.|f=Yang ini. Sampulnya paling lecek.|z!Kok bener😭'], ['z=Pembatas bukunya struk es krim kita. Tulisannya udah pudar.|z+Ga mau kuganti.', 'z=Baca satu halaman, terus kirim ke sayangg kalimat yang bagus.|c+Aku tulis di catatan yaa.']],
+    plant: [['f=Ini namanya siapa?|z+Si Ijo.|f=Kreatif.|z~Nama kamu di kontakku juga cuma satu kata.', 'f+Halo, Ijo. Jagain Zila yaa kalau aku ga ada.|n=Daunnya goyang kena kipas.|z!Dia ngangguk!'], ['z=Ijo, menurut kamu dia kangen juga ga?|n=Daunnya diam.|z-Ga usah jujur-jujur kali.', 'z+Tumbuh satu daun lagi. Kuhitung dari terakhir ketemu sayangg, udah tiga.']],
+    door: [[], []]
+  },
+  rumah: {
+    sofa: [['n=Sofa-nya bunyi lagi pas Febri duduk.|z+Dia lebih suka kamu. Bunyinya lebih panjang.', 'z=Kamu kalau duduk tegak kali. Santai aja.|f=Mamak kamu liatin dari dapur.|z~Oh. Iya, tegak aja.'], ['c=Lagi di mana?|z+Di sofa. Jadi penguasa remot.', 'z=Kalau sayangg nanti ke sini lagi, kusuruh duduk pojok situ. Pernya paling bagus.']],
+    kue: [['f=Toplesnya kok ringan.|z~Ada yang nyuri.|f=Remahnya di pipi kamu.|z!..Oyen.', 'z=Aa dulu.|f+Aa.|z+(makan sendiri) Hehe.|f-Jahat kali.'], ['z=Sisain dua buat sayangg.|z=..Satu.|z~..Nanti beli lagi aja.', 'c=Kamu udah makan belum?|z+Udah. Nastar.|c~Itu bukan makan.']],
+    wait: [['f=Ada motor lewat. Itu siapa?|z+Abang galon. Semua orang di sini lewatnya jam segitu.', 'z=Sekarang ga ada yang ditunggu lagi deh.|f+Kenapa?|z+Yang ditunggu udah di dalam.'], ['n=Ada motor lewat. Zila nengok.|z-..Bukan.', 'c=Coba liat jendela.|z!Hah?! Kamu di depan?!|c~Engga. Cuma pengen kamu liat langit, bagus.|z-Jantungku, sayangg😭']],
+    foto: [['f=Mamak kamu dari dulu senyumnya sama yaa.|z+Iyaa. Aku juga kan?|f+Kamu lebih berisik.', 'm+Yang itu Zila umur lima. Ga mau difoto kalau ga dikasih permen.|f=Sekarang?|m+Sekarang minta es krim.'], ['z=Ada tempat kosong di bingkai sebelah.|z+Udah kutau mau diisi apa.', 'z=(motret foto lama) Liat, aku kecil.|c+Matanya udah galak dari dulu.']],
+    tv: [['f=Ini ceritanya apa?|z=Dia suka dia, tapi dia suka yang lain.|f=Terus yang itu?|z+Itu iklan, sayangg.', 'z!Jangan ganti! Ini bagian serunya!|f=Kamu dari tadi tidur.|z~Telingaku nonton.'], ['z=Ga ada yang bisa diajak rebutan remot.|z-Menang sih. Tapi sepi.', 'c=Lagi nonton apa?|z=Sinetron.|c=Tokohnya kenapa?|z!Panjang. Aku telpon aja nanti😭']],
+    mat: [['z=Sini, tikarnya masih lega.|f+Aku bagian pinggir aja. Kamu suka guling-guling.', 'f=Bantalnya cuma satu.|z+Bahu kamu dihitung satu.'], ['z=Nonton sendiri. Komentarnya kusimpan buat nanti malam.', 'c+Aku nonton juga. Kita mulai bareng yaa. Tiga, dua..|z!Tunggu, iklan😭']],
+    pinto: [['z=Mamak bilang ini dikasih waktu nikah.|f=Bagus yaa.|z~Iya. ..Kok kamu liatinnya lama?|f+Lagi nyatet.'], ['z+Kilau dikit kalau sore. Kayak ada yang mau ngetuk.', 'c=Yang di dinding itu masih miring?|z!Kok kamu inget?|c+Aku inget semua yang di rumah kamu.']],
+    jam: [['f=Detiknya kedengeran yaa kalau lagi diem.|z+Makanya jangan diem. Cerita dong.'], ['z=Dua jam lagi biasanya sayangg telpon.|z~Bukan kutungguin yaa. Cuma tau aja.', 'c=Kamu belum makan jam segini?|z!Kok tau😭']],
+    kalender: [['m+Tanggal itu Mamak masak banyak, katanya ada tamu.|f=Tamunya siapa, Mak?|z+Kamu, polos kali.'], ['z=Kucoret satu hari. Berkurang satu.|z+Nah, makin deket.', 'z!Lho, minggu depan udah tanggal segitu?|c+Iya. Tiketnya udah kusimpan.|z!SERIUS?']],
+    saji: [['f=Aku ambilin nasinya yaa.|z+Dikit aja.|f=Segini?|z~..Tambah dikit.|f=Segini?|z~Tambah dikit lagi.', 'm+Febri, tambah lauknya. Jangan malu.|f+Iyaa Mak. Enak kali ini.|z-Mamak ga pernah nawarin aku tambah.|m~Kamu ga pernah nunggu ditawarin.', 'z=Cuci tangan dulu.|f+Udah.|z=Cium.|f+Wangi sabun kan?|z+Lulus. Makan.'], ['c=Makan apa hari ini?|z+Ikan sama sayur.|c=Nasinya?|z~Dua. ..Centong.', 'z=Makan sendiri cepet kali habisnya. Ga ada yang ngajak ngobrol.']],
+    kulkas: [['f=Ada tulisan "punya Zila" di sini.|z=Emang punyaku.|f~Ini telur.|z+Punyaku juga.', 'z=Kamu mau apa? Jangan liat rak atas.|f=Kenapa rak atas?|z~Ga kenapa-kenapa. (nyembunyiin coklat)'], ['z=Buka kulkas. Tutup. Buka lagi.|z~Siapa tau udah ada yang baru.', 'c=Coklat yang kutitip kemarin masih?|z!..Coklat yang mana yaa.']],
+    kompor: [['m=Zila, aduk. Jangan berhenti.|z=Sayangg, gantian.|f+Sini.|m+Nah, Febri aduknya rata.|z!Mak, aku anak Mamak kan?'], ['z=Kalau bisa masak tiga macam aja, sayangg pasti kaget.|m+Mulai dari masak air dulu, Nak.', 'z=(motret panci) Mamak masak banyak. Kamu rugi.|c-Simpenin dikit.|z+Ga bisa dijamin.']],
+    cuci: [['f=Busanya di hidung kamu.|z=Mana?|f+Ini. (nempelin lagi)|z!Kok malah ditambahin😭'], ['z=Nyuci sambil telponan enak. Tapi HP-ku pernah jatuh ke sini.|z-Jadi sekarang nyanyi aja.', 'm+Tumben rajin. Lagi seneng yaa?|z+Hehe.. tadi sayangg telpon lama.']],
+    galon: [['z=Kamu minum juga.|f+Habis kamu.|z=Bareng. Tiga, dua, satu.|n=Glek. Glek. Glek.|z+Aku menang.'], ['c=Minum air putih yaa.|z+(motret gelas kosong) Laporan selesai.|c+Diterima. Makasih, Bu.', 'z=Delapan gelas. Ini yang kedua.|z~Yang penting niatnya.']],
+    dapur: [['m=Febri, tangannya pas kali buat bungkus. Besar.|f+Makasih Mak.|z=Punyaku?|m~Punya Zila.. semangatnya bagus.'], ['z=Yang paling rapi kusisihin. Buat dikirim ke sayangg.|m+Yang rapi cuma satu, Nak.|z+Ya itu.']],
+    jahit: [['z=Kamu kalau dibikinin baju mau warna apa?|f=Yang cocok sama rok maroon kamu.|z+..Mak. Mamak ada kain maroon lagi?'], ['z=Kalau bisa jahit, kubikinin sayangg sarung bantal. Ada bebeknya.|z~Mulai dari masukin benang dulu.']],
+    oyenmkn: [['f=Porsinya banyak yaa.|z=Dia lagi masa pertumbuhan.|f~Ke samping.'], ['z=Oyen, kamu makan, sayangg makan, aku makan. Semua lapor.|o=Meow.|z+Diterima.']],
+    sepatu: [['f=Sandalku kamu sembunyiin yaa?|z=Engga.|f=Terus kenapa ada di dalam lemari?|z~Biar kamu ga cepet pulang.'], ['z-Biasanya ada sepatu besar di pojok sini. Sekarang kosong.', 'z=Sandalnya dipasangin semua. Biar ga ada yang sendirian.']]
+  },
+  jalan: {
+    teras: [['n=Febri nyapu daun di bangku dulu sebelum Zila duduk.|z+Gentle kali.|f+Ada semutnya tadi.|z!Semut?!'], ['z=Kalau ada yang nanya nunggu siapa, jawabnya nunggu angin.', 'c=Tetangga yang suka nyapa itu lewat ga?|z+Lewat. Nanyain kamu.|c!Aku terkenal?|z~Dikit.']],
+    bugenvil: [['z=Aku mau foto sama bunganya.|f=Geser kanan. Dikit lagi. Stop.|z=Udah?|f+Udah dari tadi. Aku cuma seneng liat kamu geser-geser.'], ['z=Yang jatuh kukumpulin. Nanti kutempel di surat buat sayangg.', 'z=(ngirim foto bunga) Ini aku.|c+Iya, mirip. Duri-durinya juga.|z!HEH.']],
+    mangga: [['f=Kata orang, kalau manggil buahnya tiga kali, jatuh.|z!Mangga! Mangga! Mangga!|n=Ga ada yang jatuh.|f+Itu aku yang ngarang tadi.|z~🙄'], ['c=Mangganya udah mateng?|z=Belum.|c=Kalau udah, tungguin aku yaa.|z~Kalau mangganya mau.', 'z=Duduk sini adem. Anginnya kayak dikipasin.|z-Dulu yang ngipasin sayangg.']],
+    kursi: [['z=Aku yang traktir hari ini.|f!Wah. Ada apa?|z+Ga ada. Pengen gaya aja.', 'f=Dua sanger bang, satunya jangan terlalu manis.|z=Itu yang mana?|f+Yang duduk sama kamu. Udah manis soalnya.|z~Bang, tolong, dia begini terus.'], ['z=Ngopi sendiri keliatan dewasa yaa.|z~Padahal cuma ga ada temennya.', 'c=Di warkop sama siapa?|z+Sama sanger.|c=Salam buat sangernya.']],
+    menu: [['z=Kalau kita buka warkop, menunya apa?|f=Sanger, timphan, sama kamu marah-marah.|z~Yang terakhir gratis.'], ['z+Sanger buat aku. Yang satunya.. nanti aja, kalau orangnya udah datang.']],
+    meunasah: [['f+Anak-anaknya ramai kali.|z=Aku dulu yang paling berisik.|f~Dulu?'], ['z=Dulu doaku minta boneka. Sekarang doaku panjang kali.|z+Nama dia juga ada di situ.']],
+    tebu: [['f=Jangan deket-deket paritnya.|z=Kenapa?|f=Nanti kamu nyemplung.|z!Itu sekali! Dan itu licin!', 'z+Bunganya kuselipin di kantong kamu yaa.|f=Nanti layu.|z+Ya berarti harus ketemu lagi, ganti yang baru.'], ['z=Satu bunga buat dia. Kusimpan di buku.|z+Bukunya udah kayak taman.']],
+    eskrim: [['f=Kamu udah makan es tadi.|z=Itu tadi. Ini sekarang.|f+..Logikanya kuat.', 'z=Kamu yang buka kulkasnya. Dingin.|f+Terus kamu ngapain?|z+Milih. Itu kerjaan berat.'], ['c=Jangan kebanyakan es.|z!Kamu pasang kamera di mana sih😭', 'z=Kalau sama dia, biasanya beli dua terus tukeran.']],
+    motor: [[], []]
+  },
+  utama: {
+    fotokopi: [['f=Abangnya senyum liat kamu.|z-Langganan. Dia hafal judul skripsiku. Lebih hafal dari aku.'], ['z=(motret antrean) Aku nomor tujuh.|c+Aku temenin nunggunya. Cerita dong.', 'z=Halaman persembahannya udah kutulis duluan. Bab limanya belum.']],
+    laundry: [['z=Bajuku sama bajumu kalau digabung nanti kelunturan ga yaa.|f=Warnanya apa?|z+Maroon. Semua nanti jadi pink.|f+Ya udah, pink.'], ['z=Jaket sayangg yang ketinggalan udah wangi. ..Wangi dianya jadi ilang.|z-Nyesel aku nyuci.', 'z=Mesin nomor tiga getarnya paling kencang. Aku dukung dia.']],
+    atm: [['z=Hadap sana dulu.|f+Siap. Aku jadi tembok.|z+Tembok yang wangi.'], ['c=Uang jajannya cukup?|z+Cukup.|c=Beneran?|z~..Cukup buat hari ini.', 'z=Nabung dikit. Buat tiket kalau gantian aku yang ke sana.']],
+    apotek: [['f=Kamu beli minyak angin lagi?|z=Buat Mamak.|f~Yang di tas kamu juga buat Mamak?|z+Itu buat kamu mabuk naik labi-labi.'], ['z=Sayangg kemarin suaranya serak. Beli permen pelega satu.|z+Nanti kukirim bareng surat.']],
+    butik: [['z=Kamu kalau bosen bilang yaa.|f+Ga bosen. Dua jam lagi baru bosen.|z!Aku cuma lima belas menit!|f~Kemarin juga bilangnya gitu.'], ['z=(ngirim foto dua baju) Kiri apa kanan?|c+Kanan.|z=Kenapa bukan kiri?|c~..Kiri juga bagus.|z!Jadi yang mana😭', 'z=Maroon lagi. Lemari udah penuh maroon. Tapi ini maroon yang beda.']],
+    kelapa: [['f=Aku yang bawa kelapanya. Berat.|z+Aku bawa sedotannya. Berat juga.'], ['z=Sedotannya kuambil satu aja. Yang satu lagi bikin inget.']],
+    kolam: [['f=Kamu minta apa?|z~Kalau dibilang nanti ga jadi.|f=Aku minta supaya permintaan kamu jadi.|z!Ih. Curang, manis.', 'z=Sini, mukanya cipratin dikit biar seger.|f!Jangan. Jangan. ..ZILA.'], ['z=Koinnya satu, permintaannya tiga.|z~Semoga airnya ga ngitung.', 'z=Minta apa yaa.. yang itu-itu aja deh. Dia sehat, cepet ketemu.']],
+    masjid: [['f+Dari sini keliatan kecil. Nanti kalau deket, aku pasti nganga.|z+Aku aja yang tiap minggu ke sana masih nganga.'], ['z=Lampunya udah mulai nyala. Cantik.|c=Kirim fotonya.|z+Nanti liat langsung aja. Sama aku.']],
+    bangku: [['z=Main yuk. Tebak orang lewat mau ke mana.|f=Yang itu? Mau ke ATM.|z=Kok tau?|f+Mukanya optimis.', 'n=Ada anak kecil jatuhin balon. Febri ngambilin.|z+Cepet kali larinya.|f+Dia liatin aku kayak superhero.|z+Aku juga.'], ['z=Bangkunya kebagian dua orang. Aku duduk di tengah aja, biar ga keliatan kosong.']],
+    bengkel: [['f=Anginnya kurang dikit yang belakang.|z!Ban-nya apa aku?|f+Ban-nya. Kamu anginnya kelebihan.'], ['c=Motornya udah diservis?|z=Udah.|c=Kapan?|z~..Bentar lagi.', 'z=Abangnya nanya "yang biasa nganter mana?"|z-Lagi jauh bang.']],
+    kue: [['f=Ini yang kuning apa namanya?|z+Meuseukat. Manisnya ga main-main.|f~Kayak yang jelasin.'], ['z=Kalau kirim kue ke sana, sampainya masih enak ga yaa.|c+Kirim aja. Remahnya juga kumakan.']],
+    halte: [['z=Kalau labi-labinya ga datang, kita jalan kaki?|f+Jalan. Pelan-pelan, biar lama.', 'f=Dulu aku turun di sini, pertama kali ke sini.|z+Aku ngumpet di belakang tiang.|f+Keliatan. Tiangnya kecil.'], ['z=Di sini dulu nunggu dia turun. Deg-degan sampai tiga labi-labi lewat.', 'z-Di sini juga nganter dia pulang. Bagian itu ga suka.']]
+  },
+  mart: {
+    koran: [['f=Ada resep di halaman belakang. "Ayam tangkap mudah."|z=Mudahnya di tulisan doang.|f+Nanti kita coba. Mamak di sebelah, buat jaga-jaga.'], ['z=Zodiak sayangg: "Ada yang sedang memikirkan Anda."|z!Ih, bener juga koran ini.', 'z=TTS nomor lima mendatar, "jauh di mata".|z~Dekat di chat.']],
+    dingin: [['f=Kamu pilih, aku yang megangin pintu kulkasnya.', 'z=Yang rasa apa yaa..|f+Aku siap nunggu. Udah bawa jaket.'], []],
+    camilan: [['f+Lorong kamu nih.|z~Jangan keras-keras.', 'z=Yang pedas apa yang gurih?|f=Yang kamu mau bagi.|z~..Yang pedas. Kamu kan ga kuat.'], []],
+    es: [['z+Liat! Ada rasa baru!|f=Kamu bilang gitu tiap minggu.|z+Karena tiap minggu aku lupa.'], []],
+    dapur: [['f=Ini beda kecap manis sama kecap asin apa?|z~Yang satu kayak kamu. Yang satu kayak kamu lagi cemburu.|f!Aku ga pernah cemburu.|z+Nah, asin kan.'], []],
+    roti: [['f+Sabun yang wangi itu yang mana? Yang kamu pakai.|z=Kenapa?|f+Mau kubeli. Buat di rumah.'], []]
+  },
+  mentai: {
+    kukus: [['f=Panas kali di sini. Kamu kuat yaa.|z+Udah biasa. Poni doang yang nyerah.'], ['z=Kalau sayangg liat aku kerja gini, pasti nyuruh minum tiap lima menit.', 'c=Udah istirahat belum?|z+Ini lagi. Sambil liatin uap.']],
+    kulkas: [['f=Siapa yang sering nyemilin?|z~Ada lah. Orangnya cantik.'], ['z=Ada catatan baru: "Zila, ini serius. Ttd, Dimas."']],
+    cuci: [['f=Lagunya apa yang dinyanyiin dalam hati?|z+Rahasia. Ada nama kamunya.'], ['c=Jari kamu masih kena uap kemarin?|z+Udah sembuh. Kak Rani kasih salep.|c+Hati-hati yaa.']],
+    etalase: [['f=Yang itu kok bentuknya hati?|z+Ga sengaja.|f=Ada tiga.|z~Ga sengaja tiga kali.'], ['z=Yang bentuk hati kusembunyiin di belakang. Bukan buat dijual.']],
+    saus: [['z=Foto yang itu kamu kenal ga?|f=Itu.. aku?! Kok mulutku penuh?|z+Kak Rani yang milih. Aku cuma setuju.'], ['z=Foto dia yang mulutnya penuh masih ditempel. Tiap kerja liat itu, ketawa.']],
+    papan: [['f=Gambar dimsumnya senyum.|z+Iyaa, aku yang gambar. Yang itu kamu. Yang kecil aku.'], ['z=Nambah gambar kecil di pojok. Huruf F. Ga ada yang nanya, aman.']],
+    meja: [['f=Di sini pelanggan boleh minta dilayani Kak Zila?|z~Kak Zila lagi istirahat. Self service.', 'z+Kamu duduk situ. Dari dulu itu kursi kamu.|f+Masih ada namanya ga?|z+Ada. Di hati pegawainya. Hahaha'], ['z=Kursi depanku kosong. Tasku aja yang duduk.', 'c=Mentai-nya kirim dong.|z+(ngirim foto) Selamat makan.|c-Jahat.']],
+    staf: [['f+Seragamnya cocok. Rapi.|z=Ini bajunya kena saus.|f+Saus-nya juga cocok.'], []]
+  },
+  mixue: {
+    mesin: [['f=Bunyinya kayak lagi mikir.|z=Ya mikir lah. Dia disuruh bikin enam rasa.'], ['z=Kalau sama sayangg, pasti rebutan rasa terakhir.|z~Sekarang menang terus. Ga seru.']],
+    maskot: [['z=Kamu peluk dia, aku foto.|f=Dingin!|z+Itu plastik, sayangg.', 'f=Dia lebih tinggi dari kamu.|z~Dia kan pakai topi.'], ['z=Halo lagi. Hari ini aku sendiri. Kamu juga yaa.|z+Ya udah, kita berdua.', 'z=(foto sama maskot) Ini gantiin kamu sementara.|c-Tolong jelasin ke dia, aku balik minggu depan.']],
+    sofa: [['n=Zila nyender. Febri ga berani gerak.|z=Kamu napas ga?|f+Pelan-pelan.'], ['z=Sofa berdua. Tasku duduk sebelah, kukasih es krim. Ga dimakan.', 'c=Lagi makan es krim yaa?|z!Kok tau terus sih.|c+Ini jam es krim kamu.']],
+    meja: [['z=Sendokmu mana?|f=Kamu pegang dua-duanya.|z+Oh iya. Efisien.'], ['z=Pesennya satu. Mbaknya tetep kasih dua sendok. Kebiasaan.']],
+    meja2: [['f=Es krimnya netes ke tangan kamu.|z!Cepet, tisu! Tisu!|f+Ini. Udah dari tadi kupegang, nungguin.'], ['z=Dari sini keliatan parkiran tempat dia biasa nunggu.']]
+  },
+  studio: {
+    rias: [['f=Ini lampunya kayak panggung.|z+Ya emang. Aku bintangnya, kamu penontonnya.'], ['z=Dandan di sini, terus difoto, terus dikirim. Urutannya gitu.']],
+    klien: [['f+Aku duduk sana yaa. Jadi penonton.|z=Jangan ketawa kalau aku grogi.|f+Aku tepuk tangan dalam hati.'], ['c+Semangat kerjanya, Kak MUA.|z+Hehe.. doain alisnya simetris.']],
+    kosmetik: [['f=Ini semua merah. Bedanya apa?|z=Yang ini merah marah. Yang ini merah malu.|f+Yang kamu sekarang merah yang mana?'], ['z=(coret lima warna di tangan, difoto) Pilih.|c=Itu.. sama semua kan?|z!PUTUS. ..Bercanda. Tapi PILIH.']],
+    baju: [['f=Yang ini ada topinya.|z=Itu kap lampu, sayangg.'], ['z=Kak Intan, kalau yang ini dipakai ketemuan cocok ga?|n=Kak Intan acungin dua jempol dari meja.']],
+    tirai: [['z=Jangan ngintip yaa.|f+Aku ngadep tembok. Temboknya bagus. Banyak.', 'f=Masih lama?|z=Resletingnya macet.|f=Panggil Kak Intan yaa.|z+Udah. Nih, tadaa.'], ['z=Keluar dari tirai gaya model. Yang nonton cuma cermin.|z+Cerminnya puas.']],
+    foto: [['f=Aku harus senyum gimana?|z=Kayak biasa.|f=Biasa gimana?|z+Kayak pas liat aku bawa makanan.'], ['z=Fotonya kucetak dua. Yang satu buat dompet sayangg.']],
+    sofa: [['z+Kamu ketiduran tadi yaa?|f=Engga.|z=Ada bekas majalah di pipi kamu.'], ['z=Duduk nunggu giliran. Baca zodiak. Bales chat. Ulang.', 'c=Nanti fotonya kirim ke aku duluan yaa.|z+Ada bayarannya. Satu es krim.']]
+  },
+  kampus: {
+    gerbang: [['f=Jadi ini tempat kamu tiap pagi ngeluh.|z+Iyaa. Di gerbang sini mulainya.', 'z=Foto lagi di sini. Yang dulu kamu merem.|f+Yang sekarang aku melotot aja.'], ['z=Maba-nya masih pada foto di sini. Dulu aku juga. Pipiku bulat kali.', 'z=(foto gerbang) Nanti wisuda kamu berdiri di sebelah kanan yaa.|c+Kucatat. Sebelah kanan.']],
+    mading: [['f=Ada lowongan asisten lab.|z=Syaratnya?|f=Rajin.|z~Lanjut, yang bawahnya.'], ['z=(foto jadwal sidang) Nama orang semua. Nanti ada namaku.|c+Nanti aku yang paling kencang tepuk tangannya.']],
+    bangkut: [['z=Di sini dulu aku telponan sama kamu sambil nunggu dosen.|f+Dosennya datang, kamu matiin tanpa pamit.|z!Panik itu!'], ['z=Bangku telponan. Duduk sini otomatis pengen pencet namanya.', 'c=Dosennya udah datang?|z-Belum. Udah dua jam.|c+Aku nunggu sama kamu.']],
+    bangkut2: [['f=Daunnya jatuh di rambut kamu.|z=Ambilin.|f+Biarin. Kayak jepit.'], ['z=Ada kucing kampus duduk di sebelah. Gantiin sayangg, tapi lebih cuek.']],
+    balai: [['f=Ini tempat kamu belajar?|z=Iya.|f=Kok ada bekas kuah cilok?|z~Belajar butuh tenaga.'], ['z=Baca satu paragraf. Liat HP. Ga ada chat. Baca lagi.|c=Aku sengaja diem, biar kamu fokus.|z+Ih, ketauan.']],
+    kolam: [['z=Yang oren gede itu Pak Dekan. Yang ngikut di belakangnya kita.|f+Kenapa kita?|z+Ke mana-mana berdua.', 'f=Mereka ga bosen muter terus?|z=Kamu bosen nemenin aku muter-muter Indomaret?|f+Engga.|z+Nah.'], ['z=Ikan, pernah kangen ga?|n=Ikannya muter.|z-Tiga detik juga lupa yaa. Enak.']],
+    meja: [['f+Jadi ini makanan yang bikin kamu kuat empat tahun.|z+Buk Ida itu pembimbing ketigaku.'], ['z=Meja penuh orang, tapi yang kuceritain nanti malam tetep dia.', 'c=Makan siang apa?|z+Nasi gurih.|c=Difoto ga?|z~Udah habis.']],
+    meja2: [['f=Mejanya goyang.|z=Ganjel tisu.|f+Tisunya ada tulisan. "Semangat". Kamu yaa?|z~Mungkin.'], ['z=Goyang dikit ga papa. Hidup juga gitu.|z!Wih. Masukin kata pengantar.']]
+  },
+  kelas: {
+    papan: [['z=Ibu Guru Zila masuk. Febri, maju.|f+Salah saya apa, Bu?|z+Ga ada. Pengen liat dari deket.', 'n=Mereka main tic tac toe di pojok papan. Seri tiga kali.|z~Kamu ngalah yaa?|f=Engga.|z~Keliatan.'], ['z=(nulis "F + Z" kecil, hapus lagi)|z!Masih berbekas😭', 'z=Kapurnya tinggal secuil. Kayak semangatku. Tapi masih bisa nulis.']],
+    layar: [['f=Slide berikutnya apa?|z=Cara baca jurnal sambil nangis.'], ['z=(foto layar) Aku butuh ini.|c+Kamu udah lewat bagian nangisnya. Tinggal bacanya.']],
+    bangku: [['f=Aku boleh ikut kuliah?|z=Boleh. Jangan nanya.|f=Kenapa?|z-Nanti yang disuruh jawab aku.', 'z=Kamu duduk kiri. Aku kalau ngantuk miringnya ke kiri.'], ['z=Sebelah kosong. Tasku titip duduk situ, absen atas nama sayangg.']],
+    rak: [['f=Ada surat cinta keselip.|z!Mana?! Bacain!|f="Tolong kembalikan buku ini."|z-Yah.'], ['z=Di dalamnya ada daun kering. Ada yang pernah nyimpen sesuatu di sini.']]
+  },
+  perpus: {
+    metode: [['f=(bisik) Kuantitatif itu apa?|z=(bisik) Yang banyak angkanya.|f=(bisik) Kualitatif?|z-(bisik) Yang banyak nangisnya.'], ['z=Buku ini udah kupinjam empat kali. Harusnya dia udah kenal aku.']],
+    jurnal: [['f=(bisik) Yang ini bahasa Inggris semua.|z=(bisik) Kamu terjemahin, aku ngangguk.'], ['c=Dapet jurnalnya?|z+Dapet tiga.|c+Keren. Istirahat dulu.|z~Baru lima menit😭']],
+    skripsi: [['f=(bisik) Nanti skripsi kamu di rak ini juga?|z+(bisik) Iyaa. Sini, sebelah yang hijau.|f+(bisik) Aku kosongin tempatnya.'], ['z=Kugeser dikit dua buku ini. Tempat buat punyaku nanti.', 'z=Baca halaman terima kasih orang. Selalu ada satu nama yang ditulis paling akhir.|z+Punyaku juga gitu nanti.']],
+    umum: [['f+(bisik) Ada "Merawat Kucing Gemuk".|z!(bisik) Pinjam. Oyen butuh.'], ['z=Ada "Seni Menunggu". Sampulnya kusut. Banyak yang butuh rupanya.']],
+    cerita: [['z=(bisik) Kalau kita jadi novel, judulnya apa?|f=(bisik) "Lima Menit Lagi".|z=(bisik) Kenapa?|f+(bisik) Itu yang kamu bilang tiap mau berangkat.'], ['z=Puisi ini kufoto. Nanti malam kubacain ke dia.|z~Kalau ga malu.', 'c=Lagi di perpus?|z=Ssst.|c=Aku kan ngetik.|z~Tetep ssst.']],
+    jendela: [['f+(bisik) Kamu baca, aku baca kamu.|z~(bisik) Halaman berapa?|f+(bisik) Baru kata pengantar.'], ['z=Duduk sini kalau sore cahayanya jatuh ke buku. Bacanya jadi lama. Bengongnya juga.']],
+    meja: [['z=(bisik) Jangan ketuk-ketuk pulpen.|f=(bisik) Itu jantungku.|z!(bisik) Gombal di perpus itu dendanya dobel.'], ['z=Buka laptop. Buka buku. Buka chat.|z~Urutannya salah.']],
+    meja2: [['f=(nulis di kertas, digeser) "Lapar ga?"|z+(nulis balik) "Banget."|f+"Sepuluh menit lagi yaa."'], ['z=Di meja ini ada yang ngukir "sabar". Makasih, siapa pun.']],
+    meja3: [['f+(bisik) Catatan kamu banyak gambarnya.|z=(bisik) Itu peta konsep.|f~(bisik) Ini bebek.'], ['z=Catatanku isinya separuh teori, separuh bebek, satu baris nama dia.']],
+    globe: [['z=(bisik) Kalau bisa ke satu tempat, ke mana?|f+(bisik) Yang ada kamunya.|z~(bisik) Itu bukan negara.|f+(bisik) Harusnya jadi.'], ['z=(ngukur pakai jari) Dari sini ke dia.. satu setengah ruas jari.|z-Kelihatannya deket.', 'z+Muter.. stop. Nah. Nanti ke sini berdua.']]
+  },
+  seminar: {
+    layar: [['f=Kalau layarnya mati pas kamu presentasi?|z=Aku gambar di udara.|f+Aku yang jadi grafiknya.'], ['z=(foto namanya di layar) Liat.|c!Nama kamu gede kali. Bangga aku.']],
+    penguji: [['z=Sekarang aku pengujinya. Saudara Febri.|f=Iya, Bu.|z=Kenapa kemarin lama bales?|f!Bu, itu revisi minor.'], ['z=Duduk di kursi penguji sebentar. ..Oh, dari sini yang presentasi keliatan kecil.|z+Pantes mereka baik-baik aja sebenernya.']],
+    podium: [['f+Aku duduk paling depan. Kalau lupa, liat aku aja.|z=Kalau liat kamu malah lupa semua.'], ['c+Anggap aja aku duduk di baris depan.|z+Baris depan. Nomor tiga. Oke.']],
+    snack: [['f=Kotaknya kurang satu.|z!Bukan aku.|f=Aku belum nuduh.|z~Cuma persiapan.'], ['z=Kuambil satu, kutulis di catatan: utang snack.']],
+    kursi: [['f=Kursinya empuk. Pantes yang nonton pada tidur.|z!Kamu jangan tidur pas aku maju.|f+Aku melek paling lebar.'], ['z=Nyobain jadi penonton. Ngebayangin aku di depan sana.|z+Ga serem-serem kali. Kayaknya.']]
+  },
+  pantai: {
+    huruf: [['z=Kamu berdiri di huruf U. Aku di huruf B.|f=Kenapa?|z+Ga ada artinya. Biar kamu mikir.', 'f=Hurufnya ada yang miring.|z+Abis didudukin orang foto. Termasuk kita.'], ['z=Foto sendiri di huruf-huruf ini. Minta tolong Dara, hasilnya jempol semua.']],
+    layang: [['z=Kalau layangannya surat, kamu baca ga?|f=Kubaca. Kutarik pelan-pelan, biar ga sobek.'], ['z=Terbang dong. Bilangin ke yang jauh, aku di sini.']],
+    pondok: [['f+Anginnya kencang. Pegang topimu.|z=Aku ga pakai topi.|f+Ya udah, pegang aku.'], ['z=Pondok buat enam orang, isinya aku sama rujak.', 'c=Bunyi ombaknya kedengeran?|z+(voice note: brushhh) Itu aku yang bunyiin.']],
+    pondok2: [['z=Yang ini pondok kita.|f=Kata siapa?|z+Ada ukiran F-nya.|f=Itu kayaknya "Fauzan".|z~Ssst.'], ['z=Pondok kita masih ada. Aku cek dulu, buat laporan.']],
+    nulis: [['f=Kamu tulis, aku jagain dari ombak.|z+Gimana caranya?|f=Kubilangin baik-baik.'], ['z=Nulis di pasir, difoto cepet-cepet. Kalah cepat dikit, tinggal hurufnya separuh.']],
+    kayu: [['z=Duduk di atasnya yuk.|f=Kuat ga?|n=Krek.|z!..Berdiri. Berdiri pelan-pelan.'], ['z=Kayu, kamu dari mana? Ketemu orang Jawa ga di jalan?']],
+    ban: [['f=Ini ban apa donat?|z+Donat.|f!Jangan digigit.'], ['z=Ban dua, nganggur dua-duanya. Yang satu harusnya buat dia.']],
+    perahu: [['f+Kalau mabuk laut, kamu megangin aku yaa.|z=Kalau aku yang mabuk?|f=Kita jadi beban Apa Kaoy.'], ['z=Kalau sayangg ikut, pasti dia yang paling semangat, terus paling pucat.']],
+    meja: [['z+Yang duri aku, yang daging kamu.|f=Kok baik?|z~Bercanda. Kebalik.'], ['z=Ikan bakar satu porsi buat sendiri. Mewah. ..Kebanyakan.']],
+    meja2: [['f=Asapnya pindah ke kamu lagi.|z!Dia suka aku!|f+Siapa yang engga.'], ['z=Asapnya nempel di rambut. Nanti malam bantalku wangi ikan.']],
+    tikar: [['f+Tikarnya kubersihin dulu dari pasir.|z=Percuma, ini pantai.|f+Ya usaha.', 'z=Kalau mataharinya turun, jangan ngomong dulu yaa.|f=Kenapa?|z+Biar inget warnanya.'], ['z=Senja sendirian. Mataharinya sama aja bagusnya. Cuma ga ada yang dicolek buat bilang "liat deh".']],
+    istana: [['z=Kamarku yang di menara.|f=Kamarku?|z~Di pos satpam.|f-Turun pangkat.'], ['z=Kukasih dua orang dari ranting. Yang tinggi itu dia.']],
+    ayunan: [['f=Pegangan.|z=Jangan kencang.|f=Segini?|z+..Kencang dikit.', 'z=Gantian, kamu yang duduk.|f=Kakiku nyeret pasir.|z+Panjang kali😭'], ['z=Ayun sendiri pakai kaki. Pelan. Ga ada yang dorong.', 'c=Lagi main ayunan yaa?|z!INI UDAH SEREM LHO.|c+Kedengeran krik krik-nya di voice note tadi.']],
+    suar: [['f=Kalau kita kepisah di keramaian, aku berdiri di tempat tinggi aja yaa.|z+Aku ga perlu. Kepala kamu udah kayak suar.'], ['z=Lampunya muter. Tiga detik terang, tiga detik gelap. Kayak "sedang mengetik"-nya dia.']],
+    bangku: [['n=Mereka duduk liatin laut tanpa ngomong.|f+Ini enak yaa.|z+Iyaa. Diemnya ga canggung.'], ['z=Laut, titip salam. Yang di seberang sana, orangnya tinggi, senyumnya lama.']]
+  },
+  semadu: {
+    papan: [['f=Dari huruf S-nya kita foto.|z=Kamu jongkok. Ketinggian.'], ['z=Foto papan doang. Pulau ini nunggu kita berdua, aku cuma ngecek.']],
+    parkir: [['z=Aku yang pegang karcis. Kamu suka ilangin.|f=Itu sekali.|z~Dua kali. Yang satu kamu makan.|f!Nempel di roti itu!'], ['z=Karcisnya kusimpan. Koleksi: pulau, tanpa sayangg, satu lembar.']],
+    tengah: [['f=Jangan liat ke bawah kalau takut.|z=Aku ga takut.|f+Terus kenapa bajuku ditarik?|z~Biar KAMU ga takut.'], ['z=Di tengah jembatan. Ke kiri kota, ke kanan pulau. Sinyal satu bar.|c+Sampai kok satu barnya.']],
+    buntal: [['z=Ikan buntal kalau marah gede. Kayak siapa yaa.|f=Aku ga bilang apa-apa.'], ['z=Plastikku kubawa pulang. Ikannya senyum. Kayaknya.']],
+    hammock: [[], ['z=Ayunannya muat dua, tapi katanya jangan. Dulu tetep dicoba, terus jatuh.', 'c=Jangan ketiduran di situ, banyak nyamuk.|z!PLAK. ..Telat.']],
+    api: [['f=Kayunya kutambah satu.|z=Jagungku jangan gosong.|f+Gosong dikit itu rasa.|z~Itu alasan.'], ['z=Apinya anget. Tapi beda angetnya.']],
+    hati: [['z=Kamu kiri, aku kanan.|f=Kenapa?|z+Pose kemarin kebalik. Poniku ketutup.'], ['z=Duduk sendiri di bingkai hati. Yang lewat pada senyum kasian. Aku lagi nunggu kok!', 'z=(foto separuh bingkai) Separuhnya kamu isi sendiri dari sana.|c+(ngirim foto setengah hati pakai tangan) Nih.']],
+    tikar: [['f=Aku bawain kacang.|z=Beli di mana?|f+Kantong kamu.'], ['z=Gelar tikar buat satu orang, lipat dikit biar ga keliatan kosong.']],
+    bintang: [['z=Yang paling terang itu aku.|f=Itu lampu kapal.|z~Ya udah, yang sebelahnya.'], ['z=Bintang yang itu dari tadi ngikut. Kunamain. Lima huruf, depannya F.', 'c=Di sana keliatan bintang?|z+Banyak.|c+Di sini dikit. Bagi yaa.']],
+    perahu: [['f=Namanya Putroe Laot. Putri laut.|z+Nah. Itu aku.|f+Pantes perahunya cerewet mesinnya.'], ['z=Pulang naik perahu sendirian, duduknya di tengah. Kata Apa biar seimbang.']]
+  },
+  islamic: {
+    wudu: [['f=Aku di sebelah sana yaa. Nanti ketemu di depan.|z+Okayy. Jangan lama-lama nyisirnya.'], ['z=Airnya dingin. Seger. Ngantuknya ikut ilang.']],
+    sandal: [['z=Kutaruh berdampingan yaa.|f+Kalau satu ilang, yang satu ikut sedih.'], ['z=Sandalku sendirian di rak. Jaga diri yaa.']],
+    jadwal: [['z=Kamu setel alarm azannya sama kayak punyaku kan?|f+Sama. Beda kota aja.'], ['c=Udah salat?|z=Ini lagi liat jadwalnya.|c+Aku juga baru wudu.']],
+    kolam: [['f+Bayangan kubahnya goyang.|z=Itu karena kamu nyentuh airnya.|f=Dikit.'], ['z=Duduk di tepi kolam. Di air ada masjid, ada langit, ada aku. Kurang satu.']],
+    foto: [['z=Jaraknya segini cukup yaa. Di masjid.|f+Cukup. Yang penting satu bingkai.'], ['z=Foto sendiri dulu. Nanti yang berdua, pas momen besar. Aamiin.']],
+    bangku: [['f=Di sini suaranya pelan semua.|z+Iyaa. Burung juga kayaknya ikut sopan.'], ['z=Angin sore di halaman masjid itu paling pas buat mikir yang baik-baik.']],
+    mejaB: [['z=Tiup dulu. Panas.|f=Fuh. Fuh.|z+Punyaku juga sekalian.'], ['z=Bandrek satu. Angetnya sampai perut.|c=Malam-malam jangan pulang telat yaa.']],
+    mejaK: [['f+Kacang buka kamu, aku buka aku, makannya kamu semua.|z+Kerja sama.'], ['z=Ngupas kacang sendiri. Lama. Biasanya ada tukang kupasnya.']],
+    papan: [['z=Kalau malam hurufnya nyala.|f+Kita tunggu sampai nyala?|z+Boleh. Sambil bandrek.'], ['z=Lewat sini selalu baca papannya. Padahal udah hafal.']]
+  }
+};
+/* people: [about him when he is here, asking where he is when he is not] */
+const LAGI_ORANG = {
+  mamak: [['m=Febri, kabar Ibu di rumah sehat?|f+Alhamdulillah sehat, Mak.|m+Salam yaa. Nanti Mamak titip timphan.'], ['m=Febri belum ke sini lagi?|z-Belum, Mak.|m+Nanti juga datang. Makan dulu.', 'm+Kamu senyum sendiri liat HP.|z!Engga, Mak.|m~Salam buat Febri.']],
+  nisa: [['p=Febri, ini tester kerupuk baru. Jujur yaa.|f+Enak Kak.|z~Dia semua dibilang enak.'], ['p=Kok sendirian? Yang satu mana?|z-Lagi jauh Kak.|p+Nih, permen satu. Biar ga manyun.', 'p=Kemarin Febri nitip pesan: kamu jangan beli es dua.|z!KOK BISA NITIP?!']],
+  bangji: [['p=Bang, tebakan skor nanti malam?|f=Dua satu, bang.|z=Kalian ngomongin apa sih?'], ['p=Satu aja hari ini?|z-Satu aja bang.|p+Kursinya kubiarin dua. Siapa tau.']],
+  bukros: [['p+Febri, tolong angkatin pot ini sebentar.|f+Siap Buk.|z=Kalau aku yang angkat, biasanya pecah.'], ['p=Cowoknya mana, Neuk?|z-Lagi kerja, Buk. Jauh.|p+Yang jauh itu kalau pulang bawa rindu sekarung.']],
+  pakrt: [['p=Febri, Minggu gotong royong. Ikut?|f+Ikut, Pak.|z!Dia bilang iya ke semua orang😭'], ['p=Tamu kamu yang tinggi itu sudah pulang?|z=Sudah Pak.|p=Bagus anaknya. Nyapunya bersih.']],
+  putri: [['p=Kak Febri, main tebak-tebakan!|f=Ayo. Hewan apa yang paling manja?|p+Kak Zila!|z!Putri😭'], ['p=Kak Zila, Kak Febri kapan ke sini lagi?|z+Nanti. Kenapa?|p+Dia janji bikinin layangan.', 'p=Kakak kangen yaa?|z=Kok tau?|p+Kakak jalannya pelan.']],
+  rara: [['p+Kak, yang ini lagi beli dua gratis satu.|f=Kita berdua, gratisannya buat siapa?|z+Aku.'], ['p=Ga sama abangnya kak?|z-Lagi jauh kak.|p+Es krimnya tetep satu atau dua?|z~..Dua.']],
+  dimas: [['p=Bang, Zila kemarin pecahin piring satu.|z!KAK.|f+Nanti kuganti, Bang.|p+Bercanda. Dua.'], ['p=Kamu kerjanya cepet hari ini. Ditungguin telpon yaa?|z~..Ada lah Kak.']],
+  rani: [['p=Kalian tuh kalau jalan, langkahnya sama.|z=Masa?|f+Aku yang pelanin.'], ['p=Mana Febri?|z-Jauh Kak.|p+Ya udah, bantuin aku lipat kotak. Ampuh ngusir kangen.']],
+  lala: [['p=Fotoin aku dong, sekalian kalian kufotoin.|f+Siap.|z+Yang banyak yaa.'], ['p=Sendirian? Sini duduk. Cerita.|z+Hehe.. satu dimsum, satu cerita yaa.']],
+  lia: [['p+Kakak berdua langganan paling lama mikirnya.|f=Dia yang mikir. Aku yang megangin dompet.'], ['p=Satu sendok?|z-Satu, kak.|p+Kukasih topping dikit. Gratis. Semangat yaa.']],
+  apin: [['p=Bang, ini cabenya dua apa lima?|f=Dua bang.|z+Lima.|f-..Ikut dia bang.'], ['p=Biasanya dua porsi.|z=Satu aja bang. Yang satunya lagi di luar kota.|p+Kukasih porsi satu setengah.']],
+  cutnur: [['p+Ganteng juga yaa, Neuk.|z!Buk, orangnya denger.|f+Makasih Buk. Kelapanya dua.'], ['p=Sedotannya satu apa dua?|z-Satu Buk.|p+Ibuk kasih dua. Yang satu simpan.']],
+  naya: [['p=Kak Febri, Zila kalau di kampus ceritanya kamu terus.|z!NAYA.|f+Terus, terus?'], ['p=Muka kamu muka belum ditelpon.|z-Keliatan yaa?|p+Banget. Yuk jajan.']],
+  rafi: [['p+Bang, kapan-kapan futsal.|f+Boleh bang.|z=Dia kipernya aja. Lebar.'], ['p=Bang Febri sehat?|z+Sehat bang. Kemarin nanyain mie juga.']],
+  intan: [['p=Febri, sini. Duduk. Alisnya kurapiin.|f!Ga usah Kak.|z+Ayooo.'], ['p=Dandan cantik gini mau ketemu siapa?|z=Ga ketemu siapa-siapa Kak. Video call.|p+Nah. Itu juga ketemu.']],
+  salma: [['p=Kartu pengunjungnya atas nama siapa?|f=Febri, Buk.|p~Keperluan: menemani. Saya tulis begitu.'], ['p=Tumben datang sendiri. Tenang.|z~Maksudnya biasanya berisik yaa Buk?|p=Saya tidak bilang begitu.']],
+  ida: [['p=Nak Febri kurusan. Nambah yaa.|f+Ini udah piring kedua, Buk.|p+Ya ketiga.'], ['p=Yang biasa nemenin mana?|z-Balik dulu Buk.|p+Ya udah, Ibuk yang nemenin. Cerita.']],
+  tika: [['p=Kak, kalian ketemunya gimana?|z=Panjang.|f+Pendeknya: aku beruntung.|p!AAAA.'], ['p=Kak, LDR itu berat ga?|z=Berat di kuota.|p+Di hati?|z-..Nah itu.']],
+  fajar: [['p=Bang, motornya enak ga dipakai bonceng?|f+Yang dibonceng yang bikin enak.|z~Ampun.'], ['p=Sendirian kak? Mau bareng ke perpus?|z+Duluan aja. Aku nunggu telpon bentar.']],
+  satpam: [['p=Mas, helmnya jangan lupa.|f+Siap Pak. Dua-duanya udah.'], ['p=Mas-nya yang "nganter" itu ga datang?|z-Lagi ga nganter, Pak.|p=Bukunya kosong satu baris hari ini.']],
+  irfan: [['p=Febri, kalau dia bilang "sudah sembilan puluh persen", itu artinya?|f~Empat puluh, Pak.|p+Kamu paham.|z!Kalian kompak dari kapan?!'], ['p=Revisinya sendirian? Semangat. Yang jauh juga mendoakan.|z+..Bapak tau juga rupanya.']],
+  maneh: [['p=Nak, ini mangga mudanya cicip dulu.|f!Asem!|z+Hahaha mukanya!'], ['p=Satu bungkus aja? Biasanya ada yang ikut minta.|z-Yang minta lagi jauh, Buk.']],
+  wali: [['p=Bang, kelapanya mau dibelahin gaya apa?|f=Ada gaya apa aja?|p+Satu aja. Tapi kelihatan keren.'], ['p=Sendiri, Dek? Kelapanya yang kecil aja yaa, pas.|z+Yang besar aja bang. Aku lagi butuh.']],
+  kaoy: [['p=Kalau berdua di laut, yang satu lihat depan, yang satu lihat ombak.|f=Aku lihat ombak, Apa.|z+Aku lihat depan.|p+Nah. Jadi.'], ['p=Nunggu siapa liat laut terus?|z=Ga nunggu, Apa. Kangen aja.|p+Laut itu paling sabar dengar orang kangen.']],
+  dara: [['p=Kak Febri lari yuk! Sampai perahu!|f!Aku kalah duluan boleh ga?|z+Ayo sayangg, masa kalah sama Dara.'], ['p=Abang yang tinggi mana?|z-Lagi pulang.|p+Nih, kerang buat dia. Yang bolong, biar bisa dikalungin.']],
+  din: [['p=Bang, kipasin aranya sebentar.|f+Siap.|z!Jangan kencang-kencang, abunya ke aku😭'], ['p=Ikannya separuh aja yaa, sendiri soalnya?|z~Bang. Aku sanggup utuh.']],
+  yus: [['p=Kalian yang dulu jatuh dari hammock itu yaa?|z!Kak, itu rahasia.|f+Udah terkenal kita.'], ['p=Duduk aja, Zila. Sinyalnya bagus di kursi pojok.|z+Kak Yus ngerti kali.']],
+  amin: [['p=Kalau sudah niat baik, jalannya dimudahkan, Nak.|f+Aamiin, Teungku.|z+Aamiin.'], ['p=Sendiri, Zila? Salam untuk Febri.|z+InsyaAllah disampaikan, Teungku.']],
+  leman: [['p=Ini lampu kolam tadi saya bersihin. Bagus buat berdua duduk-duduk.|f+Makasih Pak Leman.'], ['p=Sandalnya cuma satu pasang hari ini.|z-Iyaa Pak. Yang besar lagi pulang.']],
+  mun: [['p=Cangkirnya sepasang. Tinggal itu aja.|z+Pas.|f+Pas.'], ['p=Satu gelas? Tak kasih yang agak penuh.|z+Hehe.. makasih bang.']],
+  mala: [['p=Ini kacangnya kubungkus dua, biar ga rebutan.|z~Nanti tetep kuambil punyanya.'], ['p=Ngupas sendiri dong hari ini.|z-Iyaa kak. Tukang kupasnya lagi jauh.']],
+  belang: [['f=Dia ngikut kita dari tadi.|z+Dia ngira kamu bawa ikan.|f+Aku bawa kamu.'], ['z=Belang, kamu ada pacar ga?|z=..Dia ngedip. Ada rupanya.', 'z=(foto Belang) Dia nanyain kamu.|c=Nanya apa?|z+"Meow."']]
+};
+for (const m in LAGI) for (const id in LAGI[m]) { const [a, b] = LAGI[m][id].map(l => l.map(s => adegan(s))), T = DUO[m] ||= {}, K = KABAR[m] ||= {}; if (id === 'bed' || id === 'desk' || id === 'saji') T[id] = {}; if (a.length && id !== 'motor') { const D = T[id] ||= {}; if (!D.f) (D.L?.length ? D.L : D.E?.length ? D.E : D.B ||= []).push(...a); } if (K[id] && typeof K[id][0][0] === 'string') K[id] = [K[id]]; if (b.length) (K[id] ||= []).push(...b); }
+for (const m in KABAR) for (const id in KABAR[m]) if (typeof KABAR[m][id][0][0] === 'string') KABAR[m][id] = [KABAR[m][id]];
+const SENDIRI = {}; for (const k in LAGI_ORANG) { const [a, b] = LAGI_ORANG[k].map(l => l.map(s => adegan(s, k))); (EKOR[k] ||= []).push(...a); SENDIRI[k] = b; }
+
 /* Febri walks up beside her and looks where she looks */
 async function sebelah(s) { const k = febri.x < zila.x ? -1 : 1, c = [k, -k].map(q => near(zila.x + q * 30, zila.y + 3)), ok = c.filter(p => Math.abs(p[0] - zila.x) > 20 && Math.hypot(p[0] - zila.x, p[1] - zila.y) < 54), [x, y] = ok[0] || c[0]; febri.follow = false; G.busy = true; await Promise.race([febri.go(x, y), wait(2600)]); febri.stop(); G.busy = true; febri.dir = Math.hypot(febri.x - zila.x, febri.y - zila.y) < 70 ? s.d ?? 0 : dirOf(zila.x - febri.x, zila.y - febri.y); }
 const DUO_BARU = (m, s, D, lama) => async () => {
@@ -1536,24 +1729,314 @@ const DUO_BARU = (m, s, D, lama) => async () => {
       if (D.D && L) { await berdua(...D.D); await talk(L); return; }
       if (L || D.lanjut) { await sebelah(s); if (D.pra) await D.pra(); G.busy = true; if (!L) { febri.follow = true; return await lama(); } await talk(L); febri.follow = true; return; }
       if (D.E?.length) G.ekor = next(`e_${m}_${s.id}`, D.E);
-    } else if (!F && !febri.vis && KABAR[m]?.[s.id] && next(`k_${m}_${s.id}`, [0, 1, 0])) G.ekor = KABAR[m][s.id];
-    return await lama();
+    } else if (!F && !febri.vis && KABAR[m]?.[s.id]?.length && next(`k_${m}_${s.id}`, [1, 1, 0])) G.ekor = next(`kb_${m}_${s.id}`, KABAR[m][s.id]);
+    const r = await lama(); if (G.ekor && !febri.vis && map.id === m && !G.ride && !G.fading && $('panel').hidden) { const e = G.ekor; G.ekor = null; await talk(e); } return r;
   } finally { G.ekor = null; }
 };
 for (const m in SPOTS) for (const s of SPOTS[m]) { const D = DUO[m]?.[s.id]; if (!D && !KABAR[m]?.[s.id]) continue; s.f = DUO_BARU(m, s, D, s.f); }
-for (const k in EKOR) if (CHAT[k] && EKOR[k].length) { const lama = CHAT[k]; CHAT[k] = async (...a) => { if (withF() && febri.follow && map.id !== 'masjid' && !(k === 'rani' && G.q === 8)) G.ekor = next('o_' + k, EKOR[k]); if (G.ekor && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 58) febri.go(...near(zila.x + (febri.x < zila.x ? -36 : 36), zila.y + 6)); try { const r = await lama(...a); if (G.ekor && febri.map === map.id && !G.ride && !G.fading) { const e = G.ekor; G.ekor = null; await talk(e); } return r; } finally { G.ekor = null; } }; }
+for (const k in EKOR) if (CHAT[k]) { const lama = CHAT[k]; CHAT[k] = async (...a) => { if (withF() && febri.follow && map.id !== 'masjid' && !(k === 'rani' && G.q === 8)) G.ekor = next('o_' + k, EKOR[k]); else if (!febri.vis && SENDIRI[k]?.length && next('s2_' + k, [1, 0, 1])) G.ekor = next('s_' + k, SENDIRI[k]); if (G.ekor && withF() && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 58) febri.go(...near(zila.x + (febri.x < zila.x ? -36 : 36), zila.y + 6)); try { const r = await lama(...a); if (G.ekor && !G.ride && !G.fading) { const e = G.ekor; G.ekor = null; await talk(e); } return r; } finally { G.ekor = null; } }; }
 const KEDIP = DUO.kamar._mem.E; delete DUO.kamar._mem;
 WHO.fchat = ['Febri · chat', 0, 330];
+/* ================= small talk over their heads: he notices what she does, she thinks of him when he is away =================
+   every entry: [with him, alone]; runs only while she is free to walk */
+const A_ = l => l.map(s => adegan(s)), UL = o => Object.fromEntries(Object.entries(o).map(([k, [a, b]]) => [k, [A_(a), A_(b)]]));
+const ULAH = UL({
+  diam: [['f=Kamu mikirin apa?|z=Ga ada.|f~Mukanya ada.', 'f+Bengongnya lucu.|z~Jangan diliatin.', 'f=Mau ke mana kita?|z=Bentar, lagi loading.', 'z=Syg.|f+Dalemm.|z+Ga papa. Ngecek aja.', 'f=Capek?|z=Engga. Enak aja diem gini.|f+Ya udah, aku ikut diem.', 'f=Ada bulu mata di pipi kamu.|z=Mana?|f+Udah. Kutiup.', 'z=Kamu kok liatin aku terus.|f+Yang lain kurang menarik.', 'f=(ngitung) ..tujuh, delapan.|z=Ngitung apa?|f+Kedipan kamu.', 'z=Kalau diem gini, kamu bosen ga?|f+Diem sama kamu itu beda.'],
+    ['z=Mmm.. telpon sayangg aja kali yaa.', 'z-Sepi yaa..', 'c=Lagi apa?|z=Berdiri.|c=Terus?|z+Berdiri lagi.', 'z=Kalau dia di sini, pasti udah nanya "mikirin apa?"', 'z~(buka chat) (tutup chat) (buka lagi)', 'c+Cuma mau bilang hai.|z+Hai juga.', 'z=Enaknya ngapain yaa..', 'c=Udah makan?|z~Nanti.|c=Sekarang.|z+Iyaa iyaa.', 'z+Hehe.. keinget yang kemarin dia kesandung.', 'z=Lima menit lagi kalau dia ga chat, aku yang chat.|c+Hai.|z!Empat menit!']],
+  mondar: [['f=Kamu mondar-mandir nyari apa?|z=Nyari.. lupa.', 'f!Pusing aku liatnya.|z+Olahraga.', 'f+Setrikaan kalah ini.|z~Biarin, biar licin.', 'f=Kiri, kanan, kiri.. aku ikut yang mana?|z+Yang kanan!'], ['z=Mondar-mandir. Kalau diem malah kangen.', 'z=Tadi aku mau ngambil apa yaa..', 'z+Jalan di tempat sambil nunggu chat. Sehat.']],
+  lari: [['f!Tungguuu!|z+Ayo, lambat kali!', 'f=Dikejar siapa sih?|z+Dikejar kamu!', 'z+Yang sampai duluan, ditraktir!|f!Kamu curi start!', 'f-Kakiku panjang, napasku pendek.|z+Hahaha'], ['z+Lari dikit. Ga ada yang nyuruh pelan-pelan.', 'z-Hah.. hah.. ga ada yang bisa kusalahin kalau capek.', 'z=Kalau sama dia, pasti udah ada yang teriak "tungguuu".']],
+  dempet: [['f=Permisi, ini kaki aku.|z+Oh. Kirain lantai.', 'f+Deket kali.|z~Kenapa? Ga boleh?|f+Boleh. Banget.', 'z+(nyenggol bahu Febri)|f+(nyenggol balik, pelan)', 'z=Kamu wangi.|f=Sabun biasa.|z+Ya tetep.'], []],
+  jauh: [['z=Sayangg, sini dong, jauh kali.', 'f+Aku di sini kok. Kamu jalan aja dulu.', 'z=Kamu jagain situ yaa!|f+Siap, Kapten.'], []],
+  hujan: [['f=Hujan. Sini, deketan.|z+Payungnya satu aja yaa.', 'z+Hujaaan!|f!Jangan hujan-hujanan. Nanti pilek.|z~Dikit.'], ['z=Hujan. Kalau ada dia, payungnya pasti miring ke aku.', 'c=Di sana hujan?|z=Iyaa.|c=Neduh dulu yaa.']],
+  reda: [['f+Udah reda. Bau tanahnya enak.|z+Iyaa. Yuk lanjut.'], ['z+Udah reda. Langitnya kayak abis dicuci.']],
+  senja: [['z+Liat langitnya..|f+Liat. Aku foto kamu yaa, langitnya bonus.', 'f=Jingga semua. Muka kamu juga.|z~Itu karena kamu liatin.'], ['c+Liat langit sekarang.|z+Udah. Kita kompak.', 'z=Senja.. jam segini biasanya kami telponan.']],
+  malam: [['f=Udah gelap. Pegangan yaa.|z+Modus.|f+Iya.', 'z=Bulannya ngikutin kita.|f+Dia juga pengen ikut jalan.'], ['c=Udah di rumah?|z=Bentar lagi.|c=Kabarin kalau udah yaa.', 'z=Malam gini suaranya jangkrik semua. Sama suara kangen.']],
+  pagi: [['f+Pagi, cantik.|z~Belum mandi.|f+Tetep.'], ['c+Pagi sayangg. Udah bangun?|z+Udah. Dari tadi. ..Lima menit.', 'z=Pagi. Chat pertama siapa yaa hari ini..']],
+  motor: [['f=Pelan-pelan yaa.|z=Ini udah pelan.|f!Itu ayam!', 'z+Pegangan!|f+Udah dari tadi.', 'f=(teriak) KAMU NGOMONG APA?|z!(teriak) GA DENGER!', 'f+Kalau gini aku bisa liat poni kamu terbang.', 'z=Kamu ketiduran yaa di belakang?|f=Engga. Lagi menikmati hidup.'], ['z+Ngeeeng..', 'z-Jok belakangnya kosong. Motornya jadi enteng kali.', 'z=Helm satu lagi digantung aja dulu. Nanti juga ada yang pakai.', 'z=Biasanya ada yang bawel, "pelan-pelan, pelan-pelan".|z+..Ya udah, pelan-pelan.']],
+  oyen: [['f+Oyen ngikut kita.|z=Dia ngikut kamu. Kamu bau ikan.|f!Kapan?!', 'o=Meow.|f=Katanya apa?|z+"Kenapa kalian ga duduk, biar aku dipangku."', 'f=(jongkok) Pus, pus.|o=..|z+Ditolak. Hahaha'], ['o=Meow.|z=Iyaa, aku juga nungguin dia.', 'z=Oyen, kamu temenku satu-satunya hari ini.|o=Meow.|z+Jangan GR.', 'z=Kamu ngikut aku apa nyari Febri?|o=(nengok ke pintu)|z-..Sama.']],
+  dompet: [['f=Uangnya tinggal dikit yaa?|z~Ssst. Jangan keras-keras.|f+Nanti aku yang jajanin.'], ['z-Dompetku tipis kali. Kerja dulu kayaknya.', 'z=Uang segini.. cukup buat satu es krim. Prioritas.']],
+  baju: [['f+Bajunya bagus.|z=Yang ini?|f+Yang makai.', 'f=Aku belum bilang yaa? Cantik hari ini.|z~Udah. Tiga kali.|f+Empat.'], ['z=Kalau dia liat baju ini, komentarnya pasti "bagus". Titik. Ga kreatif.']],
+  dandan: [['f=Kamu abis dandan yaa? Ada yang beda.|z=Apanya?|f!..Semuanya. Jawabanku aman kan?', 'f+Pipinya pink. Itu blush apa aku?|z~Blush. ..Dua-duanya.'], ['z=Sayang kali udah dandan. Foto dulu, kirim.|c!WAH.|z+Hehe.']]
+});
+/* where they just arrived */
+const TIBA = UL({
+  kamar: [['f=Kamar kamu wangi.|z+Abis disemprot pas kamu di tangga.|f=Rumah kamu ga ada tangganya.|z~Ya pokoknya itu.', 'z+Balik ke markas.|f+Aku duduk mana?|z=Di mana aja. Asal jangan di Oyen.'], ['z=Nahh.. kamar. Sepi, tapi punyaku.', 'z=Masuk kamar, yang pertama diliat foto dia. Kebiasaan.']],
+  rumah: [['f+Assalamualaikum, Mak.|m+Waalaikumsalam. Masuk, Febri.|z=Aku ga disambut?', 'f=Wangi masakan.|z+Kita datang di jam yang tepat.'], ['z+Assalamualaikuum.|m=Waalaikumsalam. Sendiri aja?|z-Sendiri Mak.', 'm=Zila, sandalnya dirapiin.|z~Baru juga masuk😭']],
+  jalan: [['f+Udaranya enak. Jalan kaki aja yaa.|z+Iyaa. Biar lama.', 'z=Kita ke mana dulu?|f+Ikut kamu.|z~Jawaban kamu itu terus.'], ['z=Keluar sendiri dulu. Cari angin.', 'z=Jalan sendirian, langkahnya jadi cepet. Ga ada yang ditungguin.']],
+  utama: [['f=Ramai. Sini tangannya.|z+Takut aku ilang?|f+Takut aku yang ilang.', 'z=Kita cuma beli satu barang yaa.|f~Aku bawa tas kosong dua, buat jaga-jaga.'], ['z=Rame gini malah kerasa sendiriannya.|z+Ya udah, jajan.', 'c=Lagi di kota?|z!Serius, kamu pasang GPS yaa😭']],
+  mart: [['f=Daftar belanjanya mana?|z=Di kepala.|f~Berarti kita pulang bawa es krim.', 'z+Brrr. AC-nya.|f+Nih, tanganku anget.'], ['z=Masuk mau beli satu. Kita liat keluarnya berapa.', 'c=Beli apa?|z=Sabun.|c~Sama?|z+..Es krim.']],
+  mentai: [['f+Permisi, mau pesan senyumnya satu.|z~Habis kak.|f=Itu masih ada.'], ['z+Wangi mentai. Semangat kerja!', 'z=Foto dia yang di dinding masih senyum. Oke, mulai kerja.']],
+  mixue: [['z+Aku dua rasa!|f+Aku ngabisin sisa kamu.|z~Ga bakal ada sisa.'], ['z=Meja biasa kosong. Aku sendiri dulu yaa, meja.']],
+  studio: [['f=Di sini aku paling kusam yaa.|z+Ga papa, kamu dasarnya udah bagus.|f!Dipuji!'], ['z+Lampunya selalu bikin semangat.', 'c=Semangat kerjanya.|z+Siap. Nanti kukirim hasilnya.']],
+  kampus: [['f+Aku anter sampai mana?|z+Sampai lulus.', 'z=Kalau ketemu dosenku, senyum.|f=Terus?|z~Terus kita belok.'], ['z=Kampus. Langsung inget revisi.', 'c+Semangat kampusnya!|z-Kirim semangatnya yang banyak.']],
+  kelas: [['f=Papannya penuh.|z=Jangan dibaca. Nanti ikut pusing.'], ['z=Kursi biasa. Sebelahnya kosong, kayak biasa.']],
+  perpus: [['f=(bisik) Kenapa kita jinjit?|z+(bisik) Ga tau. Otomatis.'], ['z=(bisik) Halo, buku-buku.']],
+  seminar: [['f+Nanti aku duduk situ. Udah kupilih.|z=Kenapa situ?|f+Paling deket sama kamu.'], ['z=Ruangannya kosong aja udah bikin deg-degan.']],
+  pantai: [['z+LAUUUT!|f+Tiap ke sini teriaknya sama.|z+Lautnya juga sama!', 'f=Sandalnya dibawain sini.|z+Hehe.. makasih. Pasirnya anget.'], ['z=Laut. Aku datang sendiri dulu yaa hari ini.', 'z=Anginnya kencang. Kangennya ikut keterbangan dikit.']],
+  semadu: [['f=Sampai. Kita doang ini?|z+Kita, cemara, sama Kak Yus.'], ['z=Nyebrang sendirian. Jembatannya jadi panjang kali.']],
+  islamic: [['f+Adem yaa.|z+Iyaa. Ngomongnya pelan-pelan.'], ['z=Duduk bentar di sini. Biasanya pikiran ikut rapi.']]
+});
+/* walking past or standing by something, without touching it */
+const LEWAT = {};
+const LEWAT_K = {
+  kamar: {
+    bed: [['f=Kasurnya manggil kamu tuh.|z~Aku kuat. ..Lima menit lagi engga.', 'f+Bonekanya bertambah satu.|z+Namanya Febri Junior.'], ['z=Kasur.. jangan natap aku gitu.', 'z=Boneka bebeknya kupeluk dulu bentar.']],
+    desk: [['f=Laptopnya masih nyala.|z=Biar keliatan rajin.', 'f+Ada catatan kecil di meja. "Semangat, calon sarjana".|z+Itu tulisan kamu!'], ['z-Laptop, jangan liat aku. Aku tau.', 'z=Catatan kecil dari dia masih nempel. Lemnya kuat. Kayak orangnya.']],
+    guitar: [['f=Gitarnya kupinjem bentar boleh?|z+Boleh. Asal lagunya buat aku.'], ['z=Gitarnya berdebu dikit. Nunggu yang bisa main.']],
+    vanity: [['f=Botolnya makin banyak.|z=Itu keluarga.'], ['z=Lipstiknya nengok ke aku semua.']],
+    ward: [['f=Ini pintunya ganjel apa?|z~Jangan dibuka. Longsor.'], ['z=Jaketnya ketinggalan di dalam sini. Masih wangi dia dikit.']],
+    mirror: [['f=Kamu ngelirik kaca lagi.|z!Engga!|f+Barusan. Dua kali.', 'f+Di kaca ada dua orang. Yang kiri cantik.|z+Yang kanan juga lumayan.'], ['z=(ngelirik kaca) ..Oke juga.', 'z=Kaca ini biasanya isinya dua orang.']],
+    table: [['f=Ada remah timphan.|z~Itu dekorasi.'], ['z=Cangkir dia kutaruh di situ terus. Biar siap.']],
+    window: [['f+Gordennya kebuka. Langitnya masuk.|z+Cantik yaa.'], ['z=Di luar sana.. arahnya ke mana yaa kota dia.']],
+    mem: [['f=Foto yang di Sabang miring.|z+Biarin. Kamunya juga miring.'], ['z+(benerin foto yang miring) Nah. Senyum kamu ga ketutup lagi.']],
+    vinyl: [['f+Lagunya masih yang itu.|z+Selama-lamanya.'], ['z=Lagu ini kalau didengerin sendiri panjang kali.']],
+    plant: [['f=Ijo tambah gemuk.|z!Jangan dibilang gemuk, nanti layu.'], ['z=Ijo, kamu jaga rumah. Aku jaga hati.|z~..Apaan sih aku.']],
+    shelf: [['f=Ada buku yang kebalik.|z=Itu sengaja. Yang itu lagi kuhukum. Endingnya sedih.'], ['z=Harusnya baca. Harusnya.']],
+    lamp: [['f=Lampunya kedip.|z+Dia ngasih kode kamu disuruh pulang. Bercanda.'], ['z=Lampu kecil, temenin yaa.']]
+  },
+  rumah: {
+    kue: [['f=Kamu ngelewatin toples tapi jalannya pelan.|z~Kebetulan.'], ['z=Lewat doang. Lewat.. ..satu aja.']],
+    kulkas: [['f=Kulkasnya dengung.|z+Dia manggil aku.'], ['z=Ada apa yaa di kulkas.. padahal baru buka.']],
+    kompor: [['f+Mamak masak apa ini, wangi kali.|m+Rahasia. Nanti Febri cobain.'], ['m=Jangan berdiri situ, Zila, kena cipratan.|z=Iyaa Mak.']],
+    sofa: [['f+Sofanya ngajak duduk.|z+Duduk yuk.'], ['z=Sofa kosong satu sisi. Selalu sisi yang itu.']],
+    tv: [['z=Sinetronnya udah mulai!|f=Yang kemarin nangis itu?|z+Sekarang giliran ibunya.'], ['z=TV-nya ngomong sendiri. Kayak aku.']],
+    wait: [['f=Dari luar jendela ini keliatan kamu lho.|z!Jadi selama ini keliatan aku ngintip?!'], ['z=Ngecek jendela. Ga nunggu siapa-siapa kok.']],
+    foto: [['f+Kamu senyumnya sama kayak Mamak.|m+Nah, pinter Febri.'], ['z=Foto keluarga. Sebentar lagi ganti yang baru.. bareng dia.']],
+    saji: [['f=Aku ga laper kok.|n=Kruyuk.|z+Perut kamu ga bisa bohong.'], ['z=Tudung saji. Kotak misteri paling enak di rumah.']],
+    sepatu: [['f=Sandalku mana yaa?|z~Ga tau. (senyum)'], ['z=Sandal tamu kosong. Kapan keisi lagi yaa.']],
+    kalender: [['f=Lingkaran merahnya nambah.|z~Kamu ngitungin?'], ['z=Berapa hari lagi yaa.. udah kutau sih. Ngecek aja.']]
+  },
+  jalan: {
+    mangga: [['f=Mangganya goyang. Nanti jatuh.|z+Diri di bawahnya, kamu yang nangkep.'], ['z=Mangga jatuh jam berapa biasanya yaa.']],
+    eskrim: [['f=Kaki kamu belok sendiri ke kulkas es.|z!Ini kakinya, bukan aku.'], ['z=Kulkas es krim.. kita ketemu lagi.']],
+    teras: [['f+Terasnya adem.|z+Nanti sore duduk situ yaa.'], ['z=Bangku teras. Tempat nunggu resmi.']],
+    bugenvil: [['f+Bunganya senada sama baju kamu.|z+Aku emang janjian sama dia.'], ['z=Bunganya rontok satu. Kusimpan.']],
+    tebu: [['f=Hati-hati, parit.|z=Iyaa, Pak.'], ['z=Hati-hati, parit.|z~..Aku ngomong sendiri gaya dia.']],
+    meunasah: [['f=Suara ngajinya bagus.|z+Itu Putri sama temen-temennya.'], ['z=Meunasah jam segini tenang.']],
+    kursi: [['f=Wangi kopi.|z+Mampir?|f+Kamu yang ngajak lho yaa.'], ['z=Warkop. Kursi dia kosong satu.']]
+  },
+  utama: {
+    mie: [['f!Wangi mie-nya!|z+Kamu baru makan.|f=Itu tadi.'], ['z=Wangi mie Aceh. Aku lemah.']],
+    butik: [['f=Kamu melambat di depan butik.|z~Angin.'], ['z=Yang maroon masih dipajang. Jangan laku dulu yaa.']],
+    kolam: [['f=Percikannya dingin.|z+Seger kan.'], ['z=Air mancur. Ada koinku yang kemarin di situ.']],
+    bangku: [['f=Duduk bentar?|z+Kamu yang capek yaa?|f~Nemenin kamu capek.'], ['z=Bangku taman. Bangku kami. Ada bekas es krimnya.']],
+    atm: [['f=Mau ambil uang?|z-Mau ngambil harapan.'], ['z-ATM, tolong kasih kabar baik.']],
+    laundry: [['f+Mesinnya muter, kamunya ikut muter kepalanya.|z+Hipnotis.'], ['z=Selimut orang warnanya lucu-lucu.']],
+    halte: [['f=Kita naik yang mana?|z+Ga naik. Duduk doang.'], ['z=Tiap labi-labi berhenti, tetep aja nengok.']],
+    dimsum: [['f=Itu tempat kerja kamu. Keren.|z+Kan ada aku.'], ['z=D\'Mentai. Nanti shift, sekarang lewat.']],
+    mixue: [['f+Dua cup?|z!KAMU BACA PIKIRANKU.'], ['z=Mixue. Lagunya udah nyangkut dari sini.']],
+    beauty: [['f=Nanti ada tulisan "Zila Beauty Studio".|z+Aamiin paling kencang.'], ['z=Suatu hari papan namanya punyaku.']]
+  },
+  mart: {
+    es: [['f=Kamu udah di depan kulkas es sebelum pintunya nutup.|z+Efisien.'], ['z=Es krim dulu apa sabun dulu. Pertanyaan berat.']],
+    camilan: [['f=Jangan liat kanan. Ada diskon.|z!MANA?'], ['z=Keripik. Kita ga kenal yaa.']],
+    koran: [['f=Kamu baca zodiak lagi?|z=Ngecek nasib kita.'], ['z=Ada majalah. Ada gosip. Ada waktu.']],
+    dingin: [['f=Kacanya berembun. Gambar aja.|z+(gambar bebek)'], ['z=Kopi dia yang kaleng itu masih ada. Kebiasaan nyariin.']]
+  },
+  kampus: {
+    kantin: [['f=Buk Ida senyum ke kita.|z+Ke dompet kamu.'], ['z=Wangi gorengan. Fokus. ..Ga bisa.']],
+    balai: [['f=Mau belajar apa mau rebahan?|z+Belajar rebahan.'], ['z=Balai Baca sepi. Cocok buat nangis revisi.']],
+    kolam: [['f=Ikannya nyamperin.|z+Mereka tau aku bawa roti.'], ['z=Halo ikan. Hari ini ga bawa roti, bawa keluhan.']],
+    mading: [['f=Aku cari nama kamu dulu.|z=Ga ada. Belum.'], ['z=Mading. Cek dikit, siapa tau ada keajaiban.']]
+  },
+  pantai: {
+    ayunan: [['f=Ayunannya kosong.|z!Lari!'], ['z=Ayunan kosong dua. Kayak nunggu kami.']],
+    istana: [['f=Jangan diinjek, itu istana kamu.|z+Istana KITA.'], ['z=Istananya masih berdiri. Ombaknya baik hari ini.']],
+    perahu: [['f=Itu perahu Apa Kaoy?|z+Iyaa. Catnya baru.'], ['z=Perahunya goyang-goyang. Ngajak.']],
+    nulis: [['f=Tulisan kita yang dulu udah ilang yaa.|z+Tulis lagi.'], ['z=Pasirnya halus. Enak buat nulis nama.']],
+    warung: [['f=Asapnya wangi.|z+Perut, tahan.'], ['z=Bang Din bakar apa itu.. wanginya jahat.']]
+  },
+  semadu: {
+    hati: [['f=Foto lagi?|z+Setiap ke sini harus.'], ['z=Bingkai hatinya kosong separuh.']],
+    api: [['f+Anget.|z+Sini, tangannya.'], ['z=Duduk deket api. Angetnya sebelah doang.']],
+    hammock: [['f=Mau naik?|z=Kamu jangan goyang kencang yaa.'], ['z=Hammock. Terakhir ke sini kami jatuh berdua.']],
+    bintang: [['f=Nanti malam kita duduk situ.|z+Aku bawa kacang.'], ['z=Bangku ujung pulau. Paling deket sama langit.']]
+  },
+  islamic: {
+    kolam: [['f=Airnya kayak kaca.|z+Jangan dilempar apa-apa yaa.'], ['z=Kubahnya ada dua. Satu di atas, satu di air.']],
+    foto: [['f+Dari sini pas kali.|z+Nanti foto yaa.'], ['z=Spot foto keluarga. Nanti.']]
+  }
+};
+for (const m in LEWAT_K) LEWAT[m] = UL(LEWAT_K[m]);
+/* right after she finished with something */
+const ABIS = {
+  kamar: UL({
+    desk: [['f=Gimana, dapet berapa kata?|z=Dua belas.|f+Dua belas kata yang hebat.', 'f=Tadi itu skripsi apa game?|z~Riset.'], ['z=Udah. Nutup laptop rasanya kayak nutup masalah.', 'c=Udah selesai nugasnya?|z+Udah istirahat duluan.']],
+    vanity: [['f!Wih.|z=Apa?|f+Engga. Wih aja.', 'f=Kamu masuk cantik, keluar lebih cantik. Curang.|z+Hehe.'], ['z+Cantik gini, sayang kalau ga difoto.|c!Simpan. Jadiin wallpaper.']],
+    mirror: [['f+Cerminnya pasti kangen sekarang.|z+Besok aku balik lagi.'], ['z=Udah ngaca. Udah cantik. Tinggal nunggu yang liat.']],
+    bed: [['f=Udah enakan kakinya?|z+Udah. Kamu ga kesemutan nungguin?|f+Dikit.'], ['z=Rebahan doang, yang dipikirin satu orang.']],
+    ward: [['f+Muter dong.|z+(muter)|f+Lagi.'], ['z=Ganti baju biar semangat. Lumayan.']],
+    mem: [['f=Nanti kita tambah foto lagi yaa.|z+Dindingnya masih luas.'], ['z=Liat foto-foto malah makin kangen. Salah strategi.']],
+    oyen: [['f=Oyen udah kenyang dielus. Aku belum.|z~Antre.', 'f=Tangan kamu penuh bulu.|z+Kenang-kenangan.'], ['z=Bulunya nempel di baju. Ya udah, kita kembaran.', 'z=Kamu enak Yen, kalau kangen tinggal tidur.']],
+    table: [['f+Tehnya enak. Yang bikin juga.|z~Mulai.'], ['z=Teh abis. Kangennya belum.']]
+  }),
+  rumah: UL({ kulkas: [['f=Kamu buka kulkas berapa kali hari ini?|z=Ga dihitung. Ga sopan.'], ['z=Tadi mau ngambil apa yaa di kulkas.']], saji: [['f+Kenyang. Mamak kamu hebat.|z+Aku yang nyendokin lho.'], ['z=Kenyang. Ngantuk. Siklus.']], mat: [['f=Kakiku kesemutan.|z+(mencet)|f!Jangan!'], ['z=Nonton sendirian, ketawanya jadi pelan.']] }),
+  utama: UL({ kolam: [['f=Kamu minta apa tadi?|z~Ra-ha-si-a.'], ['z=Semoga koinnya nyampe.']], atm: [['f+Yang penting cukup buat es krim.|z+Prioritas.'], ['z=Hemat. Mulai besok.']] }),
+  mixue: UL({ maskot: [['f=Kamu sama maskotnya mirip.|z=Cantiknya?|f~Dinginnya.|z!HEH'], ['z=Dadah, es krim besar.']] }),
+  studio: UL({ foto: [['f=Yang tadi aku merem ga?|z+Merem. Tapi manis.'], ['z=Fotonya bagus. Kukirim yang paling bagus. ..Semuanya deh.']], klien: [['f!Hasilnya keren kali. Kamu beneran jago.|z+Hehe.. deg-degan tadi.'], ['z+Kliennya senyum. Capeknya ilang.']] }),
+  pantai: UL({ nulis: [['f=Ombaknya baca dulu sebelum dihapus.|z+Sopan yaa.'], ['z=Dihapus ombak. Ga papa, udah kufoto.']], ayunan: [['f=Kamu teriaknya sampai kedengeran Bang Din.|z!Kamu dorongnya kencang!'], ['z=Pusing dikit. Seneng dikit.']], istana: [['f+Arsiteknya belepotan pasir.|z+Seniman.'], ['z=Nambah satu kamar. Buat tamu jauh.']] })
+};
+/* the same thing again and again */
+const LAGI_LAGI = UL({
+  mirror: [['f=Ini udah yang ketiga kamu ngaca.|z+Memastikan.|f+Masih cantik. Aku yang jamin.'], ['z~Ngaca lagi. Ga ada yang ngitung, aman.']],
+  kulkas: [['f=Isinya masih sama kayak dua menit lalu.|z~Siapa tau.'], ['m=Zila, kulkasnya jangan dibuka tutup.|z=Iyaa Maaak.']],
+  kue: [['f=Toplesnya trauma liat kamu.|z+Dia sayang aku.'], ['m~Zila. Mamak dengar.|z!Ga ngapa-ngapain!']],
+  ward: [['f=Tiga baju dalam lima menit.|z=Ini baru pemanasan.'], ['z=Ganti lagi. Ga ada yang protes nungguin. Enak.. apa sepi yaa.']],
+  oyen: [['f=Oyen udah kayak bantal, dipeluk terus.|z+Dia suka.|o~..'], ['z=Oyen lagi, Oyen lagi. Kamu sabar yaa.']],
+  bed: [['f=Bolak-balik kasur. Mau tidur aja?|z~Ga. Nanti ketinggalan kamu.'], ['z=Kasur lagi. Gravitasi kamar ini kuat.']],
+  desk: [['f+Rajin kali, bolak-balik laptop.|z~Iyaa. Rajin. Anggap aja gitu.'], ['z=Buka laptop lagi. Kali ini beneran.']],
+  guitar: [['f=Senarnya minta ampun.|z+Dia minta tambah.'], ['z=Ting. Ting. Ting. Konser solo.']],
+  lamp: [['f=Nyala, mati, nyala. Kita kirim kode ke siapa?|z+Ke alien.'], ['z=Kode morse: K-A-N-G-E-N.']]
+});
+const LANGKAH = UL({
+  kamar: [['f=Kamarnya kecil tapi kamu bisa muter terus yaa.|z+Keliling dunia.'], ['z=Keliling kamar dulu. Jalan-jalan hemat.']],
+  rumah: [['f=Lantainya adem.|z+Lepas kaus kaki, biar kerasa.'], ['z=Rumah kalau sore wanginya macem-macem.']],
+  jalan: [['f+Langkah kamu kecil-kecil. Lucu.|z~Langkah kamu aja yang besar.', 'z=Injek garis, kalah.|f!Aku udah kalah dari tadi.', 'f=Kiri dikit, ada lubang.|z+Makasih, Google Maps.'], ['z=Injek garis, kalah. Main sendiri juga bisa.', 'z=Jalan kaki gini dulu sering kami bahas di telpon.']],
+  utama: [['f=Kamu jalan di sebelah dalam yaa.|z+Ih, gentle.', 'z=Ada berapa toko yang mau kita masukin?|f~Semuanya kan?'], ['z=Jalan di pinggir, dia selalu nyuruh gitu.', 'z=Banyak yang berdua hari ini. ..Kenapa jadi ngitung.']],
+  kampus: [['f=Kampusnya luas. Kamu tiap hari gini?|z+Makanya betisku kuat.'], ['z=Dari gerbang ke kantin: lancar. Dari bab tiga ke bab empat: macet.']],
+  pantai: [['z+Liat, jejak kaki kita.|f=Punyaku dua kalinya.|z+Jejak dinosaurus.', 'f=Jalannya pelan-pelan, pasirnya dalam.|z+Gendong?|f!..Boleh coba.|z+Bercanda😭'], ['z=Jejak kakinya cuma satu pasang.', 'z=Jalan nyeker di pasir. Lebih murah dari spa.']],
+  semadu: [['f=Dengerin. Cemaranya bisik-bisik.|z+Ngomongin kita.'], ['z=Keliling pulau sendirian, lima menit selesai. Kalau berdua, sejam.']],
+  islamic: [['z=(pelan) Jalannya jangan nyeret.|f+(pelan) Siap.'], ['z=Lantainya bersih kali sampai kelihatan bayangan.']],
+  mart: [['f=Kita udah lewat rak ini.|z=Dari arah sebaliknya belum.'], ['z=Muter dua kali. Barangnya sama. Keinginannya nambah.']]
+});
+/* ---- the bubble ---- */
+const cel = { q: null, i: 0, t: 0, jeda: 7, cd: {}, ev: [], diam: 0, jalan: 0, lari: 0, balik: [], sx: 0, dekat: '', dt: 0, kali: {}, px: 0, map: '', jam: 0 };
+const ulah = (k, tunda = 1, umur = 10) => { cel.ev = cel.ev.filter(e => e.k !== k); cel.ev.push({ k, mulai: G.time + tunda, sampai: G.time + umur }); };
+const duo_ = () => withF() && map.id !== 'masjid', solo_ = () => !febri.vis;
+const pilihC = (T, key) => { const l = T && (duo_() ? T[0] : solo_() ? T[1] : null); return l?.length ? next('c_' + key + (duo_() ? 'f' : 's'), l) : null; };
+const boleh = (k, n) => { if ((cel.cd[k] || 0) > G.time) return false; cel.cd[k] = G.time + n; return true; };
+function bubar() { cel.q = null; $('seru').hidden = true; if (febri.main) { febri.main = 0; } }
+function ucap(l, jeda) { if (!l) return false; cel.q = l; cel.i = -1; cel.t = 0; cel.jeda = jeda ?? 6 + Math.random() * 5; return true; }
+/* called when she leaves an object */
+function abis(m, id) { if (map.id !== m || G.ride) return; const k = m + '/' + id, n = cel.kali[k] = (cel.kali[k] || 0) + 1; cel.jeda = Math.max(cel.jeda, 3); cel.abis = id; if (n % 3 === 0 && LAGI_LAGI[id]) ulah('lagi:' + id, .8, 6); else if (ABIS[m]?.[id]) ulah('abis:' + id, .8, 6); cel.cd['lewat:' + k] = G.time + 60; }
+const isi = k => { const [a, b] = k.split(':'); return a === 'abis' ? ABIS[map.id]?.[b] : a === 'lagi' ? LAGI_LAGI[b] : a === 'tiba' ? TIBA[map.id] : ULAH[a]; };
+/* now and then he wanders off to look at something by himself */
+function keliling() {
+  const L = LEWAT[map.id]; if (!L || G.ride || !febri.follow || febri.moving || febri.pose !== 'idle' || febri.plane !== undefined) return false;
+  const far = map.out ? 210 : 190, S = SPOT.filter(s => L[s.id]?.[0].length && s.at && Math.hypot(s.at[0] - zila.x, s.at[1] - zila.y) > 34 && Math.hypot(s.at[0] - zila.x, s.at[1] - zila.y) < far && !(cel.cd['lewat:' + map.id + '/' + s.id] > G.time)); if (!S.length) return false;
+  const s = S[Math.random() * S.length | 0], [x, y] = near(...s.at), m = map.id; febri.main = G.time + 16; cel.jeda = 12; cel.cd['lewat:' + m + '/' + s.id] = G.time + 120;
+  febri.go(x, y).then(ok => { if (!ok || !febri.main || G.busy || map.id !== m) return; febri.dir = s.d ?? 4; cel.liat = G.time + 1.1; setTimeout(() => { if (febri.main && !G.busy && map.id === m) { ucap(pilihC(L[s.id], m + s.id), 9); febri.main = G.time + 7; } }, 500); }); return true;
+}
+function celetuk(dt) {
+  const e = $('seru'), sb = !box.hidden || !$('panel').hidden; if (sb !== cel.sb) document.body.classList.toggle('sibuk', cel.sb = sb); if (map.id !== cel.map) { cel.map = map.id; cel.ev = []; cel.dekat = ''; cel.balik = []; if (G.on && !G.ride) ulah('tiba:' + map.id, 2.6, 14); }
+  if (!G.on || G.busy || G.fading || !box.hidden || !$('panel').hidden) { if (cel.q || !e.hidden || febri.main) bubar(); cel.diam = 0; return; }
+  const gerak = zila.moving, D = duo_();
+  /* watch what she does */
+  cel.diam = gerak ? 0 : cel.diam + dt; cel.jalan = gerak ? cel.jalan + dt : Math.max(0, cel.jalan - dt * 2); cel.lari = gerak && !G.ride && (keys.shift || zila.speed > 100) ? cel.lari + dt : Math.max(0, cel.lari - dt);
+  { const v = zila.x - cel.px, s = Math.abs(v) > .15 ? Math.sign(v) : 0; cel.px = zila.x; if (s && cel.sx && s !== cel.sx) cel.balik.push(G.time); if (s) cel.sx = s; cel.balik = cel.balik.filter(t => G.time - t < 10); }
+  if (gerak && febri.main) { febri.main = 0; }
+  if (zila.outfit !== cel.baju) { if (cel.baju && !['kerja', 'gamis'].includes(zila.outfit)) ulah('baju', 6, 30); cel.baju = zila.outfit; } const lk = Object.keys(G.look).length; if (lk !== cel.lk) { if (cel.lk !== undefined && lk > 2) ulah('dandan', 14, 60); cel.lk = lk; }
+  if (map.out && G.hujan !== cel.hj) { if (cel.hj !== undefined) ulah(G.hujan ? 'hujan' : 'reda', 2.5, 14); } cel.hj = G.hujan;
+  { const w = G.hour < 4.8 ? 3 : G.hour < 11 ? 0 : G.hour < 17.2 ? 1 : G.hour < 18.9 ? 2 : 3; if (cel.w !== undefined && w !== cel.w && w !== 1) ulah(['pagi', , 'senja', 'malam'][w], 3, 20); cel.w = w; }
+  if (!map.out) for (const a of ['hujan', 'reda']) cel.ev = cel.ev.filter(v => v.k !== a);
+  const near_ = gerak && !G.ride ? null : SPOT.find(s => s.at && Math.hypot(s.at[0] - zila.x, s.at[1] - zila.y) < 20); if (near_?.id !== cel.dekat) { cel.dekat = near_?.id; cel.dt = 0; } else if (near_) cel.dt += dt;
+  /* say it, one line after another */
+  if (cel.q) {
+    if ((cel.t -= dt) <= 0) { const l = cel.q[++cel.i], a = l && ACT.find(a => a.kind === (l[0] === 'fchat' ? 'zila' : l[0])); if (!l || a && !here(a)) { cel.q = null; e.hidden = true; if (zila.mood !== 'open') zila.mood = 'open'; if (D) febri.mood = 'open'; } else { const [w, t, r] = l; cel.t = 1.25 + t.length * .058; cel.siapa = a || zila; e.className = w || 'narasi'; e.textContent = t; audio.blip((WHO[w]?.[2] || 440) * 1.3); if (w === 'fchat') audio.tone(1240, audio.at(), .12, .03, 'sine', .3); if (a) { for (const b of [zila, febri]) b.mood = 'open'; if (a === zila || a === febri) a.mood = r === 'happy' ? 'happy' : 'open'; } if (D && !G.ride) { if (febri.pose === 'idle' && !febri.moving && !(w === 'febri' && febri.main && cel.i === 0)) febri.dir = dirOf(zila.x - febri.x, zila.y - febri.y); if (w === 'zila' && !zila.moving && zila.pose === 'idle' && zila.plane === undefined && Math.hypot(febri.x - zila.x, febri.y - zila.y) < 220) zila.dir = dirOf(febri.x - zila.x, febri.y - zila.y); } if (w === 'zila' || w === 'febri') { if (r === 'happy' && D && Math.random() < .22) burst(a.x, a.y, 2, 1); } } }
+    if (cel.q) { const a = cel.siapa, b = cv.getBoundingClientRect(), q = R.scale * b.width / cv.width, w2 = e.offsetWidth / 2 + 8; e.hidden = false; const X = ((a.x + OX) * 2 - G.cam[0]) * q, Y = ((a.y - (a.cat ? 26 : 64) - (a.lift || 0) - (G.ride ? 16 : 0) + OY) * 2 - G.cam[1]) * q; e.style.transform = `translate(${clamp(X, w2, b.width - w2)}px,${clamp(Y, 64 + e.offsetHeight, b.height - 10)}px) translate(-50%,-100%)`; e.style.setProperty('--ekor', clamp(X - clamp(X, w2, b.width - w2), -w2 + 24, w2 - 24) + 'px'); } return;
+  }
+  cel.jeda -= dt; if (G.think && G.time < G.think[1]) return;
+  cel.ev = cel.ev.filter(v => v.sampai > G.time); const v = cel.ev.find(v => v.mulai < G.time); if (v && cel.jeda < 9) { cel.ev = cel.ev.filter(o => o !== v); if (ucap(pilihC(isi(v.k), v.k))) return; }
+  if (cel.jeda > 0) return;
+  if (G.ride) { if ((!withF() || G.duo) && cel.jalan > 3 && boleh('motor', 22)) ucap(pilihC(ULAH.motor, 'motor')); return; }
+  if (cel.balik.length > 4 && boleh('mondar', 45)) { cel.balik = []; return ucap(pilihC(ULAH.mondar, 'mondar')); }
+  if (cel.lari > 3.2 && boleh('lari', 50)) return ucap(pilihC(ULAH.lari, 'lari'));
+  if (near_ && cel.dt > 1.1 && LEWAT[map.id]?.[near_.id] && cel.abis !== near_.id && boleh('lewat:' + map.id + '/' + near_.id, 80)) { const l = pilihC(LEWAT[map.id][near_.id], map.id + near_.id); if (l) return ucap(l); } if (gerak) cel.abis = '';
+  if (here(oyen) && !gerak && oyen.pose !== 'sleep' && Math.hypot(oyen.x - zila.x, oyen.y - zila.y) < 42 && cel.diam > 2 && boleh('oyen', 55)) return ucap(pilihC(ULAH.oyen, 'oyen'));
+  if (D && febri.follow && !febri.moving && !gerak && Math.hypot(febri.x - zila.x, febri.y - zila.y) < 24 && boleh('dempet', 70)) return ucap(pilihC(ULAH.dempet, 'dempet'));
+  if (D && !febri.follow && febri.pose === 'idle' && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 190 && boleh('jauh', 70)) return ucap(pilihC(ULAH.jauh, 'jauh'));
+  if (cel.jalan > 6 && LANGKAH[map.id] && boleh('langkah', 34)) return ucap(pilihC(LANGKAH[map.id], 'l' + map.id));
+  if (G.uang < 5000 && boleh('dompet', 240)) return ucap(pilihC(ULAH.dompet, 'dompet'));
+  if (cel.diam > 7) { if (D && boleh('keliling', 26) && keliling()) return; if (boleh('diam', 15)) { if (next('dq', [0, 1, 0]) || !D && !solo_() || map.id === 'masjid') { const T = THINK[map.id]; ucap([['zila', T[Math.random() * T.length | 0], 'open']]); } else ucap(pilihC(ULAH.diam, 'diam')); } }
+}
+/* ================= her room, twice: once for two, once for one ================= */
+const BAJU = UL({
+  pink: [['f+Pink. Kayak permen yang bisa ngomel.|z!Heh.', 'f+Ini yang paling kamu.|z+Iyaa kan.'], ['z=(foto) Pink lagi.|c+Pink selalu menang.']],
+  maroon: [['f!Maroon.. bentar, aku minum dulu.|z+Hahaha kenapa?|f+Cantik kali.', 'f+Ini warna favoritku.|z=Katanya biru?|f+Sejak barusan.'], ['z=(foto) Maroon. Gimana?|c!Kamu sengaja yaa.|z+Hehe.']],
+  blue: [['f+Biru. Kita samaan, kemejaku juga biru.|z+Kembaran ga sengaja.', 'f+Bunganya kecil-kecil. Cocok buat ke pantai.|z+Ayo ke pantai!'], ['z=(foto) Yang biru.|c+Kayak langit pagi.|z~Tumben puitis.']],
+  cream: [['f+Kalem kali. Kayak orang yang ga suka marah-marah.|z~Maksudnya?', 'f+Roknya ngembang. Muter dong.|z+(muter)'], ['z=(foto) Krem.|c+Kayak latte.|z+Kamu laper yaa?']],
+  brown: [['f+Daster. Berarti hari ini ga ke mana-mana.|z+Pinter.', 'f=Kamu pakai daster aja aku tetep deg-degan.|z~Ini kelemahan kamu.'], ['z=(foto daster) Seragam resmi.|c+Cantik. Jangan lupa makan, Bu.']],
+  black: [['f!Hitam. Aku jadi grogi.|z+Bagus. Pertahankan.', 'f=Kita mau ke acara apa ini?|z+Acara ke warung.'], ['z=(foto) Hitam.|c!Mau ke mana cantik-cantik gitu?|z~Ke dapur.']],
+  white: [['f=Putih. Aku pegangin tisu yaa, buat jaga-jaga.|z!Jangan didoain kotor😭', 'f=Kayak gaun yang.. ga jadi.|z=Yang apa?|f+Nanti aja. Beberapa tahun lagi.'], ['z=(foto) Putih. Doain ga kena saos.|c+Kamu kayak awan. Awan yang laper.']],
+  casual: [['f+Santai, enak diliat. Siap lari?|z+Siap rebahan.', 'f+Kaosnya kebesaran. Lucu.|z~Ini kaos kamu, sayangg.|f!OH.'], ['z=(foto) Kaos kamu yang ketinggalan.|c!Pantesan kucari.|z+Ga kubalikin yaa.']]
+});
+const sesudahBaju = k => { const l = BAJU[k]; if (!l) return; if (withF() && febri.follow) G.ekor = next('bjf' + k, l[0]); else if (!febri.vis) G.ekor = next('bjs' + k, l[1]); };
+/* lines under the make-up mirror, [start, done] per tool */
+const RIAS = { skin: ['Aku kira ini udah selesai.', 'Kilau. Aku bisa ngaca di pipi kamu.'], cushion: ['Tap tap. Bunyinya nenangin.', 'Rata. Kayak aspal baru. Eh, pujian itu.'], concealer: ['Begadang yaa semalam? Nelpon siapa coba.', 'Mata pandanya pindah ke aku semua.'], powder: ['Jangan bersin.', 'Aman. Ga ada tepung di udara.'], blush: ['Ga usah pakai itu. Aku gombalin aja, merah sendiri.', 'Nah. Merahnya sama kayak pas aku puji.'], shadow: ['Mau warna apa? Jangan tanya aku. ..Yang itu.', 'Matanya jadi kayak senja.'], liner: ['Aku tahan napas. Lanjut.', 'Dua-duanya sama panjang. Tepuk tangan.'], mascara: ['Kenapa mulutnya ikut kebuka?', 'Kedip sekali lagi. Buat aku.'], lip: ['Yang mana aja. Yang penting senyumnya.', 'Oke. Aku butuh waktu sebentar.'], brush: ['Sini, yang belakang aku bantu pegangin.', 'Rapi. Padahal nanti kena angin juga.'], spray: ['Merem! Aku juga ikut merem.', 'Terkunci. Cantiknya ga bisa keluar.'], remove: ['Mau balik ke awal?', 'Ini juga cantik. Ini yang paling kukenal.'] };
+const RIAS_S = { skin: 'Kalau ada sayangg, pasti dia nanya "itu apa lagi".', blush: 'Merah dikit. Kayak abis dibaca chatnya.', liner: 'Ga ada yang ngajak ketawa. Lancar. ..Sepi.', lip: 'Warna ini dia pernah bilang suka. Sekali. Kuinget terus.', mascara: 'Jangan nangis yaa nanti. Kalau telponan suka kangen.', spray: 'Foto, kirim, tunggu reaksinya.', brush: 'Dia pernah coba nyisirin. Malah jadi sarang burung.', shadow: 'Kalau ditanya ini warna apa, dia jawabnya "cokelat" semua.' };
+const komenRias = (k, usai) => withF() ? ['febri', RIAS[k]?.[usai ? 1 : 0]] : RIAS_S[k] && !febri.vis ? ['zila', RIAS_S[k]] : null;
+const USAI_RIAS = UL({ x: [['f+Iyaa sayangg.. cantik kali.', 'f!Bentar. Kamu siapa? Zila mana?|z+Ini Zilaa!|f+Oh. Pantes cantik.', 'f+Nilainya sebelas.|z=Dari sepuluh?|f+Dari sepuluh.', 'f=Mau ke mana cantik gini?|z=Ga ke mana-mana. Buat duduk sama kamu.|f!..Aku harus ganti baju dulu.'], ['n=Zila foto tiga puluh kali, kirim satu.|c!CANTIK. Yang dua puluh sembilan lagi mana?|z!Kok tau😭', 'z=(kirim foto)|n=Sedang mengetik.. sedang mengetik.. sedang mengetik..|c=Wow.|z+Lama-lama ngetiknya "wow" doang?', 'z=Ga ada yang muji langsung. Ya udah. Zila, kamu cantik.|z+Makasih, Zila.']] }).x;
+const CAPSI = [['Aku inget, kamu ga mau pulang dari airnya.', 'Nanti ke sana lagi.'], ['Aku kedip gara-gara kamu kelitikin.', 'Foto paling sering kuliat.'], ['Kamu pakai jaketku dua lapis.', 'Dingin sama dia beda.'], ['Itu es krim KETIGA kamu.', 'Hari itu aku kenyang kali.'], ['Sendal kamu putus, aku gendong tasnya.', 'Pengen ngulang pelan-pelannya.']];
+/* mirror */
+const miring = UL({ x: [['f+Kiri cantik, kanan juga. Bingung aku.', 'f=Miringnya jangan lama-lama, nanti aku ikut miring.|z+Hahaha', 'z+Dari samping gimana?|f+Kayak di foto yang kusimpan.'], ['z+Coba miring dikit.. ishh cantik kali.', 'z=Sisi kiriku lebih bagus. Kata dia sih dua-duanya.', 'z+Gini nih angle-nya kalau video call.']] }).x;
+const muter = UL({ x: [['f+Roknya ikut terbang. Lagi dong.|z!Pusing😭', 'f!Hati-hati, nanti oleng.|z+Kan ada kamu yang nangkep.', 'z=Gimana?|f+Aku lupa napas. Jadi, bagus.'], ['z+Bagus kan yg ini? hehe', 'n=Zila muter, rambutnya nyangkut di pipi sendiri.|z~Ga usah diliat itu.', 'z=Muter sendiri. Yang tepuk tangan juga sendiri.']] }).x;
+const liatin = UL({ x: [['z+Sayangg.. liat dongg. Bagus kan yg ini? hehe|f+Iyaa sayangg.. aku liat dari tadi hehe', 'z=Cantikan mana, aku apa yang di cermin?|f=Yang di cermin.|z!HAH?|f+Kan itu juga kamu. Jadi aku dapet dua.', 'z=Jujur, ada yang kurang ga?|f=Ada.|z!Apa?|f+Aku di sebelahnya.'], ['z=(foto di cermin, kirim)|c!Wah.|c!WAH.|z+Dua kali wah. Cukup.', 'z=(foto di cermin) Gimana?|c+Cerminnya kotor dikit.|z!YANG DILIAT CERMINNYA?!|c~Orangnya udah ga perlu dikomentarin. Cantik.', 'z=(kirim foto) Udah diliat belum..|n=Centang dua. Biru.|c+Maaf lama. Tadi kupandangin dulu.']] }).x;
+const DUABERDUA = A_(['n=Mereka berdiri sebelahan di depan cermin.|z=Kamu tinggi kali. Kepalamu kepotong.|f=(nunduk) Gini?|z+Nah. Masuk semua.', 'f=Coba senyum bareng. Tiga, dua..|n=Dua-duanya malah melet.|z+Hahaha kompak.', 'z=Kalau diliat-liat, mata kita mirip yaa.|f=Masa?|z+Sama-sama ngantuk.', 'f+Cerminnya harus kita bawa nanti kalau pindah rumah.|z!Pindah ke mana?|f~..Nanti. Rumah kita.']), RAPIIN = A_(['z=Kerah kamu miring. Sini.|n=Zila benerin kerah Febri, ditepuk dua kali.|f!Deket kali.|z~Ya emang harus deket.', 'z=Rambut kamu berdiri sebelah.|f=Biarin.|z+(dirapihin pakai jari) Nah. Ganteng.|f+Aku mau berantakan tiap hari.']), SENYUM = A_(['z=Latihan. Senyum biasa. ..Kaku.|z+Bayangin dia bilang "sayangg". ..Nah. Itu baru.', 'z=Halo sayangg, apa kabar. ..Engga, terlalu formal.|z=Sayanggg! ..Terlalu semangat.|z+Hai. ..Oke yang itu.', 'z=Nanti pas dia datang, aku pura-pura biasa aja.|n=Zila latihan muka biasa aja. Gagal. Senyum terus.']);
+async function ngaca() {
+  const F = withF() && map.id !== 'masjid', ikut = febri.follow; zila.mood = 'happy'; if (ikut && F) await sebelah({ d: 4 }); G.busy = true; zila.dir = 4;
+  await say('zila', F ? next('ng0f', ['omayygaddd.. hehe.. im so prettyyy.. oh maygaddd..', 'Sini, temenin aku ngaca.', 'Cek dulu. Ada yang berubah ga dari tadi pagi.']) : next('ng0s', ['omayygaddd.. hehe.. im so prettyyy.. oh maygaddd..', 'Halo, yang di dalam. Sendirian juga yaa.', 'Ngaca dulu. Biar ada temennya.']), 'happy'); if (F) await say('febri', next('ng1', ['Tiap ngaca intronya itu terus.', 'Aku berdiri sini, jadi bingkai.', 'Ada. Makin cantik. Gitu terus tiap hari.']), 'happy');
+  const M = F ? ['Miring dikit', 'Muter pelan', 'Sayangg.. liat dongg', 'Ngaca berdua', 'Benerin kerah sayangg'] : ['Miring dikit', 'Muter pelan', 'Fotoin buat sayangg', 'Latihan senyum'], K = F ? 'f' : 's', j = F ? 0 : 1;
+  for (;;) {
+    box.hidden = true; zila.dir = 4; const r = await menu(F ? 'Ngaca berdua' : 'Ngaca dulu', M, 'Udahh'); if (r < 0) break; let l;
+    if (r === 0) { zila.dir = 3; await wait(300); l = next('mir' + K, miring[j]); } else if (r === 1) { for (const k of [5, 6, 7, 0, 1, 2, 3, 4]) { zila.dir = k; await wait(170); } l = next('mut' + K, muter[j]); } else if (r === 2) { zila.dir = 4; burst(zila.x, zila.y, 8, 1); if (!F) { G.kilat = .6; audio.click(); } l = next('lia' + K, liatin[j]); } else if (r === 3) { if (F) { febri.dir = zila.dir = 4; febri.mood = 'happy'; burst((zila.x + febri.x) / 2, zila.y, 6, 1); await wait(450); } l = next('dua' + K, F ? DUABERDUA : SENYUM); } else { zila.dir = dirOf(febri.x - zila.x, febri.y - zila.y); febri.dir = (zila.dir + 4) % 8; await wait(300); l = next('krh', RAPIIN); }
+    for (const q of l) await say(...q);
+  }
+  febri.mood = 'open'; if (F) febri.follow = ikut; await talk(F ? next('ngxf', A_(['z=Udahh.. nanti malah ngaca terus aku.|f+Aku sih ga keberatan.', 'f=Udah? Baru dua puluh menit.|z~Lebay. Sepuluh.'])) : next('ngxs', A_(['z+Udahh.. nanti malah ngaca terus aku', 'z=Cukup. Kalau kelamaan, yang di cermin minta ikut keluar.'])));
+}
+/* Oyen */
+const KUCING = {
+  tidur: UL({ x: [['o=Zzz.. purrrr..|f=(bisik) Dia tidur lagi?|z+(bisik) Dia tidur terus. Cita-citanya itu.', 'o=Zzz..|f+(bisik) Kakinya gerak. Mimpi lari.|z+(bisik) Mimpi dikejar mandi.', 'o=Purrr..|z=(bisik) Mirip kamu kalau ketiduran di telpon.|f!(bisik) Aku ngorok?|z+(bisik) Halus. Kayak gini.'], ['o=Zzz... purrrr...|z+Hehe... yang ini masih tidur. Mendengkur aja dari tadi.', 'o=Zzz..|z-Enak yaa bisa tidur. Aku nunggu telpon aja dari tadi.', 'o=Purrr..|z=(rekam suara Oyen) Kukirim ke sayangg. Judulnya "lagu tidur".|c+Kuputer lima kali.']] }).x,
+  buka: UL({ x: [['z+Meongg.. sini duluu.|o=Meow~|f+Dia jawab! Aku juga mau dipanggil gitu.|z~Febriii.. sini duluu.', 'f+Dia naik ke pangkuanku kemarin.|z=Terus kamu ga bisa gerak dua jam kan?|f+Kakiku kesemutan. Tapi terhormat.', 'z=Oyen, pilih. Aku apa Febri?|o=Meow.|f+Dia jalan ke aku. Maaf yaa.|z!Pengkhianat berbulu😭', 'f=Dia makin berat yaa?|z=Itu bulu.|f=Bulunya dua kilo?|z~Tebal.'], ['z+Meongg.. sini duluu. Mau dielus yaa? hehe|o=Meow~', 'z=Mau apa, Oyen? Mau makan? Mm?|o=Meow.|z=Mau sayangg?|o=Meow!|z-Sama.', 'z=Yen, kita berdua lagi hari ini.|o=Meow.|z+Iyaa. Kamu yang pegang kendali.']] }).x,
+  elus: UL({ x: [['z+Ihh.. lembut kali. Sini, tangan kamu juga.|f+Kepala dia pas segenggaman.', 'n=Zila ngelus kepala Oyen. Febri ngelus kepala Zila.|z~..Aku juga dihitung kucing?|f+Kucing yang satunya.', 'f=Jangan di perutnya, dia ga suka.|z=Kok kamu tau?|f=(nunjukin bekas cakar) Ilmu mahal.'], ['z+Ihh.. lembut kali😭 sini sini', 'z+Purrr.. hehe.. udah nyaman dia', 'z~Jangan gigit tanganku yaa', 'z=Gini nih enaknya kamu. Dielus, langsung tenang. Aku kalau kangen ga bisa gitu.']] }).x,
+  main: UL({ x: [['z!Hap! Tangkap!|f!Ke kanan! Dia ke kanan!|z+Kamu tim siapa sih!', 'f=Aku jadi tiangnya, kalian muter.|o=Meow!|z+Dia manjat celana kamu!|f!Aduh.', 'z=Lomba. Siapa yang didatengin Oyen duluan.|n=Oyen lewat di tengah, duduk ngadep tembok.|f+Seri.'], ['z!Hap! Tangkap tanganku.. eh jangan dicakar', 'z+Lari, Yen! Kalori!|o=..|z~Lari sepuluh senti doang.', 'z=Kalau sayangg yang ajak main, kamu semangat. Kalau aku kok males.']] }).x,
+  cerita: UL({ x: [['z=Yen, menurut kamu Febri gimana?|o=Meong.|f=Artinya?|z+"Lumayan. Bawain ikan."', 'f=Oyen, kalau Zila nangis, kabarin aku yaa.|o=Meow.|z!Kalian bikin perjanjian apa?!', 'z=Bajuku bagus ga, Yen?|o=Meong.|f+Dia bilang bagus. Aku juga bilang bagus. Dua suara.'], ['z=Kamu hari ini ngapain aja? Tidur lagi yaa.|o=Meong.|z+Jawabannya pendek kali wkwk', 'z=Aku cape dikit nih, Yen. Kamu enak ya tidur terus.|o=Meong.', 'z=Yen, kalau dia lama bales, itu sibuk apa lupa?|o=(nguap)|z+Oke. Sibuk. Makasih.']] }).x,
+  dengar: UL({ x: [['o=Meooww..|f=Meooww.|o=Meow?|z!Kalian NGOBROL?!', 'o=Mrrrp.|z=Itu artinya "peluk".|f=Ke siapa?|z+Ke yang paling deket. ..Aku geser dulu.'], ['o=Meooww..|z+Meooww.. apa? Aku ga ngerti bahasa kamu hahaha', 'o=Mrrrp.|z=Iyaa.|o=Mrrrp mrrp.|z+Iyaa, aku juga bilang gitu ke dia.', 'n=Zila telpon voice note, HP-nya dideketin ke Oyen.|o=Meow.|c+Bilangin, aku juga kangen.']] }).x,
+  lebih: [A_(['f+Sini Oyen.. nah. Dia nempel.|z!Dia PURRING sama kamu?|f+Kami punya ikatan.', 'f=(ngelus pelan) Gini?|o=Purrr..|z-Aku butuh setahun buat dapet purr yang itu.', 'n=Oyen naik ke pangkuan Febri, muter dua kali, duduk.|f=Aku ga bisa berdiri lagi.|z+Selamat. Kamu sekarang kursi.']), A_(['n=Cekrek. Tiga muka: satu senyum, satu kedip, satu ngadep belakang.|z=Yang ngadep belakang malah Oyen.|f+Dia paling estetik.', 'n=Cekrek.|f=Oyen liat kamera, kita liat Oyen.|z+Bagus. Dia bintangnya.'])],
+  sendiri: [A_(['z=Yen, dia itu kalau telpon bilangnya "uaann". Lucu kan?|o=Meow.|z+Kamu ga cemburu kan?', 'z-Yen, dia jauh kali yaa..|n=Oyen naik ke pangkuan Zila, duduk diam.|z+..Makasih. Kamu ngerti rupanya.', 'z=Kemarin dia ketiduran pas telponan. Aku dengerin napasnya aja lima belas menit.|o=(ngedip pelan)|z~Jangan bilang siapa-siapa.']), A_(['n=Cekrek.|z=(kirim foto Oyen) Anak kita nanyain.|c+Bilangin, Ayah pulang bawa ikan.|z!AYAH?!', 'n=Cekrek. Oyen merem.|c=Dia tidur?|z=Dia kedip. Bakat dari kamu.'])]
+};
+async function cat() {
+  const F = withF() && map.id !== 'masjid', j = F ? 0 : 1, K = F ? 'f' : 's', side = zila.x < oyen.x ? -1 : 1, ikut = febri.follow; let duduk_f = false; oyen.stop(); oyen.hold = 90; zila.dir = side < 0 ? 2 : 6; zila.pose = 'kneel';
+  const omong = async (T, k) => { for (const l of next('kc' + k + K, T[j])) await say(...l); }, samping = async s => { if (!F) return; febri.main = 0; febri.follow = false; const [x, y] = near(oyen.x - s * 30, oyen.y + 4); await Promise.race([febri.go(x, y), wait(3000)]); febri.stop(); G.busy = true; febri.dir = febri.x < oyen.x ? 1 : 7; if (Math.hypot(febri.x - oyen.x, febri.y - oyen.y) < 60 && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 26) { febri.pose = 'cross'; duduk_f = true; } };
+  const rest = () => { zila.pose = 'idle'; oyen.mood = 'open'; oyen.hold = 2; if (F) { febri.pose = 'idle'; febri.mood = 'open'; febri.follow = ikut; } };
+  if (oyen.pose === 'sleep') { audio.purr(); await omong(KUCING.tidur, 'td'); box.hidden = true; if (await menu('Oyen lagi tidur', ['Bangunin pelan-pelan'], 'Biarin tidur') < 0) { rest(); endTalk(); return; } audio.meow(); Object.assign(oyen, { pose: 'sit', lift: 0, x: 478, y: 190, dir: 0 }); zila.pose = 'idle'; await zila.go(478 - 24, 192); zila.dir = 2; zila.pose = 'kneel'; await samping(-1); } else await samping(side);
+  oyen.pose = 'sit'; oyen.dir = zila.x < oyen.x ? 7 : 1; audio.meow(); await omong(KUCING.buka, 'bk'); box.hidden = true;
+  const M = ['Elus kepalanya', 'Ajak main', 'Ngobrol biasa', 'Dengerin meongnya', ...(F ? ['Suruh sayangg elus', 'Foto bertiga'] : ['Curhat soal sayangg', 'Fotoin buat sayangg'])];
+  for (;;) {
+    const r = await menu(F ? 'Oyen, Zila, Febri' : 'Oyen', M, 'Udah dulu, Oyen'); if (r < 0) break; oyen.mood = 'happy';
+    if (r === 0) { audio.purr(); burst(oyen.x, oyen.y + 8, 7, 1); await wait(900); await omong(KUCING.elus, 'el'); }
+    else if (r === 1) { await omong(KUCING.main, 'mn'); box.hidden = true; oyen.speed = 120; for (let i = 0; i < 3; i++) { const c = F && i === 1 ? febri : zila, a = Math.random() * TAU; await oyen.go(...near(c.x + Math.cos(a) * 44, c.y + Math.sin(a) * 26)); audio.tone(900 + i * 120, audio.at(), .1, .04); } await oyen.go(...near(zila.x + (side < 0 ? 24 : -24), zila.y)); oyen.speed = 46; oyen.pose = 'sit'; oyen.dir = side < 0 ? 7 : 1; zila.dir = side < 0 ? 2 : 6; burst(oyen.x, oyen.y, 5, 0); }
+    else if (r === 2) { audio.meow(); await omong(KUCING.cerita, 'cr'); } else if (r === 3) { audio.meow(); await omong(KUCING.dengar, 'dg'); }
+    else if (r === 4) { if (F) { audio.purr(); febri.mood = 'happy'; oyen.dir = febri.x < oyen.x ? 7 : 1; burst(oyen.x, oyen.y + 8, 7, 1); await wait(700); } for (const l of next('kc4' + K, (F ? KUCING.lebih : KUCING.sendiri)[0])) await say(...l); }
+    else { G.kilat = .8; audio.click(); await wait(350); for (const l of next('kc5' + K, (F ? KUCING.lebih : KUCING.sendiri)[1])) await say(...l); }
+    box.hidden = true; oyen.mood = 'open'; zila.pose = 'kneel';
+  }
+  rest(); endTalk();
+}
+/* bed */
+const KASUR = { scroll: UL({ x: [['z=Satu video lagi dehh.. satu aja.|f=Liat dong.|n=Zila miringin HP-nya. Kucing jatuh dari meja.|f+Lagi.|z+Kan. Nagih.', 'z=Ini lucu, liat.|f=Itu kan yang kamu kirim ke aku kemarin.|z=Ya liat lagi.', 'f=Katanya mau tidur.|z~Ini pemanasan mata.'], ['z=Satu video lagi dehh.. satu aja😭|z+Eh ini lucuu.. bentar lagi yaa|z-Is.. malah ga ngantuk aku😭', 'n=Zila kirim video kucing. Yang kedua puluh hari ini.|c+Yang ini mirip Oyen.|z+Semua kubilang mirip Oyen.', 'z=Scroll.. scroll.. ada yang lagi jalan berdua. Scroll cepet.']] }).x, tidur: UL({ x: [['z~Merem dulu..|f=(diem)|z~Kamu liatin yaa.|f+Kok tau?|z~Kerasa.', 'z=Kalau aku ketiduran, kamu pulang?|f=Aku tunggu sampai kamu bangun. Atau sampai Mamak manggil makan.', 'z~Nyanyiin dong.|f=(nyanyi pelan, fals)|z!Malah melek aku.'], ['z~Merem dulu.. ayo tidur dongg..|z~Udah merem.. kok masi mikir aja|z-Huhu.. ga bisa tidur jugaa..', 'z=Hitung domba. Satu. Dua. Tiga. Yang keempat mukanya mirip dia.|z!Bubar, domba.', 'z~Selimut, bantal, guling. Lengkap.|z-Ga lengkap.']] }).x, cerita: A_(['f=Pada suatu hari, ada putri yang ga mau tidur.|z=Terus?|f=Terus pangerannya ngantuk duluan.|z!Jelek ceritanya😭 Lanjut.|f+Putrinya dikasih es krim. Tamat.', 'f=Ada kelinci, rumahnya di bulan.|z=Kelincinya sendirian?|f+Engga. Ada temennya, jauh, di bumi. Tiap malam dadah-dadahan.|z-..Itu kita yaa.|f+Bedanya kelincinya sekarang udah turun.', 'f=Ada bebek kuning..|z+Cantik?|f=Cantik, cerewet, suka jajan.|z~Aku tau ini arahnya ke mana.']), chat: A_(['n=Zila scroll chat sampai yang paling atas.|c=Halo, ini Zila kan?|z=Iya, siapa?|z+..Dulu formal kali kita hahaha', 'n=Chat setahun lalu.|c=Udah sampai rumah?|z=Udah. Kamu?|c=Aku masih di jalan. Nunggu kamu sampai dulu.|z-Ih.. kok aku baru sadar sekarang.', 'n=Stiker bebek, stiker bebek, stiker bebek, "maaf".|z+Ini pas kami berantem. Damainya pakai bebek.']) };
+async function bed() {
+  const F = withF(), j = F ? 0 : 1, K = F ? 'f' : 's', ikut = febri.follow; if (F) { febri.main = 0; febri.follow = false; const a = febri.go(146, 112); await Promise.race([a, wait(5000)]); febri.stop(); G.busy = true; if (Math.hypot(febri.x - 146, febri.y - 112) < 12) Object.assign(febri, { pose: 'cross', dir: 6 }); }
+  Object.assign(zila, seat.bed); if (F) for (const l of next('ksr', A_(['z+Nahh.. empuk.|f+Aku jaga di bawah sini. Karpetnya juga empuk.', 'f=Ngantuk?|z=Engga. Cuma mau posisi tidur.']))) await say(...l); else await say('zila', next('ksrs', ['Aaghhhh... ga bisa tidur 😭', 'Rebahan dulu. Lima menit yang panjang.', 'Langit-langit kamar, kita ketemu lagi.']), 'sad'); box.hidden = true;
+  for (;;) {
+    const r = await menu(F ? 'Rebahan, ditemenin Febri' : 'Ga bisa tidur..', ['Scroll HP dulu', 'Coba tidur', ...(F ? ['Minta diceritain'] : ['Telpon sayangg aja', 'Baca chat lama'])], 'Kembali dulu..'); if (r < 0) break;
+    if (r === 2 && !F) { await say('zila', 'Mmm.. telpon sayangg aja kali yaa📞', 'happy'); box.hidden = true; await call(); G.busy = true; break; }
+    if (r === 0) audio.click(); else zila.mood = 'happy'; const l = r === 0 ? next('sc' + K, KASUR.scroll[j]) : r === 1 ? next('td' + K, KASUR.tidur[j]) : r === 2 ? next('crt', KASUR.cerita) : next('cht', KASUR.chat); for (const q of l) await say(...q); box.hidden = true;
+  }
+  if (F) { febri.pose = 'idle'; febri.follow = ikut; } if (zila.plane !== undefined) stand(106, 84, 1); endTalk();
+}
+/* tea, stretching, tidying, breathing */
+const TEH = UL({ x: [['z=Ini tehnya. Sama timphan. Tadi aku makan satu duluan, maaf.|f=Satu apa tiga?|z~...tiga.|f+Hahaha. Gapapa sayangg. Sini, duduk aja dulu.', 'z=Gulanya satu apa dua?|f=Satu. Kamunya udah di sini.|z~Itu gombal paling tua di dunia.|f+Tapi kamu senyum.', 'f=Aku yang nuang yaa.|z=Pelan.|n=Tumpah dikit.|z+Itu buat meja. Dia juga haus.', 'z=Cangkirmu yang retak dikit itu. Yang bagus buat tamu.|f=Aku bukan tamu?|z+Bukan. Kamu orang sini.'], ['z+Timphannya satu buat aku sekarang. Ngetes rasa.', 'z=Kutuang dua cangkir. Kebiasaan.|z-..Ya udah, dua-duanya aku.', 'z=(foto teh) Jam teh.|c+(foto kopi) Jam kopi. Cheers.|z+Cheers.']] }).x;
+const GERAK = { regang: A_(['z=Ikutin aku. Tangan ke atas.|f=Gini?|z+Hahaha kamu nyentuh lampu!', 'f=Pinggangku bunyi.|z!Krek?|f-Krek.|z+Kita udah tua.']), beres: A_(['f=Yang ini ditaruh mana?|z=Situ.|f=Ini?|z=Situ juga.|f+Semuanya "situ". Oke.', 'f=Nemu struk bulan lalu. Dua puluh es krim?|z!Buang! Buang!']), napas: A_(['f+Aku ikut napas bareng. Enak juga.|z+Kamu napasnya kepanjangan, aku jadi ketawa.', 'f=Udah enakan?|z+Udah. Kayak ada yang ngangkat batu kecil dari dada.']) };
 /* ---------- input ---------- */
 const keys = {}, cv = $('cv'); let hover = null, ptr = null;
 const toWorld = e => { const b = cv.getBoundingClientRect(), s = cv.width / b.width / R.scale; return [((e.clientX - b.left) * s + G.cam[0]) / 2 - OX, ((e.clientY - b.top) * s + G.cam[1]) / 2 - OY]; };
 const talkTo = a => ({ id: a.kind, n: WHO[a.kind][0], npc: a });
 function pick(x, y) { const who = ACT.filter(a => a.npc && here(a) && Math.abs(x - a.x) < 15 && y < a.y + 2 && y > a.y - (a.cat ? 26 : 62)).sort((a, b) => b.y - a.y)[0]; if (who) return talkTo(who); if (here(oyen) && Math.abs(x - oyen.x) < 15 && y < oyen.y + 3 && y > oyen.y - 28) return { id: 'oyen', n: 'Oyen', oyen: true }; if (withF() && Math.abs(x - febri.x) < 16 && y < febri.y && y > febri.y - 66) return { id: 'febri', n: 'Febri', febri: true }; const o = [...SPOT].sort((a, b) => (b.r[3]) - (a.r[3])); return o.find(s => x > s.r[0] && x < s.r[2] && y > s.r[1] && y < s.r[3]); }
 async function use(s) {
-  if (G.busy) return; if (G.ride && s.id !== 'motor') await park(s.at?.[0] ?? s.npc?.x); if (s.oyen) { const sd = zila.x < oyen.x ? -1 : 1; oyen.stop(); oyen.hold = 4; const bed = oyen.pose === 'sleep'; if (!await zila.go(oyen.x + sd * (bed ? 36 : 22), oyen.y + 2)) return; if (!G.busy) { G.busy = true; await cat(); free_(); } return; }
+  if (G.busy) return; if (G.ride && s.id !== 'motor') await park(s.at?.[0] ?? s.npc?.x); if (s.oyen) { const sd = zila.x < oyen.x ? -1 : 1; oyen.stop(); oyen.hold = 4; const bed = oyen.pose === 'sleep'; if (!await zila.go(oyen.x + sd * (bed ? 36 : 22), oyen.y + 2)) return; if (!G.busy) { G.busy = true; await cat(); free_(); abis(map.id, 'oyen'); } return; }
   if (s.npc) { await meet(s.npc); return; }
   if (s.febri) { G.busy = true; await febriMenu(); return free_(); }
-  if (!await zila.go(...s.at)) return; zila.dir = s.d; if (G.busy) return; G.busy = true; G.with = null; zila.vx = zila.vy = 0; try { await s.f(); } finally { free_(); }
+  if (!await zila.go(...s.at)) return; zila.dir = s.d; if (G.busy) return; G.busy = true; G.with = null; zila.vx = zila.vy = 0; const m = map.id; try { await s.f(); } finally { free_(); abis(m, s.id); }
 }
 cv.onpointerdown = e => { if (G.busy || !G.on) return; const [x, y] = toWorld(e), s = pick(x, y); audio.blip(880); if (s) use(s); else { ptr = e.pointerId; const [a, b] = G.ride ? map.ride : [map.y0, map.y1]; G.mark = { x, y: clamp(y, a, b), t: 0 }; zila.go(x, clamp(y, a, b)); } };
 cv.onpointermove = e => { if (!G.on) return; const [x, y] = toWorld(e); if (ptr === e.pointerId && e.buttons && !G.busy && performance.now() - (G.lastGo || 0) > 180) { G.lastGo = performance.now(); zila.go(x, clamp(y, ...(G.ride ? map.ride : [map.y0, map.y1]))); } if (e.pointerType === 'mouse') { hover = G.busy ? null : pick(x, y); cv.style.cursor = hover ? 'pointer' : 'default'; } }; cv.onpointerup = cv.onpointercancel = () => ptr = null;
@@ -1577,7 +2060,7 @@ function tick(ms) {
   requestAnimationFrame(tick); const raw = (ms - last) / 1000; last = ms; const dt = Math.min(raw, .05); G.time += dt; frames++; if (frames > 40 && frames < 400) { slow += raw > .030 ? 1 : 0; if (frames === 160 && slow > 70) { R.qual = 0; } }
   { const e = zila.way.at(-1), far = e && Math.hypot(e[0] - zila.x, e[1] - zila.y) > 150; zila.speed = G.ride ? (far || keys.shift ? 235 : 175) : map.out ? (far || keys.shift ? 116 : 82) : keys.shift ? 88 : 62; febri.speed = withF() && febri.follow && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 60 ? zila.speed * 1.08 : Math.min(zila.speed, 82); }
   if (!G.busy && G.on) { const x = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0), y = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0); if (x || y) { if (zila.way.length) zila.stop(); if (zila.plane !== undefined) Object.assign(zila, { plane: undefined, lift: 0 }, free(zila.x, zila.y) ? {} : (([a, b]) => ({ x: a, y: b }))(near(zila.x, zila.y))); } zila.vx = x; zila.vy = y; } else zila.vx = zila.vy = 0;
-  if (G.ride) { if (zila.moving && zila.dir % 4) G.face = zila.dir < 4 ? 1 : -1; if (G.duo) Object.assign(febri, { x: zila.x, y: zila.y - .5, way: [] }); } else if (febri.follow && !febri.hold && !febri.moving && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 64) { const s = febri.x > zila.x ? 34 : -34; febri.go(zila.x + s, zila.y + 2); } if (!G.ride && febri.follow && febri.moving && Math.hypot(febri.x - zila.x, febri.y - zila.y) < 34) { febri.stop(); febri.dir = dirOf(zila.x - febri.x, zila.y - febri.y); }
+  if (G.ride) { if (zila.moving && zila.dir % 4) G.face = zila.dir < 4 ? 1 : -1; if (G.duo) Object.assign(febri, { x: zila.x, y: zila.y - .5, way: [] }); } else if (febri.follow && !febri.hold && !febri.moving && !(febri.main > G.time) && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 64) { const s = febri.x > zila.x ? 34 : -34; febri.go(zila.x + s, zila.y + 2); } if (!G.ride && febri.follow && !(febri.main > G.time) && febri.moving && Math.hypot(febri.x - zila.x, febri.y - zila.y) < 34) { febri.stop(); febri.dir = dirOf(zila.x - febri.x, zila.y - febri.y); }
   oyenAI(dt); ACT.forEach(a => here(a) && a.step(dt)); neighbours(dt); G.dark += clamp((G.fading ? 1 : 0) - G.dark, -dt * 3.6, dt * 3.6); G.kilat = Math.max(0, (G.kilat || 0) - dt * 2.6); cuaca(dt); R.rain = G.wet; R.fade = (1 - G.dark) * (1 + G.kilat * 1.6); if (!G.busy && G.on) edges(dt); if (G.on && !G.busy) G.target += dt / 80; { const o = G.hour, d = G.target - o; G.hour += Math.abs(d) < .004 ? d : clamp(d, -1, 1) * (1 - Math.exp(-dt * .9)) + Math.sign(d) * Math.min(Math.abs(d), dt * (.05 + Math.max(0, Math.abs(d) - 1) * .8)); if (G.hour > 28.8) { G.hour -= 24; G.target -= 24; } if (o < 18 && G.hour >= 18) G.lamps = true; if (o < 6.2 && G.hour >= 6.2) G.lamps = false; if (G.on && (G.kept = (G.kept || 0) + dt) > 20) { G.kept = 0; store(); } } traffic(dt);
   G.lamp += ((G.lamps ? 1 : 0) - G.lamp) * (1 - Math.exp(-dt * 4)); 
   const real = G.hour < 4.8 ? G.hour + 24 : G.hour, day = map.env ?? real, E = map.env ? envAt(day) : mendung(envAt(day)), dim = map.dim && ['ambS', 'ambG', 'fill'].forEach(k => E[k] = E[k].map(v => v * map.dim)), dawn = clamp((6.5 - day) / .7, 0, 1), lampI = map.env ? 1 : map.out ? Math.max(dawn, clamp((day - 17.6) / .7, 0, 1)) : G.lamp, dusk = Math.max(dawn, clamp((day - 16.8) / 1.6, .12, 1)), grp = [0, lampI, lampI, lampI * .95, map.grp ? map.grp[4] : map.id === 'rumah' ? (G.tv ? .34 : 0) : map.out ? .08 + .92 * dusk : .55 + .45 * dusk, lampI, map.id === 'rumah' ? .9 : 0, lampI]; if (map.grp) map.grp.forEach((v, i) => grp[i] = v); const lp = [], lc = [], mid = (G.cam[0] + R.vw / 2) / 2 - OX;
@@ -1596,7 +2079,7 @@ function tick(ms) {
   // floating label
   const t = $('tag'), s = G.busy || !G.on ? null : hover || (G.ride || matchMedia('(hover:none)').matches ? null : nearSpot()), w = s; if (w) { const X = w.npc ? w.npc.x : w.oyen ? oyen.x : w.febri ? febri.x : (w.r[0] + w.r[2]) / 2, Y = w.npc ? w.npc.y - (w.npc.cat ? 30 : 68) : w.oyen ? oyen.y - 30 : w.febri ? febri.y - 70 : G.ride && w.id === 'motor' ? zila.y - 84 : Math.max(w.r[1] + 4, map.out ? -60 : -96), b = cv.getBoundingClientRect(), q = R.scale * b.width / cv.width, lx = ((X + OX) * 2 - G.cam[0]) * q, ly = ((Y + OY) * 2 - G.cam[1]) * q; t.hidden = false; t.textContent = w.n; t.style.transform = `translate(${clamp(lx, 54, b.width - 54)}px,${clamp(ly, 40, b.height - 20)}px) translate(-50%,-100%)`; } else t.hidden = true;
   // idle thoughts and the running call
-  if (!G.on || G.busy || zila.moving || hover) G.still = 0; else if ((G.still += dt) > 26) { G.still = -30; const T = THINK[map.id]; G.think = [T[(Math.random() * T.length) | 0], G.time + 5]; }
+  celetuk(dt);
   const th = $('think'), on = G.think && G.time < G.think[1] && !G.busy; th.hidden = !on; if (on) { const b = cv.getBoundingClientRect(), q = R.scale * b.width / cv.width; th.textContent = G.think[0]; th.style.transform = `translate(${clamp(((zila.x + OX) * 2 - G.cam[0]) * q, 120, b.width - 120)}px,${Math.max(60, ((zila.y - 66 + OY) * 2 - G.cam[1]) * q)}px) translate(-50%,-100%)`; }
   $('misi').hidden = !GOAL[G.q]; if (GOAL[G.q] && $('misi').textContent !== GOAL[G.q][0]) $('misi').textContent = GOAL[G.q][0]; const du = 'Tas · Rp' + G.uang.toLocaleString('id-ID'); if (du !== G.du) $('tas').textContent = G.du = du; $('call').hidden = !G.call; if (G.call) { const t = Math.floor((Date.now() - G.call) / 1000), c = `Telpon Febri · ${String(t / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; if (c !== $('call').textContent) $('call').textContent = c; }
   const hh = Math.floor(G.hour + 24) % 24, mm = Math.floor((G.hour + 24) % 1 * 12) * 5; const c = `${String(hh).padStart(2, '0')}.${String(mm).padStart(2, '0')}`; if (c !== G.clk) { G.clk = c; $('clk').textContent = c; $('part').textContent = hh < 5 || hh > 18 || G.hour >= 18.9 ? 'Malam' : hh < 11 ? 'Pagi' : hh < 15 ? 'Siang' : G.hour < 17.9 ? 'Sore' : 'Senja'; }
@@ -1614,5 +2097,5 @@ const images = {}; async function boot() {
   applyLook(); busana(first); enter(first, ...({ islamic: [1290, 176, 4], masjid: [380, 250, 4], kamar: [190, 104, 0], rumah: [282, 60, 0], jalan: [524, 130, 0], utama: [456, 124, 0], mart: [300, 190, 4], mentai: [390, 270, 4], mixue: [290, 224, 4], studio: [310, 224, 4], kampus: [250, 176, 0], pantai: [250, 130, 4], semadu: [150, 184, 0], kelas: [320, 250, 4], perpus: [360, 262, 4], seminar: [320, 150, 4] })[first]); shift(true); size(); new ResizeObserver(size).observe(cv); requestAnimationFrame(t => { last = t; tick(t); }); $('load').hidden = true; $('go').hidden = false; $('start').textContent = { islamic: 'Lanjut di Islamic Center', masjid: 'Lanjut di masjid', kamar: 'Masuk kamar', rumah: 'Lanjut di rumah', jalan: 'Lanjut di jalan', utama: 'Lanjut di Jalan Utama', mart: 'Lanjut belanja', mentai: "Lanjut di D'Mentai", mixue: 'Lanjut di Mixue', studio: 'Lanjut di Beauty Studio', kampus: 'Lanjut di kampus', pantai: 'Lanjut di pantai', semadu: 'Lanjut di Pulau Seumadu', kelas: 'Lanjut di kelas', perpus: 'Lanjut di perpustakaan', seminar: 'Lanjut di ruang seminar' }[first]; G.warm(first);
   $('start').onclick = () => { audio.start(); document.body.classList.add('play'); G.on = true; G.busy = false; setTimeout(() => { $('title').hidden = true; }, 900); cv.focus({ preventScroll: true }); G.think = ['Mmm... mmm... bosan kali, enaknya ngapain ya...?', G.time + 6]; toast(matchMedia('(hover:none)').matches ? 'Ketuk lantai buat jalan, ketuk benda buat interaksi' : 'Klik atau WASD buat jalan, klik benda atau tekan E'); };
 }
-window.__zs = { G, DUO, EKOR,  closeP: v => closeP?.(v), aktivitas, zila, febri, oyen, ACT, use, MAPS, go: travel, get SPOT() { return SPOT; }, get map() { return map; }, get R() { return R; }, free, near }; boot();
+window.__zs = { G, DUO, EKOR, SPOTS, cel, ulah, LEWAT, ULAH, TIBA, closeP: v => closeP?.(v), aktivitas, zila, febri, oyen, ACT, use, MAPS, go: travel, get SPOT() { return SPOT; }, get map() { return map; }, get R() { return R; }, free, near }; boot();
 }
