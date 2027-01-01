@@ -3,6 +3,8 @@
 Game jalan-jalan pixel art. Semua aset digambar lewat kode Python, lalu cahayanya dihitung per piksel di WebGL2.
 Kotanya terinspirasi Lhokseumawe, bukan peta asli. Rumah dan jalan lingkungannya fiktif.
 
+**Main langsung:** https://nugrohofebri681-oss.github.io/zsroom-pixel/
+
 ## Main di komputer sendiri
 
 ```bash
@@ -13,6 +15,7 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
 
 ## Isi folder
 
+- `index.html` : pintu depan GitHub Pages, langsung mengarah ke `site/`.
 - `site/` : gamenya, siap dijalankan. `art/` gambar hasil bake, `surat/` halaman dan video di dalam laptop Zila.
 - `tools/_*.js` : sumber kode game. Digabung jadi `site/game.js`, jadi jangan edit `game.js` langsung.
 - `tools/*.py` : pelukis peta, orang, dan barang.
