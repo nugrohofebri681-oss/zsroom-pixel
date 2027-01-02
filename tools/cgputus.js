@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 900, height: 600 } }); let er = 0, putus = true;
   p.on('pageerror', e => { er++; console.log('ERR', e.stack); });
-  await p.route(u => u.pathname.startsWith('/art/cg/') && !u.pathname.includes('/t/'), r => putus ? r.abort() : r.continue());
+  await p.route(u => u.pathname.startsWith('/art/cg/') && !/\/k\d+\.webp/.test(u.pathname), r => putus ? r.abort() : r.continue());
   await p.goto('http://localhost:8123/'); await p.waitForSelector('#start', { state: 'visible', timeout: 50000 }); await p.click('#start'); await p.waitForTimeout(700);
   const siap = jp => p.evaluate(async jp => {
     const Z = __zs, R = Z.R, f = R.frame.bind(R); if (!window.__p) { window.__p = 1; let n = 0; R.frame = S => { if (Z.G.jepret || n++ % 20 === 0) f(S); }; }

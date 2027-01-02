@@ -25,6 +25,7 @@ uniform vec3 tint; uniform float oy,zs; in vec2 l; layout(location=0) out vec4 c
 void main(){ vec2 lp=floor(l*src.zw); ivec2 t=ivec2(src.xy+lp); vec4 a=texelFetch(spr,t,0); if(a.a<.5) discard;
  ivec2 q=ivec2(gl_FragCoord.x+cam.x, view.y-gl_FragCoord.y+cam.y);
  float h=max(0.,(foot.y-lp.y)/2.)+foot.z; vec4 rg=texelFetch(roomG,q,0); float ry=(float(q.y)+.5-oy)/2.+rg.b*zs;
+ if(foot.w>3.5){ if(abs(texelFetch(roomE,q,0).g*255.-200.)>4.||q.x<0||q.y<0) discard; vec4 m=texelFetch(sprG,t,0); c=vec4(a.rgb*tint,0.); g=vec4(m.r,m.g,m.b,.2+.2*(foot.w-4.)); return; }
  if(foot.w>2.5){ if(rg.b*zs>1.||rg.g<.9) discard; c=vec4(a.rgb*tint,0.); g=vec4(rg.rgb,0.); return; }
  if(foot.w>1.5){ if(abs(texelFetch(roomE,q,0).g*255.-220.)>4.) discard; c=vec4(a.rgb*tint,0.); g=vec4(rg.rgb,0.); return; }
  if(foot.w<.5 && ry>foot.x+1.2) discard;
@@ -32,7 +33,7 @@ void main(){ vec2 lp=floor(l*src.zw); ivec2 t=ivec2(src.xy+lp); vec4 a=texelFetc
 const FS_LIGHT = out => HEAD + (out ? '#define OUT\n' : '') + `
 #define NL 12
 #define NA 7
-uniform float rain,hzn,geser,dalam,kaca; uniform sampler2D A,Gt,roomE,roomH,viewT,viewE; uniform vec2 cam,view; uniform float time;
+uniform float rain,hzn,geser,dalam,kaca,gunung,kabut,tfog; uniform vec4 asap[2]; uniform sampler2D A,Gt,roomE,roomH,viewT,viewE; uniform vec2 cam,view; uniform float time;
 uniform vec3 sunDir,sunCol,ambS,ambG,skyT,skyH,fill; uniform vec4 lp[NL]; uniform vec3 lc[NL]; uniform float grp[8];
 uniform vec3 actor[NA]; uniform ivec2 size; uniform vec2 org,hsz,hof; uniform float zs,roomW; uniform vec4 pr[2]; uniform float split; uniform vec4 sunPos; uniform float stars,viewLit,qual; uniform vec3 viewTint;
 out vec4 o;
@@ -72,12 +73,23 @@ vec3 bawah(vec3 c,vec3 P,vec2 q,vec3 N,float ak){ float hari=clamp(dot(ambS+sunC
  vec3 air=mix(vec3(.010,.085,.180),vec3(.045,.330,.430),clamp(1.-q.y/620.,0.,1.))*(.35+.75*hari); c=mix(c,air,.10+.44*jauh); float n=step(.9965,hash(floor((q+vec2(time*3.,-time*5.))/3.)));
  return c+vec3(.10,.22,.22)*n*hari; }
 // where the sun or moon stands, in canvas px: it stays in view along the whole beach
-float sunX(){ return hzn>200.?view.x*(sunPos.x+(stars>.3?0.:.36))+cam.x*.97:view.x*sunPos.x+cam.x*.82; }
+float sunX(){ return gunung>.5?view.x*sunPos.x+cam.x*.985:hzn>200.?view.x*(sunPos.x+(stars>.3?0.:.36))+cam.x*.97:view.x*sunPos.x+cam.x*.82; }
+// volcano smoke: p in screen px, asap = vent (screen px), size of one unit of height, strength
+vec3 asapi(vec3 c,vec2 p){ for(int i=0;i<2;i++){ vec4 A_=asap[i]; if(A_.w<.01) continue; vec2 d=floor((p-A_.xy)/2.)*2./A_.z; float y=-d.y; if(y<-.06||y>3.4||abs(d.x)>4.) continue;
+  float dr=.34*y+.20*y*y+.07*sin(time*.23+y*2.1),w=.13+.30*y+.05*y*y; vec2 u=vec2((d.x-dr)*2.1/(.45+.5*y),y*1.9-time*.15); float n=fbm(u+float(i)*9.),n2=fbm(u+vec2(.16*sign(sunPos.x-.5),.18)+float(i)*9.);
+  float a=smoothstep(1.,.15,abs(d.x-dr)/w+(n-.5)*1.5)*smoothstep(-.06,.05,y)*smoothstep(3.4,.9,y); vec3 hi=skyH*.62+sunCol*.50+ambS*.25,lo=ambS*.75+skyH*.16+skyT*.1; c=mix(c,mix(lo,hi,smoothstep(-.10,.12,n-n2)),clamp(a*A_.w,0.,1.)); } return c; }
+// the mountains themselves: lit from where the sun really is, hazier by layer, drowned in moving mist below the fog line
+vec3 kabutC(float pu){ return mix(skyH*.42+ambS*.55+skyT*.10,skyH*.70+sunCol*.40+ambS*.18,smoothstep(.34,.64,pu)); }
+vec3 panorama(vec3 al,vec3 N,float fm,float lay,vec2 p){ float hi=smoothstep(.40,.80,sunDir.z); vec3 sd=stars>.3?normalize(vec3(.45,.55,.7)):normalize(vec3(clamp((sunPos.x-.5)*2.4,-1.,1.),mix(.34,.62,hi),mix(.30,1.,hi)));
+ float nl=max(0.,dot(N,sd)); vec3 c=al*(mix(ambG,ambS,N.z*.5+.5)*1.02+sunCol*nl*1.25); vec3 air=mix(skyH,skyT,.25)*.84+ambS*.05; float lh=clamp(.05+.66*lay,0.,.8)*(1.-.35*step(.3,stars)); c=mix(c,air,lh);
+ vec2 k=floor(p/2.)*2.+vec2(cam.x*.16,0.); float t1=fbm(vec2(k.x*.0062+tfog*.9+lay*5.,k.y*.020-tfog*.35)),t2=fbm(vec2(k.x*.016-tfog*1.3,k.y*.047+3.)),pu=t1*.6+t2*.4; float d=fm*kabut*1.75+(pu-.47)*1.5*smoothstep(0.,.22,fm)*min(1.,kabut*1.6); c=mix(c,kabutC(pu),smoothstep(.14,.66,d)*.94);
+ return mix(c,air,rain*.55); }
 // open sky: q in canvas px, drifting a little slower than the street as the camera pans
 vec3 sky(vec2 q){ vec2 p=vec2(q.x-cam.x*.82,q.y); float k0=hzn/150.,y=clamp(q.y/hzn,0.,1.); vec3 c=mix(skyT,skyH,smoothstep(.0,1.,hzn>200.?pow(y,1.5):y)); vec2 S=vec2(sunX()-cam.x*.82,stars>.3?sunPos.y:sunPos.y*k0),sp=p-S; float d=length(sp);
  c+=skyH*exp(-length(sp*vec2(.5,1.))/150.)*sunPos.w; if(hzn>200.&&stars<.3&&sunPos.w>.2){ float on=smoothstep(.3,.1,stars)*smoothstep(.2,.5,sunPos.w); sp.y-=15.*on; d=length(sp); c*=mix(vec3(1.),vec3(.98,.44,.20),on*clamp(.95*exp(-abs(sp.y)/85.)*exp(-abs(sp.x)/700.)+.25*exp(-d/60.),0.,1.)); c+=vec3(.55,.15,.02)*exp(-d/46.)*on; c=mix(c,mix(vec3(3.2,1.05,.10),vec3(2.4,.34,.05),clamp(sp.y/50.+.6,0.,1.)),smoothstep(32.,30.6,d)*on); } if(stars>.3) c=mix(c,vec3(1.5,1.5,1.35),smoothstep(sunPos.z+.6,sunPos.z-.6,d)*smoothstep(sunPos.z-2.,sunPos.z,length(sp-vec2(5.,-3.)))*stars);
  if(stars>.01){ vec2 g=floor(p/6.); float h=hash(g+3.); vec2 o=vec2(hash(g+9.),hash(g+17.))*5.; float s=step(.88,h)*step(length(floor(p-g*6.-o)),.5); c+=vec3(.9,.95,1.2)*s*stars*(.55+.45*sin(time*2.+h*90.))*smoothstep(1.,.3,y); }
- vec2 k=floor(p/2.)*2.; for(int i=0;i<2;i++){ float o=float(i); vec2 w=vec2(k.x*(.0065+o*.004)+time*(.008+.006*o)+o*9.,k.y*(.030+o*.012)); float n=fbm(w),n2=fbm(w+vec2(-.10,.22)); float a=smoothstep(.50,.66,n)*smoothstep(1.15,.35,y); vec3 hi=skyH*1.15+vec3(.10)*(1.-stars),lo=mix(skyT,skyH,.55)*.85; c=mix(c,mix(lo,hi,smoothstep(-.05,.10,n-n2)),a*(.85-.35*o)); }
+ if(gunung>.5&&stars>.02){ vec2 g=floor(p/4.); float h=hash(g+41.); vec2 o=vec2(hash(g+5.),hash(g+27.))*3.; float b=p.x*.42+p.y-hzn*.62,ml=exp(-b*b/(2.*58.*58.)); float dz=fbm(p*.013+3.),dk=smoothstep(.45,.66,fbm(vec2(b*.03,p.x*.008)+11.)); float s=step(.93-.10*ml,h)*step(length(floor(p-g*4.-o)),.5); c+=mix(vec3(.75,.85,1.25),vec3(1.2,.95,.75),step(.5,hash(g+77.)))*s*stars*(.28+.5*hash(g+13.))*(.7+.3*sin(time*1.4+h*200.))*smoothstep(1.,.5,y); c+=stars*ml*smoothstep(.35,.75,dz)*(1.-.75*dk)*vec3(.080,.075,.125)*smoothstep(1.05,.5,y); }
+ vec2 k=floor(p/2.)*2.; for(int i=0;i<2;i++){ float o=float(i); vec2 w=vec2(k.x*(.0065+o*.004)+time*(.008+.006*o)+o*9.,k.y*(.030+o*.012)); float n=fbm(w),n2=fbm(w+vec2(-.10,.22)); float a=smoothstep(.50,.66,n)*smoothstep(1.15,.35,y)*(1.-.75*gunung*stars); vec3 hi=skyH*1.15+vec3(.10)*(1.-stars),lo=mix(skyT,skyH,.55)*.85; c=mix(c,mix(lo,hi,smoothstep(-.05,.10,n-n2)),a*(.85-.35*o)); }
  return c; }
 // the sea: d is the distance to the resting waterline (+ on land), all motion comes from time
 vec3 sea(vec2 q,vec3 P,vec3 al,float e,vec3 L,float sunlit){ float d=e*2.-1.; d=d<0.?-130.*d*d:26.*d*d; float px=floor(P.x*2.)/2.,py=floor(P.y*2.)/2.; float nl=.5+.27*sin(px*.011+.6)+.20*sin(px*.027+1.7),n2=noise(vec2(px*.07,time*.10));
@@ -106,6 +118,9 @@ void main(){ ivec2 f=ivec2(gl_FragCoord.xy); vec4 a=texelFetch(A,f,0), g=texelFe
  bool inb=iq.x>=0&&iq.y>=0&&iq.x<size.x&&iq.y<size.y; float isA=g.a; bool kol=inb&&isA<.5&&kolam(iq); vec3 E=inb?texelFetch(roomE,kol?riak(iq):iq,0).rgb:vec3(0.); int gr=isA>.5?0:int(E.g*255./20.+.5); /* whoever stands in front of the sky is not sky */
  vec3 al=lin(a.rgb); float nx=(g.r*2.-1.), nz=(g.g*2.-1.); vec3 N=vec3(nx,sqrt(max(.02,1.-nx*nx-nz*nz)),nz); float z=g.b*zs;
  vec3 P=vec3((q.x-org.x)/2.,(q.y-org.y)/2.+z,z); float bay=float((iq.x&1)*2+((iq.x+iq.y)&1))/4.;
+#ifdef OUT
+ vec2 sp_=vec2(gl_FragCoord.x,view.y-gl_FragCoord.y); if(gunung>.5&&isA>.1&&isA<.45){ vec3 v=panorama(al,N,g.b,(isA-.2)*5.,sp_); v=asapi(v,sp_); if(rain>.01) v+=(skyH*.20+ambS*.10+.012)*rain*(.9*drops(sp_,5.,.18,1.7,1.)+.55*drops(sp_+57.,3.,.11,2.2,5.)); o=vec4(v,1.); return; }
+#endif
  vec3 L=mix(ambG,ambS,N.z*.5+.5)*(.9+.1*N.y); vec3 P0=P+N*2.2; float sunlit=0.;
 #ifdef OUT
  float far=gr==9?1.:0.; // trees and hills behind the houses skip the shadow march
@@ -125,9 +140,9 @@ void main(){ ivec2 f=ivec2(gl_FragCoord.xy); vec4 a=texelFetch(A,f,0), g=texelFe
 #endif
  sh=mix(.22,1.,sh)*mix(.4,1.,actorShadow(P,u,isA)); } L+=lc[i]*att*nl*sh; }
  // contact shadow beneath actors
- if(isA<.5) for(int i=0;i<NA;i++){ vec3 c=actor[i]; if(c.z<1.) continue; float r=c.z>40.?10.:8.; vec2 d=(P.xy-c.xy)*vec2(1.,1.7); L*=1.-.50*smoothstep(r,r*.3,length(d))*step(P.z,16.)*step(.5,N.z); }
+ if(isA<.5) for(int i=0;i<NA;i++){ vec3 c=actor[i]; if(c.z<1.) continue; float r=c.z>40.?10.:8.; vec2 d=(P.xy-c.xy)*vec2(1.,1.7); L*=1.-.50*smoothstep(r,r*.3,length(d))*step(P.z,max(16.,c.z-38.))*step(.5,N.z); }
 #ifdef OUT
- if(gr==10) { o=vec4(inb?sky(q):skyT,1.); return; }
+ if(gr==10) { vec3 v=inb?sky(q):skyT; if(gunung>.5) v=asapi(v,sp_); if(gunung>.5&&rain>.01) v+=(skyH*.20+ambS*.10+.012)*rain*.9*drops(sp_,5.,.18,1.7,1.); o=vec4(v,1.); return; }
  al=mix(al,vec3(dot(al,vec3(.33))),far*.08);
 #endif
  vec3 col=al*L;
@@ -142,6 +157,7 @@ void main(){ ivec2 f=ivec2(gl_FragCoord.xy); vec4 a=texelFetch(A,f,0), g=texelFe
 #ifdef OUT
  if(kol){ vec2 w=P.xy; float n=noise(vec2(w.x*.10+time*.35,w.y*.34-time*.25)),m=noise(vec2(w.x*.42-time*.8,w.y*1.1+time*.5)); col=mix(col*.86,skyH*.32+skyT*.42+vec3(.0,.02,.03)*L,.20+.20*n); col+=(sunCol*.55+vec3(1.,.72,.38)*grp[3]*.55)*smoothstep(.80,.93,m)*(.35+.65*n); float rr=length((w-vec2(800.,108.))*vec2(1.,1.5)); col+=(skyH*.16+vec3(.20,.15,.09)*grp[3])*smoothstep(.72,1.,sin(rr*.55-time*4.))*smoothstep(74.,24.,rr); }
  float hz=smoothstep(-52.,-59.5,P.y); if(!wat) col=mix(col,skyH*.8+skyT*.15,hz*.55*(1.-step(.5,isA))+.045*far);
+ if(gunung>.5&&kabut>.01){ float dp=smoothstep(260.,-30.,P.y); vec2 k=floor(vec2(P.x,P.y*1.1-P.z*.8)*2.)/2.; float n=fbm(vec2(k.x*.0085+tfog*1.9,k.y*.021-tfog*.6)),m=fbm(vec2(k.x*.022-tfog*2.4,k.y*.05+5.)),pu=n*.62+m*.38; float f=kabut*(.06+.62*dp)*smoothstep(.30,.68,pu+.10*dp)*(isA>.5?.55:1.); col=mix(col,kabutC(pu),clamp(f,0.,.82)); }
  if(rain>.01){ if(isA<.5&&N.z>.55&&P.z<4.&&P.y>58.&&!wat){ float road=step(150.,P.y); col*=1.-.26*rain; vec2 m=vec2(P.x*.05,P.y*.02); float pud=smoothstep(.50,.66,fbm(P.xy*vec2(.016,.034)+3.)); col=mix(col,skyH*.55+L*.05,rain*(.06+.05*road+.30*pud)*(.8+.2*noise(vec2(P.x*.5,P.y*.2+time*2.))));
    for(int i=0;i<2;i++){ vec2 s=vec2(15.,11.)*(1.+.4*float(i)),u=(P.xy+float(i)*7.)/s,c=floor(u); float h=hash(c+float(i)*5.),t=fract(time*(.9+h*.5)+h*9.); vec2 k=(fract(u)-.5-.25*(vec2(h,hash(c+2.))-.5))*s; float r=length(k*vec2(1.,1.6)); col+=(skyH*.22+.02+L*.04)*rain*smoothstep(.75,.15,abs(r-t*4.6))*(1.-t)*step(.25,h); } }
   vec2 w=vec2(gl_FragCoord.x,view.y-gl_FragCoord.y); col+=(skyH*.20+ambS*.10+.012)*rain*(.9*drops(w,5.,.18,1.7,1.)+.55*drops(w+57.,3.,.11,2.2,5.)); }
@@ -201,10 +217,10 @@ class Renderer {
     const M = this.map, rt = k => T[M.tex + k], gl = this.gl, T = this.tex, vw = this.vw, vh = this.vh, cx = S.cam[0], cy = S.cam[1]; let u; gl.disable(gl.BLEND);
     this.to(this.G); u = this.use('room'); this.bind(u.room, 0, rt('')); this.bind(u.roomG, 1, rt('_g')); this.bind(u.roomE, 2, rt('_e')); gl.uniform1f(u.time, S.time % 1000); gl.uniform2i(u.size, ROOM_W, ROOM_H); gl.uniform2f(u.cam, cx, cy); gl.uniform2f(u.view, vw, vh); gl.drawArrays(gl.TRIANGLES, 0, 3);
     u = this.use('spr'); gl.uniform2f(u.cam, cx, cy); gl.uniform2f(u.view, vw, vh); this.bind(u.roomG, 2, rt('_g')); this.bind(u.roomE, 3, rt('_e')); gl.uniform1f(u.oy, OY * 2); gl.uniform1f(u.zs, M.zs);
-    for (const s of S.sprites) { if (!T[s.sheet]) continue; this.bind(u.spr, 0, T[s.sheet]); this.bind(u.sprG, 1, T[s.sheet + '_g']); const x = Math.round((s.x + OX) * K - s.w / 2) - cx, y = Math.round((s.y - (s.lift || 0) + OY) * K - s.foot) - cy; gl.uniform4f(u.dst, x, y, s.w, s.h); gl.uniform4f(u.src, s.sx, s.sy, s.w, s.h); gl.uniform4f(u.foot, s.plane ?? s.y, s.foot, s.lift || 0, s.mode || 0); gl.uniform3fv(u.tint, s.tint || [1, 1, 1]); gl.drawArrays(gl.TRIANGLE_STRIP, 3, 4); }
+    for (const s of S.sprites) { if (!T[s.sheet]) continue; if (s.mode >= 4) { this.bind(u.spr, 0, T[s.sheet]); this.bind(u.sprG, 1, T[s.sheet + '_g']); gl.uniform4f(u.dst, s.x, s.y - cy, s.w, s.h); gl.uniform4f(u.src, s.sx, s.sy, s.w, s.h); gl.uniform4f(u.foot, 0, 0, 0, s.mode); gl.uniform3fv(u.tint, [1, 1, 1]); gl.drawArrays(gl.TRIANGLE_STRIP, 3, 4); continue; } this.bind(u.spr, 0, T[s.sheet]); this.bind(u.sprG, 1, T[s.sheet + '_g']); const x = Math.round((s.x + OX) * K - s.w / 2) - cx, y = Math.round((s.y - (s.lift || 0) + OY) * K - s.foot) - cy; gl.uniform4f(u.dst, x, y, s.w, s.h); gl.uniform4f(u.src, s.sx, s.sy, s.w, s.h); gl.uniform4f(u.foot, s.plane ?? s.y, s.foot, s.lift || 0, s.mode || 0); gl.uniform3fv(u.tint, s.tint || [1, 1, 1]); gl.drawArrays(gl.TRIANGLE_STRIP, 3, 4); }
     this.to(this.Lt); u = this.use(M.out ? 'lightO' : 'light'); [['A', this.G.tx[0]], ['Gt', this.G.tx[1]], ['roomE', rt('_e')], ['roomH', rt('_h')], ['viewT', T.view], ['viewE', T.view_e]].forEach(([n, t], i) => this.bind(u[n], i, t));
     gl.uniform2f(u.cam, cx, cy); gl.uniform2f(u.view, vw, vh); gl.uniform1f(u.time, S.time % 1000); gl.uniform2i(u.size, ROOM_W, ROOM_H); gl.uniform2f(u.org, OX * 2, OY * 2); gl.uniform2fv(u.hsz, M.hsz); gl.uniform2fv(u.hof, M.hof); gl.uniform1f(u.zs, M.zs); gl.uniform1f(u.roomW, M.W); gl.uniform4fv(u.pr, M.win); gl.uniform1f(u.split, M.split); const E = S.env; for (const k of ['sunDir', 'sunCol', 'ambS', 'ambG', 'skyT', 'skyH', 'fill', 'viewTint']) gl.uniform3fv(u[k], E[k]); gl.uniform4fv(u.sunPos, E.sunPos); gl.uniform1f(u.stars, E.stars); gl.uniform1f(u.viewLit, E.viewLit); gl.uniform1f(u.qual, this.qual); gl.uniform1f(u.rain, this.rain || 0); gl.uniform1f(u.hzn, M.hzn || 150); gl.uniform1f(u.geser, S.geser || 0); gl.uniform1f(u.dalam, M.dalam || 0); gl.uniform1f(u.kaca, M.kaca || 0);
-    gl.uniform4fv(u.lp, S.lp); gl.uniform3fv(u.lc, S.lc); gl.uniform1fv(u.grp, S.grp); gl.uniform3fv(u.actor, S.actors); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    { const V = S.gunung; gl.uniform1f(u.gunung, V ? 1 : 0); if (V) { gl.uniform1f(u.kabut, V.kabut); gl.uniform1f(u.tfog, V.t); gl.uniform4fv(u.asap, V.asap); } } gl.uniform4fv(u.lp, S.lp); gl.uniform3fv(u.lc, S.lc); gl.uniform1fv(u.grp, S.grp); gl.uniform3fv(u.actor, S.actors); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); u = this.use('part'); gl.uniform2f(u.view, vw, vh); for (const p of S.parts) { const r = p.s; gl.uniform4f(u.dst, Math.round((p.x + OX) * K - r / 2) - cx, Math.round((p.y + OY) * K - r / 2) - cy, r, r); gl.uniform4fv(u.col, p.c); gl.uniform1f(u.kind, p.k); gl.drawArrays(gl.TRIANGLE_STRIP, 3, 4); } gl.disable(gl.BLEND);
     u = this.use('blur'); const B = (src, dst, dx, dy, th) => { this.to(dst); this.bind(u.t, 0, src.tx[0]); gl.uniform2f(u.d, dx, dy); gl.uniform1f(u.thr, th); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     B(this.Lt, this.b1b, 1 / vw, 0, .85); B(this.b1b, this.b1, 0, 2 / vh, 0); B(this.b1, this.b2b, 6 / vw, 0, 0); B(this.b2b, this.b2, 0, 8 / vh, 0);

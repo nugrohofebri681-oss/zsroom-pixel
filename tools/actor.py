@@ -14,7 +14,7 @@ def render(prims,yaw,w=56,h=78,foot=8,k=2,face=None,outl=True,steps=90,tilt=TILT
     def body(s,i):
         Yv=-v[i]*st+s*ct;Z=v[i]*ct+s*st;Xv=x[i]
         return (Xv*cy+Yv*-sy, Xv*sy+Yv*cy, Z)   # x, f, z
-    s=np.full(len(x),34.);act=np.ones(len(x),bool);hit=~act;last=np.full(len(x),9.)
+    s=np.full(len(x),46.);act=np.ones(len(x),bool);hit=~act;last=np.full(len(x),9.)
     for _ in range(steps):
         i=np.nonzero(act)[0]
         if not len(i):break

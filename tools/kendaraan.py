@@ -68,11 +68,14 @@ def mobf(k):
     def rf(X,V): u=X/50;v=V-10+104;tp=19*np.abs(u)**2.4;return (v>tp)&(v<tp+11-4*np.abs(u))&(np.abs(u)<1),np.where(v<tp+2.2,R('neon'),np.where(v>tp+8.4-4*np.abs(u),R('yellow'),R('teal'))),4.2-.01*X
     g.obj();g.paint(-50,50,10-106,10-70,rf,12)
     for i in range(15): x=-44+i*6.3;u=x/50;g.ball(x,10-104+19*abs(u)**2.4+5.5-2*abs(u),1.9,NEON[i%4],5.6,12.5,.9)
-S=dict(kuda=((120,92,58,78),(kuda,),4),andong=((196,122,100,104),(andongb,andongf),4),becak=((112,112,52,98),(becakb,becakf),2),mobkay=((124,120,62,102),(mobb,mobf),2))
+exec(open('jeepfn.py').read())
+def jeepbk(k): jeepb(0,0,1,-(k or 0),'teal','white',16)
+def jeepfk(k): jeepf(0,0,1,-(k or 0),'teal','white','white',True,16)
+S=dict(jeep=((156,150,80,126),(jeepbk,jeepfk),3),kuda=((120,92,58,78),(kuda,),4),andong=((196,122,100,104),(andongb,andongf),4),becak=((112,112,52,98),(becakb,becakf),2),mobkay=((124,120,62,102),(mobb,mobf),2))
 def buatk(nm):
     sz,L,n=S[nm];A=[];N=[]
     for f in L: r=[cell(sz,f,k) for k in(([None]+[i*pi/2+.4 for i in range(4)]) if nm=='kuda' else [i*(pi/2 if n==4 else .55)+.2 for i in range(n)]+([None] if nm=='andong' else []))];A.append(np.hstack([a for a,_ in r]));N.append(np.hstack([b for _,b in r]));cw=sz[0]*2
     def mir(M,nx): c=[M[:,i*cw:(i+1)*cw][:,::-1].copy() for i in range(M.shape[1]//cw)];m=np.hstack(c);(m.__setitem__((...,0),252-m[...,0]) if nx else None);return m
     C=np.vstack(A+[mir(a,False) for a in A]).astype(np.uint8);Nn=np.vstack(N+[mir(b,True) for b in N]).astype(np.uint8);o=dict(lossless=True,quality=90,method=4,exact=True);Image.fromarray(C).save('../site/art/'+nm+'.webp',**o);Image.fromarray(Nn).save('../site/art/'+nm+'_g.webp',**o)
-    print(nm,C.shape,'cell',sz[0]*2,sz[1]*2,'foot',sz[3]*2,'ox',sz[2]*2);b=Image.new('RGBA',(C.shape[1],C.shape[0]),(120,120,140,255));b.alpha_composite(Image.fromarray(C));b.save('../out/k_'+nm+'.png')
+    print(nm,C.shape,'cell',sz[0]*2,sz[1]*2,'foot',sz[3]*2,'ox',sz[2]*2);b=Image.new('RGBA',(C.shape[1],C.shape[0]),(120,120,140,255));b.alpha_composite(Image.fromarray(C));b.save('out/k_'+nm+'.png')
 for a in sys.argv[1:]: buatk(a)

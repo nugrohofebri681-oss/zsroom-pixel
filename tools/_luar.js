@@ -19,6 +19,7 @@ function neighbours(dt) {
     if (!belang.hold) { belang.wait = (belang.wait ?? 9) - dt; if (belang.wait < 0) { belang.wait = 8 + Math.random() * 9; belang.pose = ['loaf', 'sit', 'sleep'][Math.random() * 3 | 0]; belang.dir = [7, 0, 1][Math.random() * 3 | 0]; } } }
 }
 function ambience(P, dt, E) {
+  if (map.gunung) return suasanaG(P, dt, E);
   const x0 = G.cam[0] / 2 - OX, w = R.vw / 2; if (G.hour < 18.6) { if (Math.random() < dt * 2.2) P.push({ x: x0 + Math.random() * w, y: -60 + Math.random() * 120, vx: 7 + Math.random() * 7, vy: 11 + Math.random() * 7, life: 7, t: 0, k: 2, s: 3, c: [[.55, .75, .18, 1], [.95, .6, .2, 1], [1.1, .55, .62, 1]][Math.random() * 3 | 0] }); if (Math.random() < dt * 5) P.push({ x: x0 + Math.random() * w, y: 20 + Math.random() * 200, vx: 3, vy: -2, life: 5, t: 0, k: 2, s: 1, c: E.sunCol.map(v => v * .5).concat(.5), dust: 1 }); }
   else if (Math.random() < dt * 5) P.push({ x: x0 + Math.random() * w, y: (Math.random() < .5 ? 60 : 225) + Math.random() * 35, vx: (Math.random() - .5) * 8, vy: -2 - Math.random() * 4, life: 4, t: 0, k: 0, s: 10, c: [.75, .95, .25, 1], steam: 0, dust: 1 });
 }
@@ -32,7 +33,7 @@ function traffic(dt) {
   let near_ = 0, pitch = 60; for (let i = CARS.length; i--;) { const c = CARS[i]; c.t += dt; let want = c.top; for (const p of [...ACT.filter(here), ...CARS]) { if (p === c || Math.abs(p.y - c.y) > (p.half ? 8 : 20) || p.half && p.s !== c.s) continue; const gap = (p.x - c.x) * c.s - c.half - (p.half || 8); if (gap > -20 && gap < 80) { want = Math.min(want, gap < 16 ? 0 : gap); if (!p.half && !G.ride && gap < 34 && !(c.horn > 0)) { c.horn = 5; if (G.on) { audio.tone(440, audio.at(), .12, .05, 'square', .1); audio.tone(440, audio.at() + .17, .16, .05, 'square', .1); } } } }
     c.horn -= dt; c.v += clamp(want - c.v, -dt * 130, dt * 46); c.x += c.v * c.s * dt; if (c.x < -120 || c.x > map.W + 120) { CARS.splice(i, 1); continue; } const d = Math.max(0, 1 - Math.abs(c.x - zila.x) / 330); if (d > near_) { near_ = d; pitch = [78, 70, 48, 54, 82][c.k] + c.v * .25; }
     if (G.hour > 17.9 || G.hour < 6.2) { const z = [34, 21, 21, 19, 34][c.k]; for (let j = 0; j < 2; j++) G.parts.push({ x: c.x + c.s * (c.half * .82 + j * 26), y: c.y - z + j * 13, vx: 0, vy: 0, life: .03, t: 0, k: 0, s: j ? 70 : 26, c: j ? [.22, .18, .10, 1] : [1.5, 1.2, .7, 1] }); } }
-  if (G.ride && !G.kend) { near_ = Math.max(near_, zila.moving ? .62 : .34); pitch = zila.moving ? 92 : 58; } audio.engine(G.on ? near_ * near_ : 0, pitch);
+  if (G.ride && (!G.kend || KEND[G.kend].mesin)) { near_ = Math.max(near_, zila.moving ? .62 : .34); pitch = zila.moving ? 92 : 58; } audio.engine(G.on ? near_ * near_ : 0, pitch);
 }
 /* ---------- the bag: kept with the save, the same on every map ---------- */
 const rp = n => 'Rp' + n.toLocaleString('id-ID');

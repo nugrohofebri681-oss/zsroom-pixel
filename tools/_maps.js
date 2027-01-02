@@ -93,7 +93,7 @@ function kisi(id) {
 }
 for (const id in MAPS) kisi(id);
 let map = MAPS.kamar; const CELL = 4;
-const floorAt = (x, y) => { if (map.FLOOR) for (const r of map.FLOOR) if (x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) return r[4]; return 0; };
+const floorAt = (x, y) => { if (map.tinggi) return map.tinggi(x, y); if (map.FLOOR) for (const r of map.FLOOR) if (x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) return r[4]; return 0; };
 const free = (x, y) => { const i = (x / CELL) | 0, j = ((y + map.YO) / CELL) | 0; return y + map.YO >= 0 && i >= 0 && j >= 0 && i < map.GX && j < map.GY && !map.grid[j * map.GX + i]; };
 function near(x, y) { const { GX, GY, grid, YO } = map; let b = null, d = 1e9; for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) if (!grid[j * GX + i]) { const q = (i * 4 + 2 - x) ** 2 + (j * 4 + 2 - YO - y) ** 2; if (q < d) { d = q; b = [i * 4 + 2, j * 4 + 2 - YO]; } } return b; }
 /* A* on a 4-unit grid with a binary heap, then string pulling */
