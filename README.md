@@ -16,6 +16,8 @@ Kotanya terinspirasi Lhokseumawe, bukan peta asli. Rumah dan jalan lingkungannya
 - **Album perjalanan:** kegiatan di tiap kota tersimpan dengan foto, tempat, hari, dan jam di dalam game.
 - **Zila dan Febri:** jalan bersebelahan, ngobrol sesuai tempat dan kejadian hari itu, saling kasih kado, kegiatan berdua, dan album kenangan yang terisi dari kejadian di game.
 
+- **Foto dan momen penting:** waktu jalan-jalan berdua di Jogja, hasil fotonya terbuka sebagai ilustrasi detail dalam bingkai polaroid, lalu balik ke pixel art. Ilustrasinya ikut masuk album dan bisa dibuka besar.
+
 Simpanan game dan foto album ada di browser masing-masing, tidak dikirim ke mana-mana.
 
 ## Main di komputer sendiri
@@ -37,6 +39,7 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
   `_perjalanan.js` = mesin perjalanan (kota, bandara, rute, tujuan, telepon, koper, pertemuan, pulang), `_film.js` = pemutar animasi mobil, jeep, pesawat, kereta, kapal, dan peta rute.
   `_bandara.js` dan `_terminal.js` = isi bandara, `_jogja.js` = isi tiap tempat di Yogyakarta.
   `_keliling.js` = dalam kota: peta, kendaraan, hotel, daftar kegiatan, album perjalanan.
+  `_foto.js` = ilustrasi momen: tabel `CG` (gambar, jam yang cocok, tempat, kenangan), polaroid, pilihan gaya.
 - `tools/*.py` : pelukis peta, orang, dan barang.
   `produk.py` = gambar semua barang di katalog.
 - `site/render.js`, `site/talks.js`, `site/pc.js` : diedit langsung.
@@ -53,6 +56,8 @@ HP, telepon, koper, film, dan pertemuan dipakai bersama oleh semua tujuan. Yang 
 Siapa menjemput siapa, bandara mana, dan naik apa dihitung `rencana()` dari posisi Zila dan Febri. `node rute.js` mencetak hasilnya untuk semua tujuan.
 
 Bandara dan kota di game ini adaptasi, bukan denah asli.
+
+Ilustrasi tujuan baru: taruh `nama.webp` di `site/art/cg/` dan versi kecilnya (420 x 280) di `site/art/cg/t/`, lalu tambah satu baris di `CG` dan sambungkan ke kegiatannya lewat `CG_A` (`_foto.js`). Foto hanya ada kalau mereka berdua. Di luar jam yang cocok, atau kalau gambarnya gagal dimuat, kamera game yang dipakai.
 
 ## Membangun ulang
 
@@ -79,6 +84,10 @@ Mode layar: `desk`, `port`, `land`.
 
 Perjalanan: `terbang.js` (satu perjalanan utuh), `fase.js` (tutup dan buka lagi di tiap tahap), `rute.js` (titik temu), `capai.js` (semua tempat bisa dicapai), `duo.js` (tiap benda, berdua atau sendiri), `LIBUR=0-11 node terbang.js ...` (liburan di Jogja), `albumj.js` (foto album), `kai.js` (kereta dan jalan kaki antartempat), `hotelp.js` (pulang dari hotel).
 
+Ilustrasi: `cg.js` (kegiatan mana membuka gambar apa, berdua, sendiri, atau Febri lagi nunggu), `cgputus.js` (jaringan putus dan album lama), `esc.js`.
+
 ## Kredit
 
 Tulisan aksara Jawa di papan nama memakai Noto Sans Javanese (SIL Open Font License, lihat `tools/font/OFL.txt`).
+
+Ilustrasi di `site/art/cg/` dibuat dengan Codex.
