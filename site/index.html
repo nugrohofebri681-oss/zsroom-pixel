@@ -25,7 +25,7 @@ h1{font-size:clamp(46px,10vw,96px);line-height:.95;font-weight:400;color:#ffe3c8
 #tag{position:fixed;left:0;top:0;background:var(--paper);padding:2px 10px 3px;font-size:20px;pointer-events:none;box-shadow:0 3px 0 #2e142066}@keyframes hop{50%{margin-top:-5px}}
 #talk{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 20px));min-height:128px;background:var(--paper);padding:16px 22px 16px 176px;cursor:pointer;z-index:3}#talk.narr,#talk.oyen{padding-left:22px}
 #talk::after{content:"";position:absolute;inset:6px;border:2px solid #dc6e8266;pointer-events:none}
-#face{position:absolute;left:8px;bottom:6px;width:162px;height:140px;image-rendering:pixelated}#talk.febri #face{}
+#face{position:absolute;left:8px;bottom:8px;width:162px;height:140px;image-rendering:pixelated;z-index:1}
 #name{color:#b02848;font-size:24px;line-height:1.1}#talk.febri #name{color:#2c5a86}#line{font-size:24px;min-height:2.8em}#more{position:absolute;right:18px;bottom:12px;width:12px;height:8px;background:var(--rose);clip-path:polygon(0 0,100% 0,50% 100%);animation:hop .8s steps(2) infinite}
 #opts{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}#opts button{background:var(--wine);color:#fff0dc;padding:8px 16px;font-size:22px;text-align:left}#opts:not(:empty){margin-top:8px}
 #panel{position:fixed;inset:0;display:grid;place-items:center;padding:16px;z-index:4}#panel.dim{background:#1a0718a6}

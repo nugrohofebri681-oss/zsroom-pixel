@@ -40,8 +40,13 @@ const ITEM = { gula: ['Gula', 'Titipan Mamak. Jangan dicemilin.'], timphan: ['Ti
 const icon = k => { const c = el('canvas'), n = PRODUK.indexOf(k); c.width = c.height = n < 0 ? 32 : 64; c.getContext('2d').drawImage(...n < 0 ? [images.barang, IDX.indexOf(k) * 32, 0, 32, 32, 0, 0, 32, 32] : [images.produk, n % 16 * 64, (n / 16 | 0) * 64, 64, 64, 0, 0, 64, 64]); return c; };
 const MINUM = ['bandrek', 'sanger', 'air', 'teh', 'susu', 'boba', 'kelapa', 'timun'];
 const give = (k, n = 1) => { G.bag[k] = (G.bag[k] || 0) + n; if (G.bag[k] <= 0) delete G.bag[k]; if (n < 0) makan_(k); store(); if (n > 0) toast(`+${n} ${ITEM[k][0]} masuk tas`); };
+/* at every till with the two of them there: who pays? his wallet has no bottom */
+async function bayarQ(n) {
+  if (!adaF()) return pay(n); const cukup = G.uang >= n, r = await menu(`Bayar ${rp(n)}`, cukup ? ['Dibayarin Febri', 'Bayar sendiri'] : ['Dibayarin Febri'], 'Bingung deh'); G.busy = true; box.hidden = true; if (r === 1) return pay(n);
+  audio.chime(); burst(febri.x, febri.y, 5, 1); toast('Febri yang bayar'); await say(...next('byq', [['febri', 'Udah, aku aja.', 'happy'], ['febri', 'Simpan uang kamu. Ini urusanku.', 'happy'], ['febri', 'Kamu tinggal nikmatin aja.', 'happy'], ['febri', 'Dompetku lagi pengen jalan-jalan.', 'happy'], ['zila', 'Hehe.. makasih sayangg.', 'happy'], ['febri', 'Sini, aku yang bayar.', 'happy']].map(q => r < 0 ? ['febri', 'Kelamaan mikirnya. Sini, aku aja.', 'happy'] : q))); box.hidden = true; return true;
+}
 function pay(n) { if (G.uang < n) { toast('Uangnya kurang..'); return false; } G.uang -= n; audio.click(); store(); return true; }
-async function buy(k, n) { if (!pay(n)) { await talk([['zila', 'Yah.. uangku kurang. Minta Mamak dulu apa yaa😭', 'sad']]); return false; } give(k); return true; }
+async function buy(k, n) { if (!await bayarQ(n)) { await talk([['zila', 'Yah.. uangku kurang. Minta Mamak dulu apa yaa😭', 'sad']]); return false; } give(k); return true; }
 const RAK_T = [['Semua', () => 1], ['Makanan', k => makanan(k)], ['Dapur', k => ['dapur', 'mi'].includes(JENIS[k])], ['Kado', k => ['kado', 'tulis'].includes(JENIS[k])], ['Lainnya', k => !makanan(k) && !['dapur', 'mi', 'kado', 'tulis'].includes(JENIS[k])]]; let rakT = 0;
 async function tas() {
   G.busy = true; zila.stop(); for (;;) {
@@ -90,7 +95,7 @@ const CHAT = {
   async bangji() {
     if (!turn.bj) { turn.bj = 1; await say('bangji', 'Woi Zila. Biasa? Sanger satu?', 'happy'); await say('zila', 'Sanger itu kopi susunya disaring ditarik-tarik itu kan bang?'); await say('bangji', 'Nah, pinter. Makin tinggi ditarik, makin berbusa. Makin lama nongkrongnya.', 'happy'); }
     else await say('bangji', next('b0', ['Masih panas nih, baru disaring.', 'Kursi kosong banyak. Duduk aja dulu.', 'Pisang gorengnya tinggal dikit itu.']), 'happy'); box.hidden = true;
-    const r = await menu('Warkop Kupi Seulanga', [withF() ? `Sanger dua, duduk bareng · ${rp(16000)}` : `Sanger satu, duduk dulu · ${rp(8000)}`, `Sanger bungkus · ${rp(8000)}`, `Pisang goreng · ${rp(2000)}`, `Nugas skripsi · ${G.skripsi || 0}%`, 'Ngobrol sama Bang Ji']); if (r < 0) return endTalk(); if (r === 0) return pay(withF() ? 16000 : 8000) ? ngopi() : talk([['bangji', 'Uangnya kurang? Nanti aja bayarnya. Duduk dulu sana.', 'happy'], ['zila', 'Bangg.. malu aku😭']]);
+    const r = await menu('Warkop Kupi Seulanga', [withF() ? `Sanger dua, duduk bareng · ${rp(16000)}` : `Sanger satu, duduk dulu · ${rp(8000)}`, `Sanger bungkus · ${rp(8000)}`, `Pisang goreng · ${rp(2000)}`, `Nugas skripsi · ${G.skripsi || 0}%`, 'Ngobrol sama Bang Ji']); if (r < 0) return endTalk(); if (r === 0) return await bayarQ(withF() ? 16000 : 8000) ? ngopi() : talk([['bangji', 'Uangnya kurang? Nanti aja bayarnya. Duduk dulu sana.', 'happy'], ['zila', 'Bangg.. malu aku😭']]);
     if (r === 3) return nugas();
     if (r === 1) { if (await buy('sanger', 8000)) await talk([['bangji', 'Bungkus satu. Jangan digoncang, nanti meluap.', 'happy']]); return; }
     if (r === 2) { if (!await buy('pisang', 2000)) return; burst(zila.x, zila.y, 5, 0); return talk([['bangji', 'Hati-hati, masih panas itu.'], ['zila', 'Masukin tas dulu. Wanginya kemana-mana😭', 'happy']]); }
