@@ -66,11 +66,11 @@ def clock(x,z,Y=3):
         def hand(an,l): p=u*np.cos(an)+v*np.sin(an);q=-u*np.sin(an)+v*np.cos(an);return (p>-1)&(p<l)&(np.abs(q)<.5)
         r,t=mix(r,t,hand(2.2,5)|hand(.35,7),'ink',.8);r,t=mix(r,t,d<1,'gold',5);return d<11.5,r,t
     g.obj();g.paint(x-13,x+13,Y-z-13,Y-z+13,f,Y,n=(0,1,0))
-clock(520,82)
+clock(501,84)
 def cal(X,V,lx,lv,w,h,w3=None):
     r=full(X,'white');t=.1-.2*(lv/h);q=lv>h*.56;r,t=mix(r,t,q,'teal',.2+1.5*(lv/h-.5)+.5*S(lx*.5));m=q&(lv<h*.56+5+5*np.abs(S(lx*.16)));r,t=mix(r,t,m,'leaf',-1);s=np.hypot(lx-w*.7,lv-h*.84)<3.5;r,t=mix(r,t,s,'glow',1.5)
     c=(~q)&(lv>3)&(lv<h*.44)&(lv%4<2)&(lx%5<3)&(lx>3)&(lx<w-3);r,t=mix(r,t,c,'navy',-1);r,t=mix(r,t,c&(lx>w-8),'maroon',-.2);r,t=mix(r,t,(~q)&(lv>=h*.46),'maroon',-.5);return r,t,0
-g.obj();g.front(564,584,54,88,2,('walnut',-.5));g.front(565,583,54,87,2.3,cal,False);g.obj(3);g.ball(574,2.4-88.5,1.1,'gold',5,3)
+g.obj();g.front(578,598,54,88,2,('walnut',-.5));g.front(579,597,54,87,2.3,cal,False);g.obj(3);g.ball(588,2.4-88.5,1.1,'gold',5,3)
 # =============================================== bedroom door with Zila's name on it
 def door(xc,rn,trim,Y=3.2,H=92):
     def d(X,SY):
@@ -85,6 +85,8 @@ g.obj();g.front(268,296,66,78,4,('white',.3));letter('ZILA',282,72,4.1,13,'maroo
 g.obj(3);g.line((270,4-78),(282,4-85),.5,'gold',4,4);g.line((294,4-78),(282,4-85),.5,'gold',4,4)
 for x,c in((267,'pink'),(297,'pink'),(282,'white')): flower(x,4-79+(c=='white')*-6,2.6,c,5)
 g.leaf(270,4-77,2.6,6,1.6,'leaf',3.6,4.6);g.leaf(294,4-77,.5,6,1.6,'leaf',3.9,4.6)
+door(545,'teal','cream')
+g.obj();g.front(533,557,66,77,4,('white',.3));letter('MANDI',545,71.5,4.1,9,'teal',2.6);g.obj(3);g.line((535,4-77),(545,4-83),.5,'gold',4,4);g.line((555,4-77),(545,4-83),.5,'gold',4,4)
 # =============================================== carved teak sofa
 def cush(x,y,z,w,d,h,rn,pat=True,t=0):
     def f(P): X,Y,Z=(P[0]-x)/w,(P[1]-y)/d,(P[2]-z)/h;return box((x,y,z),(w,d,h),min(h,d)*.8)(P)-.7*np.cos(np.clip(X,-1,1)*pi/2)*np.cos(np.clip(Y if d>h else Z,-1,1)*pi/2)

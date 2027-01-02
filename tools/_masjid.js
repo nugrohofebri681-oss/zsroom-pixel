@@ -1,6 +1,6 @@
 /* ---------- the Islamic Center: courtyard, pool and prayer hall ---------- */
 Object.assign(THINK, { islamic: ['Adem kali di sini, padahal di luar', 'Kubahnya ada sembilan. Udah kuhitung dua kali.', 'Airnya tenang, jadi kayak ada dua masjid', 'Duduk bentar lagi dehh'], masjid: ['Karpetnya empuk', 'Di sini suara sendiri aja kedengeran', 'Tenang kali rasanya..', 'Pelan-pelan jalannya'] });
-const suci = id => id === 'islamic' || id === 'masjid', jam = () => (G.hour + 24) % 24;
+const suci = id => id === 'islamic' || id === 'masjid' || id === 'meunasah', jam = () => (G.hour + 24) % 24;
 /* rough windows, made up for the game and close to the board in the courtyard */
 const WAKTU = [['Subuh', 4.9, 6.2, 'dua'], ['Zuhur', 12.58, 15.4, 'empat'], ['Asar', 15.83, 17.9, 'empat'], ['Magrib', 18.5, 19.6, 'tiga'], ['Isya', 19.75, 24, 'empat'], ['Isya', 0, 4.4, 'empat']], waktu = () => WAKTU.find(w => jam() >= w[1] && jam() < w[2]);
 /* gamis and hijab go on for the visit, and the clothes from before come back afterwards */

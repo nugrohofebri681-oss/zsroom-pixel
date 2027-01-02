@@ -208,7 +208,7 @@ function celetuk(dt) {
   if (D && !febri.follow && febri.pose === 'idle' && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 190 && boleh('jauh', 70)) return ucap(pilihC(ULAH.jauh, 'jauh'));
   if (cel.jalan > 6 && LANGKAH[map.id] && boleh('langkah', 34)) return ucap(pilihC(LANGKAH[map.id], 'l' + map.id));
   if (G.uang < 5000 && boleh('dompet', 240)) return ucap(pilihC(ULAH.dompet, 'dompet'));
-  if (cel.diam > 7) { if (D && boleh('keliling', 26) && keliling()) return; if (boleh('diam', 15)) { if (next('dq', [0, 1, 0]) || !D && !solo_() || map.id === 'masjid') { const T = THINK[map.id]; ucap([['zila', T[Math.random() * T.length | 0], 'open']]); } else ucap(pilihC(ULAH.diam, 'diam')); } }
+  if (cel.diam > 7) { if (D && boleh('keliling', 26) && keliling()) return; if (boleh('diam', 15)) { if (next('dq', [0, 1, 0]) || !D && !solo_() || map.id === 'masjid') { const T = THINK[map.id] || THINK.jalan; ucap([['zila', T[Math.random() * T.length | 0], 'open']]); } else ucap(pilihC(ULAH.diam, 'diam')); } }
 }
 /* ================= her room, twice: once for two, once for one ================= */
 const BAJU = UL({
@@ -261,9 +261,9 @@ async function cat() {
   const rest = () => { zila.pose = 'idle'; oyen.mood = 'open'; oyen.hold = 2; if (F) { febri.pose = 'idle'; febri.mood = 'open'; febri.follow = ikut; } };
   if (oyen.pose === 'sleep') { audio.purr(); await omong(KUCING.tidur, 'td'); box.hidden = true; if (await menu('Oyen lagi tidur', ['Bangunin pelan-pelan'], 'Biarin tidur') < 0) { rest(); endTalk(); return; } audio.meow(); Object.assign(oyen, { pose: 'sit', lift: 0, x: 478, y: 190, dir: 0 }); zila.pose = 'idle'; await zila.go(478 - 24, 192); zila.dir = 2; zila.pose = 'kneel'; await samping(-1); } else await samping(side);
   oyen.pose = 'sit'; oyen.dir = zila.x < oyen.x ? 7 : 1; audio.meow(); await omong(KUCING.buka, 'bk'); box.hidden = true;
-  const M = ['Elus kepalanya', 'Ajak main', 'Ngobrol biasa', 'Dengerin meongnya', ...(F ? ['Suruh sayangg elus', 'Foto bertiga'] : ['Curhat soal sayangg', 'Fotoin buat sayangg'])];
+  const M = ['Elus kepalanya', 'Ajak main', 'Ngobrol biasa', 'Dengerin meongnya', ...(F ? ['Suruh sayangg elus', 'Foto bertiga'] : ['Curhat soal sayangg', 'Fotoin buat sayangg']), 'Rawat Oyen'];
   for (;;) {
-    const r = await menu(F ? 'Oyen, Zila, Febri' : 'Oyen', M, 'Udah dulu, Oyen'); if (r < 0) break; oyen.mood = 'happy';
+    const r = await menu(F ? 'Oyen, Zila, Febri' : 'Oyen', M, 'Udah dulu, Oyen'); if (r < 0) break; if (r === 6) { await rawatOyen(); G.busy = true; continue; } oyen.mood = 'happy';
     if (r === 0) { audio.purr(); burst(oyen.x, oyen.y + 8, 7, 1); await wait(900); await omong(KUCING.elus, 'el'); }
     else if (r === 1) { await omong(KUCING.main, 'mn'); box.hidden = true; oyen.speed = 120; for (let i = 0; i < 3; i++) { const c = F && i === 1 ? febri : zila, a = Math.random() * TAU; await oyen.go(...near(c.x + Math.cos(a) * 44, c.y + Math.sin(a) * 26)); audio.tone(900 + i * 120, audio.at(), .1, .04); } await oyen.go(...near(zila.x + (side < 0 ? 24 : -24), zila.y)); oyen.speed = 46; oyen.pose = 'sit'; oyen.dir = side < 0 ? 7 : 1; zila.dir = side < 0 ? 2 : 6; burst(oyen.x, oyen.y, 5, 0); }
     else if (r === 2) { audio.meow(); await omong(KUCING.cerita, 'cr'); } else if (r === 3) { audio.meow(); await omong(KUCING.dengar, 'dg'); }
@@ -279,11 +279,11 @@ async function bed() {
   const F = withF(), j = F ? 0 : 1, K = F ? 'f' : 's', ikut = febri.follow; if (F) { febri.main = 0; febri.follow = false; const a = febri.go(146, 112); await Promise.race([a, wait(5000)]); febri.stop(); G.busy = true; if (Math.hypot(febri.x - 146, febri.y - 112) < 12) Object.assign(febri, { pose: 'cross', dir: 6 }); }
   Object.assign(zila, seat.bed); if (F) for (const l of next('ksr', A_(['z+Nahh.. empuk.|f+Aku jaga di bawah sini. Karpetnya juga empuk.', 'f=Ngantuk?|z=Engga. Cuma mau posisi tidur.']))) await say(...l); else await say('zila', next('ksrs', ['Aaghhhh... ga bisa tidur 😭', 'Rebahan dulu. Lima menit yang panjang.', 'Langit-langit kamar, kita ketemu lagi.']), 'sad'); box.hidden = true;
   for (;;) {
-    const r = await menu(F ? 'Rebahan, ditemenin Febri' : 'Ga bisa tidur..', ['Scroll HP dulu', 'Coba tidur', ...(F ? ['Minta diceritain'] : ['Telpon sayangg aja', 'Baca chat lama'])], 'Kembali dulu..'); if (r < 0) break;
+    const r = await menu(F ? 'Rebahan, ditemenin Febri' : 'Ga bisa tidur..', ['Scroll HP dulu', 'Coba tidur', ...(F ? ['Minta diceritain'] : ['Telpon sayangg aja', 'Baca chat lama']), 'Tidur beneran'], 'Kembali dulu..'); if (r < 0) break; if (r === (F ? 3 : 4)) { await tidurPagi(); G.busy = true; break; }
     if (r === 2 && !F) { await say('zila', 'Mmm.. telpon sayangg aja kali yaa📞', 'happy'); box.hidden = true; await call(); G.busy = true; break; }
     if (r === 0) audio.click(); else zila.mood = 'happy'; const l = r === 0 ? next('sc' + K, KASUR.scroll[j]) : r === 1 ? next('td' + K, KASUR.tidur[j]) : r === 2 ? next('crt', KASUR.cerita) : next('cht', KASUR.chat); for (const q of l) await say(...q); box.hidden = true;
   }
-  if (F) { febri.pose = 'idle'; febri.follow = ikut; } if (zila.plane !== undefined) stand(106, 84, 1); endTalk();
+  if (F && febri.vis) { febri.pose = 'idle'; febri.follow = ikut; } if (zila.plane !== undefined) stand(106, 84, 1); endTalk();
 }
 /* tea, stretching, tidying, breathing */
 const TEH = UL({ x: [['z=Ini tehnya. Sama timphan. Tadi aku makan satu duluan, maaf.|f=Satu apa tiga?|z~...tiga.|f+Hahaha. Gapapa sayangg. Sini, duduk aja dulu.', 'z=Gulanya satu apa dua?|f=Satu. Kamunya udah di sini.|z~Itu gombal paling tua di dunia.|f+Tapi kamu senyum.', 'f=Aku yang nuang yaa.|z=Pelan.|n=Tumpah dikit.|z+Itu buat meja. Dia juga haus.', 'z=Cangkirmu yang retak dikit itu. Yang bagus buat tamu.|f=Aku bukan tamu?|z+Bukan. Kamu orang sini.'], ['z+Timphannya satu buat aku sekarang. Ngetes rasa.', 'z=Kutuang dua cangkir. Kebiasaan.|z-..Ya udah, dua-duanya aku.', 'z=(foto teh) Jam teh.|c+(foto kopi) Jam kopi. Cheers.|z+Cheers.']] }).x;

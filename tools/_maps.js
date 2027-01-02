@@ -87,10 +87,11 @@ const MAPS = {
     LAMPS: [[70, 40, 106, 230, 0.38, 0.31, 0.3, 10], [166, 40, 106, 230, 0.38, 0.31, 0.3, 10], [290, 60, 106, 230, 0.38, 0.31, 0.3, 10], [480, 60, 106, 230, 0.38, 0.31, 0.3, 10], [590, 50, 106, 230, 0.38, 0.31, 0.3, 10], [110, 190, 106, 230, 0.38, 0.31, 0.3, 10], [310, 190, 106, 230, 0.38, 0.31, 0.3, 10], [510, 190, 106, 230, 0.38, 0.31, 0.3, 10]]
   }
 };
-for (const id in MAPS) {
+function kisi(id) {
   const m = MAPS[id]; m.id = id; m.GX = Math.ceil(m.W / 4); m.GY = Math.ceil(m.D / 4); m.grid = new Uint8Array(m.GX * m.GY);
   for (let y = 0; y < m.GY; y++) for (let x = 0; x < m.GX; x++) { const X = x * 4 + 2, Y = y * 4 + 2, k = 6; if (X < m.x0 || X > m.x1 || Y > m.y1 || m.WALL.some(r => X > r[0] - k && X < r[2] + k && Y > r[1] - 2 && Y < r[3] + 4)) m.grid[y * m.GX + x] = 1; }
 }
+for (const id in MAPS) kisi(id);
 let map = MAPS.kamar; const CELL = 4;
 const floorAt = (x, y) => { if (map.FLOOR) for (const r of map.FLOOR) if (x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) return r[4]; return 0; };
 const free = (x, y) => { const i = (x / CELL) | 0, j = (y / CELL) | 0; return i >= 0 && j >= 0 && i < map.GX && j < map.GY && !map.grid[j * map.GX + i]; };

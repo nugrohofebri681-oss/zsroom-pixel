@@ -163,8 +163,41 @@ const BARANG = {
     jagung: ['Jagung', 7000, 'Manis. Enaknya dibakar di api unggun.', 'Kriuk. Manisnya sampai gigi.', 'Bakarnya aku bantuin.']
   }
 };
-const JENIS = {}, INFO = {}; for (const c in BARANG) for (const k in BARANG[c]) { const b = INFO[k] = BARANG[c][k]; JENIS[k] = c === 'mixue' ? (['mx_c', 'sundae', 'mx_s', 'mx_m'].includes(k) ? 'es' : 'minum') : ['timun', 'esjr', 'sanger'].includes(k) ? 'minum' : c === 'kantin' ? 'makan' : c; ITEM[k] = [b[0], b[2]]; }
+Object.assign(BARANG, {
+  masak: { /* made at home, never sold */
+    nasgor: ['Nasi goreng telur', 15000, 'Masakan sendiri. Kecapnya pas.', 'Enakk.. ini aku lho yang masak. AKU.', 'Ini enak beneran. Aku ga lagi sopan.'],
+    telurd: ['Telur dadar', 8000, 'Pinggirnya garing.', 'Pinggirnya garing, tengahnya lembut. Waw.', 'Sederhana tapi nampar. Nasinya mana?'],
+    panc: ['Pancake', 15000, 'Empuk, agak miring.', 'Empukk.. kayak bantal. Bantal manis.', 'Yang paling bulat buat kamu.'],
+    don_r: ['Donat rumahan', 12000, 'Bolongnya ga di tengah. Ga papa.', 'Donat! Buatan sendiri! Bolongnya agak ke kiri.', 'Jadi.. mana donatnya? Oh. Ini donatnya.'],
+    mi_r: ['Mi kuah telur', 10000, 'Telurnya masih setengah matang.', 'Kuahnya dulu.. aaahh. Jangan laporin ke siapa-siapa.', 'Mie lagi? Ya udah. Aku minta kuahnya.'],
+    tehm: ['Teh manis anget', 5000, 'Dari termos dapur.', 'Anget.. langsung tenang.', 'Manisnya pas. Yang bikin juga.'],
+    kopit: ['Kopi susu rumahan', 8000, 'Buat yang revisi.', 'Melek! ..Dikit.', 'Jangan dua gelas yaa. Nanti kita telponan sampai subuh lagi.']
+  },
+  kado: {
+    gelangb: ['Gelang bunga', 15000, 'Bunga kecil-kecil, talinya bisa digeser.', 'Cantik ga si? Bunganya keciil kali 🤏🏻', 'Beli dua. Satu aku.'],
+    bunga: ['Buket daisy', 25000, 'Putih kuning, dibungkus kertas cokelat.', 'Daisy! Mau semuanya sebenernya.', 'Aku yang beliin. Kamu pura-pura ga liat.'],
+    topi: ['Topi pantai', 30000, 'Lebar, pitanya maroon.', 'Silau? Ga lagi. Kece? Iya.', 'Muka kamu jadi ga keliatan. Rugi aku.'],
+    kaos: ['Kaos biru', 60000, 'Ukuran L. Entah buat siapa.', 'Ini buat.. ya ada lah orangnya.', 'Ukurannya kok pas di aku ya?'],
+    ganci: ['Gantungan bebek', 10000, 'Bebek kecil dari karet.', 'Bunyi kalau dipencet! Ngik!', 'Sodaranya Paw Paw.'],
+    pawpaw: ['Paw Paw', 0, 'Bebek kuning kesayangan. Gendut dikit.', 'Paw Paww, sini sama Mama.', 'Paw Paw lebih sering dipeluk dari aku.'],
+    kado: ['Kado dari Febri', 0, 'Masih dibungkus. Agak berat sebelah.', 'Dari sayangg..', 'Bukanya pelan-pelan.'],
+    kado_f: ['Kado buat Febri', 0, 'Udah dibungkus. Jangan sampai ketauan.', 'Sstt. Jangan bilang dia.', 'Itu apa?']
+  },
+  tulis: {
+    notes: ['Notes kecil', 8000, 'Muat di saku. Halamannya polos.', 'Buat nyatet ide. Sama gambar kucing.', 'Halaman pertamanya jatahku.'],
+    pulpen: ['Pulpen tiga warna', 7000, 'Merah, biru, hitam. Cetek cetek.', 'Cetek cetek cetek. Nagih bunyinya.', 'Cetek sekali lagi, kusita.'],
+    stiker: ['Stiker lucu', 6000, 'Kucing, bebek, sama hati.', 'Lucu kaliii.. sayang mau ditempel.', 'Tempel satu di laptopku. Di tengah.']
+  },
+  obat: {
+    vit: ['Vitamin C', 12000, 'Rasa jeruk. Satu hari satu.', 'Asem manis. Ini obat apa permen?', 'Satu aja. Aku hitung.'],
+    angin: ['Minyak angin', 9000, 'Hangat di pelipis.', 'Nahh.. baunya kayak Nenek. Langsung sembuh.', 'Sini kuolesin. Merem, nanti pedih.'],
+    madu: ['Madu sachet', 5000, 'Buat tenggorokan yang kebanyakan cerita.', 'Maniss.. tenggorokanku berterima kasih.', 'Suaranya dijaga. Itu lagu favoritku.']
+  }
+});
+Object.assign(BARANG.kucing, { sikat: ['Sikat bulu', 18000, 'Bulunya rontok, hatinya senang.', 'Yen, sini. Salon dibuka.', 'Bulunya bisa jadi satu kucing lagi.'], bola: ['Bola lonceng', 9000, 'Kricing kricing.', 'Kricing! Oyen langsung nengok.', 'Jangan dilempar jam dua pagi yaa.'], sampo_k: ['Sampo kucing', 16000, 'Wangi bedak bayi.', 'Oyen belum tau. Jangan bilang.', 'Semoga kita selamat.'] });
+const JENIS = {}, INFO = {}; for (const c in BARANG) for (const k in BARANG[c]) { const b = INFO[k] = BARANG[c][k]; JENIS[k] = c === 'mixue' ? (['mx_c', 'sundae', 'mx_s', 'mx_m'].includes(k) ? 'es' : 'minum') : ['timun', 'esjr', 'sanger'].includes(k) ? 'minum' : c === 'kantin' || c === 'masak' && !k.startsWith('kopit') && k !== 'tehm' ? 'makan' : c === 'masak' ? 'minum' : c; ITEM[k] = [b[0], b[2]]; }
 for (const k of ['pisang', 'dimsum', 'mieaceh', 'rujak', 'ikan', 'kacang']) JENIS[k] = 'makan'; JENIS.bandrek = JENIS.kelapa = 'minum';
+
 const SEMUA = [...PRODUK, ...Object.keys(ITEM).filter(k => !PRODUK.includes(k))], ids = c => Object.keys(BARANG[c]), hargaOf = (k, H) => H?.[k] ?? INFO[k][1];
 /* food that can be opened right now; story food is left alone until its moment */
 const titipan = k => k === 'timphan' && G.q === 3 || k === 'bandrek' && G.q > 27 && G.q < 30 || ['rujak', 'kelapa'].includes(k) && G.q > 17 && G.q < 20;
@@ -182,9 +215,10 @@ const BERDUA = {
 }, FAV = ['es_kc', 'susu_p', 'waf_k', 'kopi_s', 'kopi_h', 'mx_k', 'timphan', 'sanger', 'mx_m', 'permen'];
 async function kunyah(x, y, k, n = 3) { G.busy = true; for (let i = 0; i < n; i++) { audio.blip(430 + i * 50); await wait(240); } burst(x, y, 8, k); }
 async function pakai(k) {
+  const P = PAKAI[k] || PAKAI['@' + JENIS[k]]; if (P) return P(k);
   const J = JENIS[k], F = withF(), H = BARANG[J] && INFO[k];
-  if (J === 'dapur') { if (map.id !== 'rumah') { await talk([['zila', F ? 'Ini buat dapur. Pegangin dulu yaa syg, sampai rumah.' : 'Ini buat dapur. Kubawa pulang dulu.']]); return; } give(k, -1); burst(mamak.x, mamak.y, 8, 0); G.uang += Math.round(H[1] * .5 / 500) * 500; store(); await talk(next('dpr', [[['zila', `Makk.. ini ${H[0].toLowerCase()}. Tadi sekalian belanja.`, 'happy'], ['mamak', 'Ya Allah, anak gadis Mamak udah pinter belanja.', 'happy'], ['mamak', 'Ini buat ganti jajannya. Jangan ditolak.', 'happy']], [['mamak', 'Pas kali, baru mau abis.', 'happy'], ['zila', 'Feeling seorang anak hehe', 'happy'], ['mamak', 'Feeling apa struk belanjanya Mamak yang titip?', 'blink']]]).concat(bareng(['mamak', 'Febri yang bawain yaa? Duduk dulu, Nak. Mamak bikinin teh.', 'happy'], ['febri', 'Hehe.. ga berat kok Buk.', 'happy']))); return; }
-  if (J === 'kucing') { const c = here(oyen) ? oyen : here(belang) ? belang : null, n = c === oyen ? 'Oyen' : 'Belang'; if (!c) { await talk([['zila', F ? 'Ini buat Oyen. Jangan kamu cicip yaa.' : 'Ini buat Oyen. Nanti di rumah.', 'happy'], ...bareng(['febri', 'Kelihatannya enak sih.', 'happy'])]); return; } give(k, -1); audio.meow(); c.pose = 'sit'; await say(c.kind, 'Meoww! Meoww!'); await kunyah(c.x, c.y + 8, 1, 4); audio.purr(); await talk(F ? [['febri', `${n} jilatin jariku terus.`, 'happy'], ['zila', 'Dia suka kamu itu. Sama aku aja dulu butuh seminggu.', 'happy'], ['febri', 'Dia suka tunanya.', 'blink']] : [['zila', next('kcg', [`Pelan-pelan, ${n}. Ga ada yang ngambil.`, `${n} kalau gini baru inget aku siapa😭`]), 'happy']]); return; }
+  if (J === 'dapur') { if (map.id !== 'rumah') { await talk([['zila', F ? 'Ini buat dapur. Pegangin dulu yaa syg, sampai rumah.' : 'Ini buat dapur. Kubawa pulang dulu.']]); return; } { const r = await menu(H[0], ['Simpan di dapur', 'Kasih ke Mamak'], 'Nanti aja'); if (r < 0) return 1; if (!r) { pindahin(k, G.bag, G.hd.simpan[TEMPAT.kulkas[1](k) ? 'kulkas' : 'dapur']); toast(H[0] + ' masuk dapur'); return 1; } } give(k, -1); burst(mamak.x, mamak.y, 8, 0); G.uang += Math.round(H[1] * .5 / 500) * 500; store(); await talk(next('dpr', [[['zila', `Makk.. ini ${H[0].toLowerCase()}. Tadi sekalian belanja.`, 'happy'], ['mamak', 'Ya Allah, anak gadis Mamak udah pinter belanja.', 'happy'], ['mamak', 'Ini buat ganti jajannya. Jangan ditolak.', 'happy']], [['mamak', 'Pas kali, baru mau abis.', 'happy'], ['zila', 'Feeling seorang anak hehe', 'happy'], ['mamak', 'Feeling apa struk belanjanya Mamak yang titip?', 'blink']]]).concat(bareng(['mamak', 'Febri yang bawain yaa? Duduk dulu, Nak. Mamak bikinin teh.', 'happy'], ['febri', 'Hehe.. ga berat kok Buk.', 'happy']))); return; }
+  if (J === 'kucing') { const c = here(oyen) ? oyen : here(belang) ? belang : null, n = c === oyen ? 'Oyen' : 'Belang'; if (!c) { await talk([['zila', F ? 'Ini buat Oyen. Jangan kamu cicip yaa.' : 'Ini buat Oyen. Nanti di rumah.', 'happy'], ...bareng(['febri', 'Kelihatannya enak sih.', 'happy'])]); return; } give(k, -1); if (c === oyen) { G.hd.oy.ke = 100; G.hd.oy.ha = Math.min(100, G.hd.oy.ha + 12); jejak('oyen'); } audio.meow(); c.pose = 'sit'; await say(c.kind, 'Meoww! Meoww!'); await kunyah(c.x, c.y + 8, 1, 4); audio.purr(); await talk(F ? [['febri', `${n} jilatin jariku terus.`, 'happy'], ['zila', 'Dia suka kamu itu. Sama aku aja dulu butuh seminggu.', 'happy'], ['febri', 'Dia suka tunanya.', 'blink']] : [['zila', next('kcg', [`Pelan-pelan, ${n}. Ga ada yang ngambil.`, `${n} kalau gini baru inget aku siapa😭`]), 'happy']]); return; }
   if (J === 'mi') { const cup = k.startsWith('mi_c'); if (map.id !== 'rumah' && !(cup && map.id === 'mart')) { await talk([['zila', cup ? 'Air panasnya ada di rumah sama di Indomaret.' : 'Masaknya di rumah dong. Masa dikrauk di sini😭', 'happy']]); return; } if (await menu(ITEM[k][0], [F ? 'Masak berdua' : cup ? 'Seduh' : 'Masak'], 'Simpan lagi') < 0) return 1; give(k, -1); audio.pour(); await kunyah(zila.x, zila.y, F ? 1 : 0, 5); await talk(F ? next('mif', [[['febri', 'Airnya jangan kebanyakan.'], ['zila', 'Aku udah pro. Liat aja.', 'happy'], ['febri', 'Itu telurnya ikut kulitnya.', 'wow'], ['zila', '..tekstur.', 'blink']], [['zila', 'Satu mangkuk, dua garpu.'], ['febri', 'Mienya ketarik ke sana terus.', 'happy'], ['zila', 'Siapa cepat dia dapat wkwk', 'happy']]]) : [['zila', H[3], 'happy']]); return; }
   if (J === 'rias' || ['rawat'].includes(J)) {
     const W = { lipstik: ['lip', '#8b2c46'], lip_r: ['lip', SHADE.lip.find(s => s[0] === 'Rose')?.[1]], lip_n: ['lip', SHADE.lip.find(s => s[0] === 'Nude')?.[1]], blush: ['blush', SHADE.blush[0][1]] }[k];

@@ -5,6 +5,15 @@ Kotanya terinspirasi Lhokseumawe, bukan peta asli. Rumah dan jalan lingkungannya
 
 **Main langsung:** https://nugrohofebri681-oss.github.io/zsroom-pixel/
 
+## Yang bisa dilakukan
+
+- **Masuk bangunan:** rumah dan kamar mandi, rumah Buk Ros, meunasah, minimarket, D'Mentai, Mixue, studio, butik, laundry, apotek, fotokopi, toko kue, bengkel, kampus, perpustakaan, gedung seminar, dan Islamic Center.
+- **Barang:** beli, bawa di tas, pakai, makan, masak, kasih ke orang, atau simpan di kulkas, lemari dapur, dan kamar.
+- **Keseharian:** masak dan makan, mandi, tidur sampai besok pagi, ganti baju, kuliah, skripsi, kerja di D'Mentai, merawat Oyen, naik motor. Lapar, ngantuk, dan mood cuma memengaruhi celetukan, ga ada kalah.
+- **Zila dan Febri:** jalan bersebelahan, ngobrol sesuai tempat dan kejadian hari itu, saling kasih kado, kegiatan berdua, dan album kenangan yang terisi dari kejadian di game.
+
+Simpanan game dan foto album ada di browser masing-masing, tidak dikirim ke mana-mana.
+
 ## Main di komputer sendiri
 
 ```bash
@@ -20,6 +29,7 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
 - `tools/_*.js` : sumber kode game. Digabung jadi `site/game.js`, jadi jangan edit `game.js` langsung.
   `_belanja.js` = katalog belanja (nama, harga, komentar tiap barang), `_duo.js` = percakapan kalau Febri lagi ada.
   `_lagi.js` = tambahan percakapan tiap benda dan orang (berdua / sendirian), `_ramai.js` = gelembung celetukan dan kegiatan kamar (Oyen, cermin, kasur, rias).
+  `_ruang.js` = ruangan dalam bangunan, `_hidup.js` = keseharian (makan, mandi, tidur, simpan barang, Oyen), `_kita.js` = Febri, kado, kegiatan berdua, album.
 - `tools/*.py` : pelukis peta, orang, dan barang.
   `produk.py` = gambar semua barang di katalog.
 - `site/render.js`, `site/talks.js`, `site/pc.js` : diedit langsung.
@@ -31,6 +41,7 @@ Butuh Python 3 dengan `numpy` dan `Pillow`, font DejaVu Sans, dan Node untuk tes
 ```bash
 mkdir -p ../out
 python3 bake_map.py islamic     # gambar ulang satu peta (nama modul, mis. street, mainst, kampus, pantai)
+python3 bake_map.py ruang butik   # gambar ulang satu ruangan kecil
 python3 people5.py gamis        # gambar ulang satu orang
 python3 barang.py               # ikon tas
 python3 build_game.py           # gabung kode jadi site/game.js

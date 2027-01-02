@@ -173,7 +173,7 @@ const DUO_BARU = (m, s, D, lama) => async () => {
     const r = await lama(); if (G.ekor && !febri.vis && map.id === m && !G.ride && !G.fading && $('panel').hidden) { const e = G.ekor; G.ekor = null; await talk(e); } return r;
   } finally { G.ekor = null; }
 };
-for (const m in SPOTS) for (const s of SPOTS[m]) { const D = DUO[m]?.[s.id]; if (!D && !KABAR[m]?.[s.id]) continue; s.f = DUO_BARU(m, s, D, s.f); }
+for (const m in SPOTS) for (const s of SPOTS[m]) { const D = DUO[m]?.[s.id]; if (s.baru || !D && !KABAR[m]?.[s.id]) continue; s.f = DUO_BARU(m, s, D, s.f); }
 for (const k in EKOR) if (CHAT[k]) { const lama = CHAT[k]; CHAT[k] = async (...a) => { if (withF() && febri.follow && map.id !== 'masjid' && !(k === 'rani' && G.q === 8)) G.ekor = next('o_' + k, EKOR[k]); else if (!febri.vis && SENDIRI[k]?.length && next('s2_' + k, [1, 0, 1])) G.ekor = next('s_' + k, SENDIRI[k]); if (G.ekor && withF() && Math.hypot(febri.x - zila.x, febri.y - zila.y) > 58) febri.go(...near(zila.x + (febri.x < zila.x ? -36 : 36), zila.y + 6)); try { const r = await lama(...a); if (G.ekor && !G.ride && !G.fading) { const e = G.ekor; G.ekor = null; await talk(e); } return r; } finally { G.ekor = null; } }; }
 const KEDIP = DUO.kamar._mem.E; delete DUO.kamar._mem;
 WHO.fchat = ['Febri · chat', 0, 330];
