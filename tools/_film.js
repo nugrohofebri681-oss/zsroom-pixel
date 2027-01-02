@@ -1,10 +1,10 @@
 /* ================= the film room: every stretch between two places is a list of scenes =================
    scene: { j: kind, d: seconds at least, jam: hours that pass, judul: caption, kata: lines ("who mood text|…"), p: who "p" is, … }
    kinds: darat (road, outside), dmobil, dkereta, dpesawat (inside, with the people in `siapa`), lepas, terbang, mendarat, kereta, kapal, peta (route map) */
-const LAP = { awan: [0, 0, 900, 130], bukit: [0, 130, 900, 150], gunung: [0, 280, 900, 210], kota: [0, 490, 900, 150], laut: [0, 640, 900, 116], sawah: [0, 756, 900, 170], jalan: [0, 926, 900, 90], rel: [0, 1016, 900, 150] };
+const LAP = { awan: [0, 0, 900, 130], bukit: [0, 130, 900, 150], gunung: [0, 280, 900, 210], kota: [0, 490, 900, 150], laut: [0, 640, 900, 116], sawah: [0, 756, 900, 170], jalan: [0, 926, 900, 90], rel: [0, 1016, 900, 150], hutan: [0, 1166, 900, 230] };
 const BND_F = { atr: [0, 0, 580, 300, 218], atrg: [0, 300, 580, 300, 250], jet: [0, 600, 680, 330, 270], jetg: [0, 930, 680, 330, 278], mobil: [0, 1260, 320, 170, 169], kereta: [0, 1430, 920, 150, 139], kapal: [0, 1580, 520, 270, 222], jeep: [0, 1850, 300, 190, 190] }; /* last: where it touches the ground */
 const KABIN = { dpesawat: 0, dmobil: 300, dkereta: 600 };
-const BIO = { /* layer, speed, bottom edge */
+const BIO = { hutan: [['laut', 12, 214], ['hutan', 74, 228]], /* layer, speed, bottom edge */
   jogja: [['gunung', 4, 170], ['kota', 40, 228]], jogjas: [['gunung', 4, 180], ['sawah', 40, 228]],
   aceh: [['bukit', 9, 196], ['sawah', 74, 228]], jawa: [['gunung', 7, 206], ['sawah', 74, 228]], kota: [['bukit', 7, 190], ['kota', 66, 228]], pantai: [['bukit', 6, 150], ['laut', 24, 230]], gunung: [['gunung', 10, 226]], laut: [['laut', 16, 300]] };
 let F = null; const TC = {};

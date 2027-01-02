@@ -1,0 +1,5 @@
+// does every item on every shop list have a price, a name and a picture? node warung.js (through srv.sh)
+const fs = require('fs'), { chromium } = require('playwright'), L = [];
+for (const f of fs.readdirSync(__dirname).filter(f => /^_.*\.js$/.test(f))) for (const m of fs.readFileSync(__dirname + '/' + f, 'utf8').matchAll(/\['([A-Z][^']{1,24})', \[((?:'\w+'(?:, )?)+)\]\]/g)) L.push([f + ' ' + m[1], [...m[2].matchAll(/'(\w+)'/g)].map(x => x[1])]);
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 500, height: 400 } }); await p.goto('http://localhost:8123/'); await p.waitForSelector('#start', { state: 'visible', timeout: 50000 });
+  const r = await p.evaluate(L => L.flatMap(([n, K]) => K.filter(k => !__zs.INFO[k] || !(__zs.INFO[k][1] >= 0)).map(k => n + ': ' + k)), L); console.log(L.length, 'rak dicek. Tanpa data:', r.join(', ') || 'tidak ada'); await b.close(); })();

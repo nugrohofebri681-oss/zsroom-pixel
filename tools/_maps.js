@@ -88,22 +88,22 @@ const MAPS = {
   }
 };
 function kisi(id) {
-  const m = MAPS[id]; m.id = id; m.GX = Math.ceil(m.W / 4); m.GY = Math.ceil(m.D / 4); m.grid = new Uint8Array(m.GX * m.GY);
-  for (let y = 0; y < m.GY; y++) for (let x = 0; x < m.GX; x++) { const X = x * 4 + 2, Y = y * 4 + 2, k = 6; if (X < m.x0 || X > m.x1 || Y > m.y1 || m.WALL.some(r => X > r[0] - k && X < r[2] + k && Y > r[1] - 2 && Y < r[3] + 4)) m.grid[y * m.GX + x] = 1; }
+  const m = MAPS[id]; m.id = id; m.YO = m.yo | 0; m.GX = Math.ceil(m.W / 4); m.GY = Math.ceil((m.D + m.YO) / 4); m.grid = new Uint8Array(m.GX * m.GY);
+  for (let y = 0; y < m.GY; y++) for (let x = 0; x < m.GX; x++) { const X = x * 4 + 2, Y = y * 4 + 2 - m.YO, k = 6; if (m.batas && Y < m.y0 || Y < 0 && m.dermaga && !m.dermaga.some(r => X > r[0] && X < r[1]) || X < m.x0 || X > m.x1 || Y > m.y1 || m.WALL.some(r => X > r[0] - k && X < r[2] + k && Y > r[1] - 2 && Y < r[3] + 4)) m.grid[y * m.GX + x] = 1; }
 }
 for (const id in MAPS) kisi(id);
 let map = MAPS.kamar; const CELL = 4;
 const floorAt = (x, y) => { if (map.FLOOR) for (const r of map.FLOOR) if (x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) return r[4]; return 0; };
-const free = (x, y) => { const i = (x / CELL) | 0, j = (y / CELL) | 0; return i >= 0 && j >= 0 && i < map.GX && j < map.GY && !map.grid[j * map.GX + i]; };
-function near(x, y) { const { GX, GY, grid } = map; let b = null, d = 1e9; for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) if (!grid[j * GX + i]) { const q = (i * 4 + 2 - x) ** 2 + (j * 4 + 2 - y) ** 2; if (q < d) { d = q; b = [i * 4 + 2, j * 4 + 2]; } } return b; }
+const free = (x, y) => { const i = (x / CELL) | 0, j = ((y + map.YO) / CELL) | 0; return y + map.YO >= 0 && i >= 0 && j >= 0 && i < map.GX && j < map.GY && !map.grid[j * map.GX + i]; };
+function near(x, y) { const { GX, GY, grid, YO } = map; let b = null, d = 1e9; for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) if (!grid[j * GX + i]) { const q = (i * 4 + 2 - x) ** 2 + (j * 4 + 2 - YO - y) ** 2; if (q < d) { d = q; b = [i * 4 + 2, j * 4 + 2 - YO]; } } return b; }
 /* A* on a 4-unit grid with a binary heap, then string pulling */
 function path(ax, ay, bx, by) {
-  const { GX, GY, grid } = map; if (!free(bx, by)) [bx, by] = near(bx, by); if (!free(ax, ay)) [ax, ay] = near(ax, ay);
-  const s = ((ay / 4) | 0) * GX + ((ax / 4) | 0), e = ((by / 4) | 0) * GX + ((bx / 4) | 0), g = new Float32Array(GX * GY).fill(1e9), from = new Int32Array(GX * GY).fill(-1), shut = new Uint8Array(GX * GY), H = [[0, s]], ex = e % GX, ey = (e / GX) | 0; g[s] = 0;
+  const { GX, GY, grid, YO } = map; if (!free(bx, by)) [bx, by] = near(bx, by); if (!free(ax, ay)) [ax, ay] = near(ax, ay);
+  const s = (((ay + YO) / 4) | 0) * GX + ((ax / 4) | 0), e = (((by + YO) / 4) | 0) * GX + ((bx / 4) | 0), g = new Float32Array(GX * GY).fill(1e9), from = new Int32Array(GX * GY).fill(-1), shut = new Uint8Array(GX * GY), H = [[0, s]], ex = e % GX, ey = (e / GX) | 0; g[s] = 0;
   const put = n => { let i = H.push(n) - 1; while (i) { const p = (i - 1) >> 1; if (H[p][0] <= n[0]) break; H[i] = H[p]; i = p; } H[i] = n; }, take = () => { const t = H[0], n = H.pop(); if (H.length) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= H.length) break; if (c + 1 < H.length && H[c + 1][0] < H[c][0]) c++; if (H[c][0] >= n[0]) break; H[i] = H[c]; i = c; } H[i] = n; } return t; };
   while (H.length) { const c = take()[1]; if (shut[c]) continue; shut[c] = 1; if (c === e) break; const x = c % GX, y = (c / GX) | 0;
     for (let dy = -1; dy < 2; dy++) for (let dx = -1; dx < 2; dx++) { if (!dx && !dy) continue; const X = x + dx, Y = y + dy, n = Y * GX + X; if (X < 0 || Y < 0 || X >= GX || Y >= GY || grid[n] || (dx && dy && (grid[y * GX + X] || grid[Y * GX + x]))) continue; const w = g[c] + (dx && dy ? 1.414 : 1); if (w < g[n] - 1e-3) { g[n] = w; from[n] = c; put([w + Math.hypot(X - ex, Y - ey), n]); } } }
-  if (from[e] < 0 && e !== s) return []; const r = [[bx, by]]; for (let c = from[e]; c >= 0 && c !== s; c = from[c]) r.unshift([c % GX * 4 + 2, ((c / GX) | 0) * 4 + 2]);
+  if (from[e] < 0 && e !== s) return []; const r = [[bx, by]]; for (let c = from[e]; c >= 0 && c !== s; c = from[c]) r.unshift([c % GX * 4 + 2, ((c / GX) | 0) * 4 + 2 - YO]);
   const los = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2); for (let i = 0; i <= n; i++) if (!free(lerp(a[0], b[0], i / n), lerp(a[1], b[1], i / n))) return false; return true; };
   const o = []; let c = [ax, ay], i = 0; while (i < r.length) { let j = r.length - 1; while (j > i && !los(c, r[j])) j--; c = r[j]; o.push(c); i = j + 1; } return o;
 }

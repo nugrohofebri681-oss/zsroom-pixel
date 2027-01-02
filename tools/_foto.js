@@ -38,20 +38,20 @@ async function momenCG(k) { const id = CG_A[k], P = G.jp; if (!id || !P || P.cg?
 /* a moment that is not on the list of activities still gets its page */
 async function sekaliCG(id) { const P = G.jp; if (!P || P.cg?.[id] || !cgBisa(id) || !await lihatCG(id, false)) return false; const f = `~j${(G.hd.trip | 0) + 1}_${id}`; fotoA[f] = kecilCG(id); (G.hd.jurnal ||= []).push({ k: P.t, n: (G.hd.trip | 0) + 1, h: G.hd.hari, j: +G.hour.toFixed(2), t: CG[id][1], x: CG_X[id] || '', f, b: 1 }); rapiJ(); simpanF(); store(); return true; }
 async function poseCG(L) {
-  const d = el('div', 'card pose'), g = el('div', 'gaya'), N = { rangkul: 'Rangkulan', lucu: 'Gaya dua jari', peluk: 'Peluk', cium: 'Cium dikit' }; L.forEach((id, i) => { const b = el('button'), m = el('img'); m.src = kecilCG(id); m.alt = ''; b.append(m, el('span', '', N[id])); b.onclick = () => { audio.chime(); muatCG(id); closeP?.(i); }; g.append(b); });
+  const d = el('div', 'card pose'), g = el('div', 'gaya'), N = { rangkul: 'Rangkulan', lucu: 'Gaya dua jari', peluk: 'Peluk', cium: 'Cium dikit' }; L.forEach((id, i) => { const b = el('button'), m = el('img'); m.src = kecilCG(id); m.alt = ''; b.append(m, el('span', '', N[id.replace(/^s(?=rangkul|lucu|peluk|cium)/, '')])); b.onclick = () => { audio.chime(); muatCG(id); closeP?.(i); }; g.append(b); });
   const a = el('button', 'main', 'Gaya bebas'); a.onclick = () => { audio.blip(); closeP?.(-1); }; d.append(el('h2', '', 'Gayanya gimana?'), g, a); const r = await panel(d, 'dim'); G.busy = true; return r >= 0 ? L[r] : null;
 }
 /* which drawing fits a photo taken here and now */
 async function pilihCG(id) {
-  if (!G.jp || !duaJ()) return null; const k = id || { jogja: 'malioboro', tuguj: 'tugu' }[map.id];
+  if (!G.jp || !duaJ()) return null; const k = id || { jogja: 'malioboro', tuguj: 'tugu' }[map.id]; if (KOTA_P[map.id] === 'sabang') return ['iboih', 'tigas', 'hutans', 'rubiah'].includes(map.id) && cgBisa('srangkul') && !G.renang && !['penyu'].includes(k) ? poseCG(['srangkul', 'slucu', 'speluk', 'scium']) : null;
   if (k === 'tugu' && cgBisa('tugu')) { muatCG('tugu'); return 'tugu'; } if (k === 'malioboro' && cgBisa('rangkul')) return poseCG(['rangkul', 'lucu', 'peluk', 'cium']); if (k === 'tugu' && cgBisa('rangkul')) return poseCG(['rangkul', 'lucu']);
   return k === 'kolam' && cgBisa('tamansari') ? 'tamansari' : k === 'batikc' && cgBisa('batikc') ? 'batikc' : null;
 }
 /* no photo without him. if he was told to wait somewhere, call him over first */
-async function ajakF() {
-  if (bdua()) return true; if (!G.jp?.sama) { await drama('z=Fotonya nanti aja. Nunggu dia.'); return false; }
-  await ceritaJ(next('ajk', ['z=Fotonya kurang satu orang.', 'z=Foto sendiri? Ga mau. Harus berdua.'])); if (await menu('Febri lagi nunggu', ['Panggil Febri ke sini'], 'Nanti aja') < 0) return false; G.busy = true;
-  await ceritaJ(next('ajk2', ['z!Sayangggg! Sini!|f+Iyaa, aku lari.', 'z=Kamu di mana? Sini, mau foto.|f+Dari tadi nunggu dipanggil.'])); if (here(febri)) { if (febri.plane !== undefined) { const [x, y] = near(febri.x + 6, febri.y + 16); Object.assign(febri, { x, y, pose: 'idle', plane: undefined, lift: 0 }); } await Promise.race([febri.go(...near(zila.x + 34, zila.y + 4)), wait(5000)]); } else { await hitamkan(1); const [x, y] = near(zila.x + 34, zila.y + 4); Object.assign(febri, { vis: true, map: map.id, x, y, pose: 'idle', plane: undefined, lift: 0 }); febri.stop(); G.fading = false; await wait(400); }
+async function ajakF(kata) {
+  if (bdua()) return true; if (!G.jp?.sama) { await drama(kata ? kata[0] : 'z=Fotonya nanti aja. Nunggu dia.'); return false; }
+  await ceritaJ(kata ? kata.at(-1) : next('ajk', ['z=Fotonya kurang satu orang.', 'z=Foto sendiri? Ga mau. Harus berdua.'])); if (await menu('Febri lagi nunggu', ['Panggil Febri ke sini'], 'Nanti aja') < 0) return false; G.busy = true;
+  await ceritaJ(next('ajk2', ['z!Sayangggg! Sini!|f+Iyaa, aku lari.', 'z=Kamu di mana? Sini dong.|f+Dari tadi nunggu dipanggil.'])); if (here(febri)) { if (febri.plane !== undefined) { const [x, y] = near(febri.x + 6, febri.y + 16); Object.assign(febri, { x, y, pose: 'idle', plane: undefined, lift: 0 }); } await Promise.race([febri.go(...near(zila.x + 34, zila.y + 4)), wait(5000)]); } else { await hitamkan(1); const [x, y] = near(zila.x + 34, zila.y + 4); Object.assign(febri, { vis: true, map: map.id, x, y, pose: 'idle', plane: undefined, lift: 0 }); febri.stop(); G.fading = false; await wait(400); }
   febri.follow = true; febri.hold = false; G.tunggu = 0; G.busy = true; return true;
 }
 /* the light is the other half of a photo: wait for it, or take it now */

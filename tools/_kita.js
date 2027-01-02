@@ -38,7 +38,7 @@ function tiapDetik() {
 /* ---- side by side ---- */
 const ARAH = [[0, 1], [.7, .7], [1, 0], [.7, -.7], [0, -1], [-.7, -.7], [-1, 0], [-.7, .7]];
 function gandengan() {
-  G.pegang = false; if (!G.hd.gandeng || !withF() || !febri.follow || G.busy || G.ride || febri.main > G.time || zila.plane !== undefined || suci(map.id)) return false; const d = Math.hypot(febri.x - zila.x, febri.y - zila.y); if (d > 74) return false; if (!zila.moving) { if (febri.way.length && d < 30) { febri.way = []; febri.dir = zila.dir; } return d < 44; }
+  G.pegang = false; if (!G.hd.gandeng || G.renang || !withF() || !febri.follow || G.busy || G.ride || febri.main > G.time || zila.plane !== undefined || suci(map.id)) return false; const d = Math.hypot(febri.x - zila.x, febri.y - zila.y); if (d > 74) return false; if (!zila.moving) { if (febri.way.length && d < 30) { febri.way = []; febri.dir = zila.dir; } return d < 44; }
   const [vx, vy] = ARAH[zila.dir]; if (!G.sisi || G.arahG !== zila.dir) { G.arahG = zila.dir; G.sisi = Math.abs(vy) < .1 ? Math.sign(febri.x - zila.x) || 1 : Math.sign((febri.x - zila.x) * -vy + (febri.y - zila.y) * vx) || 1; } for (const s of [G.sisi, -G.sisi]) { const dtr = Math.abs(vy) < .1, x = dtr ? zila.x + s * 22 + vx * 7 : zila.x - vy * s * 19 + vx * 7, y = dtr ? zila.y - 2 : zila.y + vx * s * 8 + vy * 5; if (!free(x, y)) continue; if (febri.done) febri.stop(); G.sisi = s; febri.pose = 'idle'; febri.plane = undefined; febri.lift = 0; const e = Math.hypot(x - febri.x, y - febri.y); febri.way = [[x, y]]; febri.speed = zila.speed * clamp(.72 + e / 26, .8, 1.5); return G.pegang = true; } return false;
 }
 Object.assign(ULAH, UL({

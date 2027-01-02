@@ -64,6 +64,12 @@ def rel(w,h):
     for i in range(int(w/112)+1): x=i*112+20;g.obj();g.front(x-1.2,x+1.2,18,h-2,-12,('metal',-.3));g.front(x,x+20,h-9,h-7.4,-12,('metal',-.1))
     g.obj(0);g.front(0,w,h-5,h-4.3,-12.1,('ink',2),False)
 def sungai(w,h): pass
+def hutan(w,h):
+    punggung(w,96,40,.016,'teal',2.3,-9,71,5);punggung(w,66,34,.022,'leaf',1.7,-8,72,5)
+    R_=np.random.RandomState(77)
+    for i in range(15): x=i*31+R_.uniform(-9,9);hh=R_.uniform(54,92);g.obj();g.front(x-1.8,x+1.8,4,hh,-6.5+i*.01,('walnut',-.4),False);[leaves(x+R_.uniform(-13,13),-hh+q*9,24-q*3,15,-6+i*.03+q*.01,'leaf' if (i+q)%3 else 'sage',30,4,2.,3.3,200+i*5+q) for q in range(3)]
+    for x,hh,l,sd in((40,66,7,1),(128,78,-6,2),(236,60,8,3),(318,82,-7,4),(410,64,6,5)): palm(x,-5,hh,l,sd,.8,False,-5)
+    for i in range(22): leaves(i*21+R_.uniform(-7,7),-R_.uniform(4,10),17,10,-3+i*.01,('leaf','grass','sage')[i%3],28,4,1.8,3.1,300+i)
 def objek(fn,w,h,y0=8): return lambda a,b:fn(a/2,y0)
 def kereta(w,h):
     y=6
@@ -128,7 +134,7 @@ def kabin(kind):
             x=cx+s*62;g.obj();g.sdf((x-40,x+40,0,24,-30,96),[(smin(5,box((x,10,14),(36,6,56),12),box((x,11,76),(23,6,13),7)),lambda X,V,lx,lv,a,b,w3:(np.where(w3[2]>66,R('white'),R(rn)),.2-.6*(np.abs(np.abs(w3[0]-x)-26)<.7),0),1.5)])
     return fn
 if A_=='lapis':
-    L=[('awan',130,awan),('bukit',150,bukit),('gunung',210,gunung),('kota',150,kotajauh),('laut',116,laut),('sawah',170,sawah),('jalan',90,jalanf),('rel',150,rel)];o=[];y=0
+    L=[('awan',130,awan),('bukit',150,bukit),('gunung',210,gunung),('kota',150,kotajauh),('laut',116,laut),('sawah',170,sawah),('jalan',90,jalanf),('rel',150,rel),('hutan',230,hutan)];o=[];y=0
     for n,h,f in L: a=kan(900,h,f,f not in(awan,bukit,gunung,laut),f not in(awan,bukit,gunung,laut));o.append(a);print("%s:[0,%d,900,%d],"%(n,y,h),end='');y+=h
     sv(np.vstack(o),'film_lapis')
 if A_=='benda':

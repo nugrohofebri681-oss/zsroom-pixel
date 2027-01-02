@@ -23,7 +23,11 @@ const KERJA = {
   kuda: ['paris', 960, 214, 16, 'k:kuda', []],
   becak: ['jogja', 1122, 176, 17, 's:becak', ['Taman Sari']],
   oleh: ['jogja', 728, 120, 16, 'k:oleh', []],
-  sumur: ['sumur', 260, 236, 12, 's:tangga', ['Foto']]
+  sumur: ['sumur', 260, 236, 12, 's:tangga', ['Foto']],
+  puncak: ['hutans', 1146, 130, 10, 's:dek', []],
+  ombak: ['tigas', 300, 120, 10, 's:kejar', []],
+  kelapa: ['hutans', 1446, 170, 10, 'c:cutwa', ['Makan di sini', 'Minum', 'Beli', 'Pesan', 'Iya', 'Boleh']],
+  huruf: ['tigas', 1000, 170, 10, 's:huruf', ['Panggil', 'Foto', 'Rangkul']]
 };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -53,7 +57,7 @@ const KERJA = {
   for (const k of pilih === '-' ? Object.keys(KERJA) : pilih.split(',')) {
     const [m, x, y, h, t, mau] = KERJA[k], t0 = Date.now();
     await p.evaluate(([m, x, y, h, c]) => {
-      const Z = __zs; Z.G.jp = { t: 'jogja', arah: 'pergi', f: 'sana', di: 'YIA', ke: 'YIA', moda: 'mobil', sama: c !== 'sendiri', koper: ['#maroon'], done: {}, kop: null, hotel: { no: '207' }, mob: 'jogja', hari: 1 };
+      const Z = __zs; const S_ = ['hutans', 'tigas', 'iboih', 'baloh', 'kmnol'].includes(m); Z.G.jp = { t: S_ ? 'sabang' : 'jogja', arah: 'pergi', f: 'sana', di: S_ ? 'BTJ' : 'YIA', ke: S_ ? 'BTJ' : 'YIA', moda: 'mobil', sama: c !== 'sendiri', koper: ['#maroon'], done: {}, kop: null, hotel: { no: '207' }, mob: 'jogja', hari: 1 };
       Object.assign(Z.febri, { vis: c !== 'sendiri', map: Z.map.id, follow: c !== 'tunggu', plane: undefined, lift: 0, pose: 'idle' }); Object.assign(Z.zila, { plane: undefined, lift: 0, pose: 'idle' });
       Z.G.hour = Z.G.target = h; window.__cg.length = 0; Z.go(m, x, y, 0);
     }, [m, x, y, h, cara]);

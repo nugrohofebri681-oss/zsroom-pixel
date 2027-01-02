@@ -311,6 +311,48 @@ def lurik_():
 def bukut_(): i=P();i.put(box(8,10,54,58,2),'oak',2.6,1.);i.put(box(12,12,56,56,1),'tan',4.3,.6);i.put(box(8,8,52,54,2),'teal',2.8,1.,rim=5);i.put(box(8,8,15,54,1),'oak',2.9,.9);i.put(box(20,15,47,30,1),'cream',4.3,.5);teks(i,23,19,20,'oak',2);teks(i,23,24,14,'oak',2.4);i.put(poly([(33,50),(26,42),(33,34),(40,42)])-.5,'gold',3.8,.9);i.put(el(33,42,2.4),'maroon',3,.8);return i
 def kitir_(): i=P();i.put(seg(32,30,36,63,1.6),'oak',3.8,.8);[i.put(rot(lambda:poly([(32,28),(32,4),(48,12)])-1,g,32,28),c,3.7,1.1) for g,c in((0,'rose'),(90,'gold'),(180,'teal'),(270,'lilac'))];i.put(el(32,28,3.6),'white',4.4,.9);return i
 def andongm_(): i=P();[i.put(np.abs(el(x,46,9))-1.5,'gold',3.6,.9) for x in(20,42)];[i.put(seg(x-8,46,x+8,46,.7),'oak',3.4,.6) for x in(20,42)];[i.put(seg(x,38,x,54,.7),'oak',3.4,.6) for x in(20,42)];i.put(box(10,30,52,42,3),'maroon',3.1,1.);i.put(box(12,20,26,32,2),'rose',3.7,1.);i.put(np.maximum(el(30,14,25,10),yy-15),'hitam',2.4,1.1);[i.put(seg(x,14,x,31,1),'gold',3.8,.7) for x in(12,48)];i.put(seg(51,38,62,34,1.2),'oak',3.5,.8);i.put(el(54,24,3),'gold',4.4,.9);return i
+# --- Sabang, things from the sea
+def gurita_(i):
+    for n,(y,g) in enumerate(((30,-7),(40,-3),(49,2))):
+        rot(lambda y=y:(i.put(seg(4,y,60,y,1.),'oak',3.9,.7),[i.put(el(x,y,5.4,4.6),'maroon' if (k+n)%2 else 'rose',3.,1.3) for k,x in enumerate((14,24,34,44))],[i.flat(np.abs(el(x-.5,y+.5,2.6,2))-.5,'cream',4.3,.9) for x in(14,24,34,44)]),g,32,y)
+    i.put(el(51,31,6.4,4.4),'coklat',2.6,1.2);[i.flat(el(x,y,1.1,.7),'tan',4.4,1) for x,y in((49,30),(53,32),(51,33))]
+def ikanb_(i):
+    i.put(el(32,41,25,9),'leaf',2.8,.9);b=np.minimum(el(28,38,18,8.4),poly([(42,38),(56,29),(53,38),(56,48)])-1);i.put(b,'coklat',3.3,1.4,rim=6);[i.flat(seg(x,31,x-4,45,1.),'hitam',1.2,.8,b+1) for x in(22,29,36)];i.flat(el(28,34,13,2),'orange',3.6,.6,b+1);i.put(el(15,36,2.1),'white',4.4,.5);i.flat(el(15,36,1),'hitam',.4,1);i.put(el(47,50,6,4),'red',3.1,1.1);i.put(el(23,49,4.4,3),'lime',4.,1.)
+def udangb_(i):
+    i.put(el(32,41,23,8),'red',2.7,.8)
+    for x,y,f in((20,36,1),(35,33,1),(44,41,-1),(27,45,-1)): b=np.maximum(np.abs(el(x,y,7.4,6.6))-2.9,-(xx-x)*f-4);i.put(b,'orange',3.6,1.2);[i.flat(seg(x+np.cos(a)*4,y+np.sin(a)*3.6,x+np.cos(a)*10,y+np.sin(a)*9,.5),'red',2.4,.9,b+.6) for a in np.arange(-1.2,1.5,.5)+(0 if f>0 else 3.14)];i.put(poly([(x-3*f,y+5),(x-9*f,y+9),(x-8*f,y+3)])-.8,'red',3.3,1.)
+    i.flat(el(33,40,3,1.4),'leaf',3.8,1)
+def cumi_(i):
+    [i.put(np.abs(el(x,y,6.4,5))-2.2,'gold',3.9,1.3) for x,y in((18,40),(31,44),(44,40),(24,33),(38,32),(31,37))];i.put(el(50,49,6.4,4.6),'white',4.4,.8);i.put(el(50,48.4,4.8,3),'red',3.4,.8);i.put(np.maximum(el(13,49,6,5),xx-14),'gold',4.4,.7)
+def kepit_():
+    i=piring(lambda i:i.put(el(32,42,22,8),'orange',2.9,.8));[i.put(np.minimum(seg(32+s*12,36,32+s*(24-k*2),30+k*7,1.7),seg(32+s*(24-k*2),30+k*7,32+s*(27-k*2),38+k*6,1.3)),'red',2.9,1.) for s in(-1,1) for k in range(3)];b=el(32,37,15,10.4);i.put(b,'red',3.4,1.4,rim=7);[i.flat(el(x,y,1.6,1.1),'orange',4.4,.8,b) for x,y in((26,33),(32,31.6),(38,33),(29,38),(35,38))]
+    for s in(-1,1): i.put(seg(32+s*10,31,32+s*18,21,2.2),'red',3.,1.);i.put(np.maximum(el(32+s*19,16,6,7.4),-poly([(32+s*19,16),(32+s*16,6),(32+s*23,6)])),'red',3.5,1.3);i.put(el(32+s*4,28,1.5,1.8),'hitam',.6,.4)
+    return i
+def miesab_(): i=P();i.put(np.maximum(el(32,34,28,26),-(yy-34)),'red',3.3,1.1,rim=8);i.put(el(32,34,28,10),'white',4.6,.6);i.put(el(32,34.6,24,7.6),'gold',3.2,.6);[i.flat(np.abs(el(x,35,6+k*2,3+k))-.5,'gold',4.6,.9,el(32,34.6,23,7)) for x in(20,30,41) for k in(0,1)];i.put(el(41,30,8,5.6),'white',4.7,.8);i.put(el(41,29.6,3.6,2.8),'orange',3.9,1.);[i.put(el(x,y,4,2.4),'coklat',3.,1.) for x,y in((20,31),(27,37))];[i.flat(el(x,y,1.5,.8),'leaf',3.6,1) for x,y in((31,31),(24,34),(35,38),(47,37))];[i.put(np.abs(xx-x-np.sin(yy*.5+x)*1.8)-.8,'white',4.6,.3,False,box(0,4,64,20,0)) for x in(22,32)];return i
+def rujak_(): 
+    i=P();i.put(el(32,46,27,12),'leaf',2.9,1.1);[i.put(rot(lambda x=x,y=y:box(x-7,y-3,x+7,y+3,2),g,x,y),c,3.9,1.1) for x,y,g,c in((20,40,-20,'gold'),(34,37,10,'orange'),(45,42,-30,'lime'),(26,48,14,'pink'),(39,49,-8,'gold'),(30,42,40,'cream'))];i.put(np.maximum(el(32,45,19,8),-(yy-44+2*np.sin(xx*.5))),'coklat',3.,1.2);[i.flat(el(x,y,1.2,.8),'tan',4.5,1) for x,y in((24,48),(31,50),(38,48),(42,50),(28,52))];[i.put(seg(x,38,x+8,10,.8),'oak',4.,.6) for x in(40,46)];return i
+def kuekac_():
+    i=kotak('teal','hati','cream',0);i.put(el(28.5,37,14,13),'cream',4.5,.3);[(i.put(el(x,y,6.6,5),'tan',3.9,1.2),i.flat(el(x,y-.6,2.6,1.6),'gold',4.2,.9)) for x,y in((23,35),(35,35),(29,42))];return i
+def kaosab_():
+    i=P();b=np.minimum(box(17,12,47,59,2),np.minimum(poly([(19,11),(4,25),(12,34),(24,25)])-1,poly([(45,11),(60,25),(52,34),(40,25)])-1));b=np.maximum(b,-el(32,9,8,7));i.put(b,'white',4.3,.8,rim=6);i.put(np.maximum(np.abs(el(32,9,9,8))-1,-(yy-10)),'teal',3.2,.6,False);c=el(32,36,11.5);i.flat(c,'orange',4.2,1);i.flat(np.maximum(el(32,36,8),yy-38),'gold',4.6,1,c);i.flat(np.maximum(-(yy-38-1.4*np.sin(xx*.7)),c),'teal',3.3,1);i.flat(np.minimum(seg(38,46,36,32,.9),np.minimum(seg(36,32,30,31,1.),np.minimum(seg(36,32,42,31,1.),seg(36,32,39,27,1.)))),'coklat',2.,1,c);return i
+def gelangk_():
+    i=P();i.put(np.abs(el(32,34,23,19))-1.5,'oak',3.2,.9)
+    for k in range(11): a=k*2*np.pi/11+.3;x,y=32+np.cos(a)*23,34+np.sin(a)*19;c=('white','pink','teal','cream')[k%4];i.put(el(x,y,4.4,3.8),c,4.,1.2);i.flat(seg(x,y-2.4,x,y+2.4,.4),'oak',2.4,.6)
+    i.put(el(32,54,7.4,6.4),'pink',4.,1.2);[i.flat(seg(32,59,32+d*3.6,49,.5),'rose',2.6,.8) for d in(-1.4,-.7,0,.7,1.4)];return i
+def magsab_():
+    i=P();i.put(box(7,10,57,54,4),'teal',3.4,1.);b=box(10,13,54,51,2);i.put(b,'gold',4.4,.5,False);i.flat(np.maximum(el(42,26,7),b),'white',5,1);i.put(np.maximum(-(yy-36-1.2*np.sin(xx*.5)),b),'blue',3.3,.8,False);[i.flat(seg(x,y,x+6,y,.5),'white',4.8,.8,b) for x,y in((14,41),(26,45),(40,40),(44,47))];i.put(poly([(21,38),(25,16),(29,38)]),'white',4.5,.8);i.put(box(17,36,33,42,1),'metal',3.8,.8);i.put(el(25,15,3),'red',3.4,.9);return i
+def sertif_():
+    i=P();i.put(box(5,10,59,52,2),'gold',3.4,1.);b=box(8,13,56,49,1);i.put(b,'cream',4.5,.5);i.flat(np.abs(box(11,16,53,46,1))-.5,'teal',3.,1,b);i.put(poly([(28,29),(32,17),(36,29)]),'teal',3.2,.8);[i.flat(box(x0,y,x1,y+1.6,0),'oak',2.4,.9,b) for x0,x1,y in((18,46,32),(22,42,36))];i.put(el(46,44,6.4),'red',3.4,1.2);i.put(el(46,44,3.6),'gold',4.2,.9);[i.put(poly([(44+d,49),(48+d,49),(47+d*2,61),(43+d*2,59)])-.4,'red',2.9,.9) for d in(-2,2)];return i
+def tiketk_():
+    i=P();[rot(lambda c=c:(i.put(np.maximum(box(6,20,58,46,2),-np.minimum(el(44,19.5,3),el(44,46.5,3))),c,4.1,.9),i.flat(np.maximum(np.abs(xx-44)-.5,np.sin(yy*1.6)),'oak',2,.8)),g,32,33) for g,c in((-14,'gold'),(5,'cream'))]
+    def f(): i.flat(poly([(12,34),(38,34),(34,40),(16,40)]),'blue',2.8,1);i.flat(box(18,29,32,34,0),'white',4.9,1);i.flat(box(26,24,30,29,0),'red',3,1);[i.flat(box(20+k*4,30.4,22+k*4,32.4,0),'navy',1.6,1) for k in range(3)];i.flat(np.abs(yy-42-np.sin(xx*.9))-.6,'teal',3.2,1,box(9,38,40,45,0));[i.flat(box(47,y,55,y+1.4,0),'oak',2.2,.9) for y in(26,31,36,40)]
+    rot(f,5,32,33);return i
+def masks_():
+    i=P();i.put(np.maximum(np.abs(el(32,26,28,15))-2,-(yy-20)),'hitam',2.4,.8);i.put(np.minimum(seg(54,10,54,42,3.),seg(54,42,42,50,3.)),'orange',3.6,1.2);i.put(el(54,9,3.6,3.4),'red',3.4,1.);b=np.maximum(box(7,18,49,42,9),-el(28,45,6,8));i.put(b,'teal',3.,1.2,rim=5);[i.put(el(x,29,8.6,8),'blue',4.1,1.) for x in(18,38)];[i.glow(rot(lambda x=x:box(x-5,26,x+1,28,1),-30,x,27),.9) for x in(17,37)];i.put(el(28,39,5,5),'teal',2.6,.9);return i
+def foto_l():
+    i=P();i.put(rot(lambda:box(9,6,53,60,2),5),'white',4.6,.6)
+    def f(): b=box(13,10,49,46,1);i.put(b,'blue',2.8,1.,False);i.flat(np.maximum(el(31,48,24,9),b),'pink',3.,1);[i.flat(np.maximum(el(x,y,r,r*1.3),b),c,3.2,1) for x,y,r,c in((18,42,4,'rose'),(42,41,5,'orange'),(33,43,3,'lilac'))];i.flat(el(28,26,8,4.6),'orange',3.6,1,b);i.flat(poly([(21,26),(14,21),(14,31)]),'orange',3.,1,b);i.flat(seg(27,22,27,30,1.2),'white',4.8,1,b);i.flat(el(33,25,1),'hitam',.4,1);[i.flat(np.abs(el(x,y,2))-.4,'white',5,.8,b) for x,y in((40,18),(43,24),(38,13))]
+    rot(f,5);return i
 A={
 # es krim
 'eskrim':lambda:cone('cream'),'es_vc':lambda:stik('cream','coklat',None,gigit=True),'es_kc':lambda:stik('coklat',None,'tan'),'es_st':lambda:stik('pink',None,'red',gigit=False,bentuk='kotak'),'es_mg':lambda:stik('orange',strip=(('gold',30,48),)),'es_sm':lambda:stik('red',strip=(('white',36,40),('leaf',40,50)),bentuk='kotak',tabur=None),'es_kh':lambda:stik('lime',None,'leaf'),'es_tl':lambda:stik('ungu','lilac'),'es_pl':lambda:stik('red',strip=(('red',0,15),('gold',15,26),('leaf',26,36),('blue',36,50)),bentuk='kotak'),'es_jr':lambda:stik('orange'),'es_ck':lambda:cone('coklat',None,('tan','gold')),'es_cs':lambda:cone('pink','cream',None,'red'),'es_cm':lambda:cone('lime','leaf',None),'es_cc':lambda:cup('coklat','coklat','gold'),'es_cv':lambda:cup('cream','biskuit','blue',None,'coklat'),'es_cd':lambda:cup('gold','durian','leaf'),'es_mc':lambda:mochi('coklat','coklat'),'es_ms':lambda:mochi('pink','red'),'es_md':lambda:mochi('gold','gold'),'es_sw':lambda:lapis3('cream'),'es_tub':tub,
@@ -344,6 +386,8 @@ A={
 'sikat':sikat_,'bola':bola_,'sampo_k':lambda:pump('blue','kucing','orange',False),
 # keliling Yogyakarta
 'jamu':jamu_,'joss':joss_,'ronde':ronde_,'pecel':lambda:piring(pecel_),'jajan':jajan_,'kucnas':kucnas_,'blang':blang_,'wayang':wayang_,'lurik':lurik_,'bukut':bukut_,'kitir':kitir_,'andongm':andongm_,
+# Sabang
+'gurita':lambda:piring(gurita_),'ikanb':lambda:piring(ikanb_),'udangb':lambda:piring(udangb_),'cumi':lambda:piring(cumi_),'kepit':kepit_,'miesab':miesab_,'rujak':rujak_,'kuekac':kuekac_,'kaosab':kaosab_,'gelangk':gelangk_,'magsab':magsab_,'sertif':sertif_,'tiketk':tiketk_,'masks':masks_,'fotol':foto_l,
 }
 if __name__=='__main__':
     K=list(A);W=16;H=-(-len(K)//W);sh=np.zeros((H*64,W*64,4))

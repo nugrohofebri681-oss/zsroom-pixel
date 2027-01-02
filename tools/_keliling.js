@@ -53,12 +53,13 @@ function gambarPetaK(c, P) {
 const bukaK = l => !l[4] || G.hour >= l[4][0] && G.hour < l[4][1];
 async function petaJ(moda) {
   const P = G.jp, K = KOTA_J[KOTA_P[map.id]]; if (!P || !K) return drama('z=Petanya buat nanti, kalau udah sampai.'); G.busy = true; zila.stop(); P.mob ||= T_J().peta[0]; if (withF() && !febri.follow) febri.follow = true; const d = el('div', 'card petaj'), c = el('canvas'), L = el('div', 'daftar'), jauh = l => moda && moda !== 'mobil' && l[5] === 9;
-  c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Peta kota dengan delapan tempat'); d.append(el('h2', '', K.n), el('p', 'uang', `${jamK(G.hour)} · hari ke-${G.hd.hari} · ${Object.keys(P.done).length} dari ${T_J().acara} kegiatan`), c, L); gambarPetaK(c, K.L);
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${K.n}, ${K.L.length} tempat`); d.append(el('h2', '', K.n), el('p', 'uang', `${jamK(G.hour)} · hari ke-${G.hd.hari} · ${Object.keys(P.done).length} dari ${T_J().acara} kegiatan`), c, L); (K.gambar || gambarPetaK)(c, K.L);
   K.L.forEach((l, i) => { const A = Object.entries(ACARA).filter(a => a[1][0] === l[0]), S = A.filter(a => !P.done[a[0]]), di = induk(map.id) === l[0], b = el('button', di ? 'kini' : ''), t = el('span'); t.append(el('b', '', l[1]), el('small', '', di ? 'Kamu di sini' : !bukaK(l) ? `Tutup. Buka jam ${l[4][0]} sampai ${l[4][1]}` : jauh(l) ? 'Kejauhan, harus naik mobil' : S.length ? 'Belum: ' + S.slice(0, 3).map(a => a[1][1]).join(', ') : 'Semua udah. Boleh diulang'), el('em', '', `${A.length - S.length}/${A.length}`)); b.append(el('i', '', i + 1), t); b.disabled = di && map.id === l[0] || !bukaK(l) || jauh(l); b.onclick = () => closeP?.(i); L.append(b); });
   c.onclick = e => { const r = c.getBoundingClientRect(), a = (e.clientX - r.left) / r.width * 300, b = (e.clientY - r.top) / r.height * 420, q = K.L.map((l, i) => [Math.hypot(l[2][0] - a, l[2][1] - 8 - b), i]).sort((a, b) => a[0] - b[0])[0]; if (q[0] < 22) L.children[q[1]].click(); }; d.append(closer('Di sini aja dulu')); const r = await panel(d, 'dim'); G.busy = true; if (!(r >= 0)) return endTalk(); return keJ(K.L[r], moda);
 }
 const HARGA_K = { becak: 30000, andong: 60000 };
 async function keJ(l, moda) {
+  const K0 = KOTA_J[KOTA_P[map.id]]; if (K0.ke) return K0.ke(l, moda);
   const s = tempatK(), dekat = Math.abs((s?.[5] ?? 2) - l[5]) < 2, jauh = l[5] === 9 || s?.[5] === 9, [x, y, d] = l[3]; if (DALAM_K[map.id] === l[0]) return pindahJ(l[0], x, y, d); if (!moda) { const O = [...(dekat ? [['Jalan kaki', 'kaki']] : []), ...(jauh ? [] : [[`Becak · ${rp(HARGA_K.becak)}`, 'becak'], [`Andong · ${rp(HARGA_K.andong)}`, 'andong']]), ['Mobil Febri', 'mobil']], r = await menu(`Ke ${l[1]} naik apa?`, O.map(o => o[0]), 'Ga jadi'); if (r < 0) return endTalk(); moda = O[r][1]; }
   if (moda === 'mobil') return mobilK_(l, jauh); if (moda !== 'kaki') return numpang(moda, l); await hitamkan(1); majuJam(.2); butuh('energi', -2); return pindahJ(l[0], x, y, d);
 }

@@ -10,13 +10,15 @@ Kotanya terinspirasi Lhokseumawe, bukan peta asli. Rumah dan jalan lingkungannya
 - **Masuk bangunan:** rumah dan kamar mandi, rumah Buk Ros, meunasah, minimarket, D'Mentai, Mixue, studio, butik, laundry, apotek, fotokopi, toko kue, bengkel, kampus, perpustakaan, gedung seminar, dan Islamic Center.
 - **Barang:** beli, bawa di tas, pakai, makan, masak, kasih ke orang, atau simpan di kulkas, lemari dapur, dan kamar.
 - **Keseharian:** masak dan makan, mandi, tidur sampai besok pagi, ganti baju, kuliah, skripsi, kerja di D'Mentai, merawat Oyen, naik motor. Lapar, ngantuk, dan mood cuma memengaruhi celetukan, ga ada kalah.
-- **Perjalanan jauh:** buka HP, pilih tujuan, ditelpon Febri, beresin koper, pamit, lalu berangkat lewat Bandara Malikussaleh. Terbang ke Bandara Juanda (Surabaya) atau YIA (Yogyakarta), atau gantian menjemput Febri di Malikussaleh. Sabang, Bromo, dan Bali sudah ada di HP, petanya belum.
+- **Perjalanan jauh:** buka HP, pilih tujuan, ditelpon Febri, beresin koper, pamit, lalu berangkat lewat Bandara Malikussaleh. Terbang ke Bandara Juanda (Surabaya) atau YIA (Yogyakarta), atau gantian menjemput Febri di Malikussaleh. Ke Sabang, Zila lewat darat dan Febri terbang, lalu ketemu di Bandara Sultan Iskandar Muda dan menyeberang bareng. Bromo dan Bali sudah ada di HP, petanya belum.
 - **Yogyakarta:** Malioboro, Tugu, Pasar Beringharjo, Taman Sari, angkringan, Alun-Alun Kidul, Parangtritis, dan hotel yang bisa ditinggali. Pindah tempat lewat Peta Jogja: mobil, andong, becak, atau jalan kaki kalau dekat.
   Bisa coba dan beli batik, cari oleh-oleh, makan gudeg, minum kopi joss, gowes mobil lampu, main masangin, naik kuda, nunggu sunset, dan menginap.
+- **Sabang:** Pelabuhan Ulee Lheue, dek feri, Balohan, jalan puncak dan hutan, Iboih, Pulau Rubiah, taman laut, Tugu Kilometer Nol, Sumur Tiga, bungalow di atas air, dan restoran seafood.
+  Beli tiket dan naik feri, sewa motor, naik perahu, berenang, snorkeling, kumpulin 10 Kartu Laut, bikin istana pasir, piknik, makan seafood, nunggu sunset di Km 0, dan bangun pagi buat sunrise. Pulangnya gantian: Zila yang mengantar Febri ke bandara.
 - **Album perjalanan:** kegiatan di tiap kota tersimpan dengan foto, tempat, hari, dan jam di dalam game.
 - **Zila dan Febri:** jalan bersebelahan, ngobrol sesuai tempat dan kejadian hari itu, saling kasih kado, kegiatan berdua, dan album kenangan yang terisi dari kejadian di game.
 
-- **Foto dan momen penting:** waktu jalan-jalan berdua di Jogja, hasil fotonya terbuka sebagai ilustrasi detail dalam bingkai polaroid, lalu balik ke pixel art. Ilustrasinya ikut masuk album dan bisa dibuka besar.
+- **Foto dan momen penting:** waktu jalan-jalan berdua di Jogja dan Sabang, hasil fotonya terbuka sebagai ilustrasi detail dalam bingkai polaroid, lalu balik ke pixel art. Ilustrasinya ikut masuk album dan bisa dibuka besar.
 
 Simpanan game dan foto album ada di browser masing-masing, tidak dikirim ke mana-mana.
 
@@ -39,6 +41,7 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
   `_perjalanan.js` = mesin perjalanan (kota, bandara, rute, tujuan, telepon, koper, pertemuan, pulang), `_film.js` = pemutar animasi mobil, jeep, pesawat, kereta, kapal, dan peta rute.
   `_bandara.js` dan `_terminal.js` = isi bandara, `_jogja.js` = isi tiap tempat di Yogyakarta.
   `_keliling.js` = dalam kota: peta, kendaraan, hotel, daftar kegiatan, album perjalanan.
+  `_laut.js` = feri, perahu, berenang, bawah laut, motor sewaan, kegiatan pantai, dan ganti baju. Dipakai bersama oleh semua tujuan. `_sabang.js` = isi tiap tempat di Sabang.
   `_foto.js` = ilustrasi momen: tabel `CG` (gambar, jam yang cocok, tempat, kenangan), polaroid, pilihan gaya.
 - `tools/*.py` : pelukis peta, orang, dan barang.
   `produk.py` = gambar semua barang di katalog.
@@ -52,6 +55,9 @@ HP, telepon, koper, film, dan pertemuan dipakai bersama oleh semua tujuan. Yang 
 2. Percakapan ajakannya di kolom `ajak` pada entri itu. Salam, mood, dan penutup telepon diambil dari `KATA_J`, dipakai bersama.
 3. Peta kotanya (`bandaluar.py` bisa jadi contoh), daftarkan di `_bandara.js`, lalu isi tempatnya seperti `_jogja.js`.
 4. Supaya ada peta kota dan album: petanya di `KOTA_P`, tempat parkirnya di `PARKIR_J`, letaknya di `KOTA_J`, dan kegiatannya di `ACARA` (`_keliling.js`).
+
+5. Kalau ada lautnya, tambah baris di tabel `_laut.js`: `GARIS` (bentuk garis pantai), `RENANG` (area berenang dan isinya), `KAPAL` (feri), `PERAHU` (perahu kecil), `WARGA_L` (ikan di bawah laut). Penyeberangan disambungkan lewat `laut` di entri `TUJUAN`.
+6. Peta kota sendiri dan cara pindah tempatnya: isi `gambar` dan `ke` di `KOTA_J`.
 
 Siapa menjemput siapa, bandara mana, dan naik apa dihitung `rencana()` dari posisi Zila dan Febri. `node rute.js` mencetak hasilnya untuk semua tujuan.
 
@@ -85,6 +91,8 @@ Mode layar: `desk`, `port`, `land`.
 Perjalanan: `terbang.js` (satu perjalanan utuh), `fase.js` (tutup dan buka lagi di tiap tahap), `rute.js` (titik temu), `capai.js` (semua tempat bisa dicapai), `duo.js` (tiap benda, berdua atau sendiri), `LIBUR=0-11 node terbang.js ...` (liburan di Jogja), `albumj.js` (foto album), `kai.js` (kereta dan jalan kaki antartempat), `hotelp.js` (pulang dari hotel).
 
 Ilustrasi: `cg.js` (kegiatan mana membuka gambar apa, berdua, sendiri, atau Febri lagi nunggu), `cgputus.js` (jaringan putus dan album lama), `esc.js`.
+
+Sabang: `LIBUR=0-50 node terbang.js desk sabang Mobil 0 0` (semua kegiatan), `potong.sh` (dipecah jadi beberapa bagian), `adegs.js` (potret adegan), `warung.js` (semua barang jualan punya data).
 
 ## Kredit
 
