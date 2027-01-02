@@ -63,7 +63,7 @@ Siapa menjemput siapa, bandara mana, dan naik apa dihitung `rencana()` dari posi
 
 Bandara dan kota di game ini adaptasi, bukan denah asli.
 
-Ilustrasi tujuan baru: taruh `nama.webp` di `site/art/cg/` dan versi kecilnya (420 x 280) di `site/art/cg/t/`, lalu tambah satu baris di `CG` dan sambungkan ke kegiatannya lewat `CG_A` (`_foto.js`). Foto hanya ada kalau mereka berdua. Di luar jam yang cocok, atau kalau gambarnya gagal dimuat, kamera game yang dipakai.
+Ilustrasi tujuan baru: taruh `nama.webp` di `site/art/cg/` dan versi kecilnya (420 x 280) di `site/art/cg/t/`, lalu tambah satu baris di `CG` dan sambungkan ke kegiatannya lewat `CG_A` (`_foto.js`), atau `CG_B` untuk gambar yang muncul setelah membeli sesuatu. Arahan gambar Sabang ada di `acuan/sabang/ARAHAN.md`. Foto hanya ada kalau mereka berdua. Di luar jam yang cocok, atau kalau gambarnya gagal dimuat, kamera game yang dipakai.
 
 ## Membangun ulang
 

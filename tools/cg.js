@@ -27,6 +27,29 @@ const KERJA = {
   puncak: ['hutans', 1146, 130, 10, 's:dek', []],
   ombak: ['tigas', 300, 120, 10, 's:kejar', []],
   kelapa: ['hutans', 1446, 170, 10, 'c:cutwa', ['Makan di sini', 'Minum', 'Beli', 'Pesan', 'Iya', 'Boleh']],
+  terjun: ['hutans', 520, 130, 11, 's:terjun', []],
+  kmnol: ['kmnol', 620, 170, 11, 's:tugu', ['Panggil', 'Foto berdua']],
+  senjas: ['kmnol', 430, 110, 17.4, 's:senja', ['Panggil', 'Tunggu', 'Foto', 'sekarang']],
+  kaca: ['iboih', 1028, 110, 10, 's:kaca', ['Keliling']],
+  perahu: ['iboih', 494, 130, 9, 's:perahu', ['Rubiah', 'Naik', 'Nyeberang', 'Ya']],
+  renang: ['iboih', 1520, -70, 11, 'r:liat', []],
+  istana: ['tigas', 848, 110, 9, 's:istana', ['Padatkan', 'Balik', 'Pasang']],
+  piknik: ['tigas', 1500, 170, 11, 's:sunrise', ['Buka bekal', 'Makan', 'Pisang']],
+  ayun: ['tigas', 1560, 110, 16, 's:ayunan', []],
+  ayunsiang: ['tigas', 1560, 110, 11, 's:ayunan', []],
+  sunrise: ['tigas', 1500, 170, 5.5, 's:sunrise', ['Panggil']],
+  seasiang: ['resto', 243, 100, 12, 's:kasir', ['Ikan kerapu', 'Stop', 'Bakar']],
+  seapetang: ['resto', 243, 100, 18, 's:kasir', ['Ikan kerapu', 'Stop', 'Bakar']],
+  balkonb: ['bungal', 604, 116, 20, 's:kursi', []],
+  feri: ['feri', 180, 150, 9, 's:bangku', []],
+  lumba: ['feri', 400, 150, 9, 'lumba', []],
+  penyu: ['karang', 800, 240, 11, 'diam', []],
+  karang: ['karang', 780, 276, 11, 's:fotob', []],
+  gelang: ['kmnol', 954, 150, 11, 'gelang', ['Gelang kerang', 'Tambah|Masuk|^\\+', 'Bayar']],
+  motor: ['baloh', 1216, 200, 9, 'motor', ['puncak', 'Motor sewaan']],
+  pantai: ['tigas', 1000, 170, 10, 'baju', ['Panggil', 'Foto', 'Rangkul']],
+  pantai2: ['tigas', 1000, 170, 11, 'baju', ['Panggil', 'Foto', 'dua jari']],
+  pantai3: ['tigas', 1000, 170, 16, 'baju', ['Panggil', 'Foto', 'Peluk']],
   huruf: ['tigas', 1000, 170, 10, 's:huruf', ['Panggil', 'Foto', 'Rangkul']]
 };
 (async () => {
@@ -57,9 +80,9 @@ const KERJA = {
   for (const k of pilih === '-' ? Object.keys(KERJA) : pilih.split(',')) {
     const [m, x, y, h, t, mau] = KERJA[k], t0 = Date.now();
     await p.evaluate(([m, x, y, h, c]) => {
-      const Z = __zs; const S_ = ['hutans', 'tigas', 'iboih', 'baloh', 'kmnol'].includes(m); Z.G.jp = { t: S_ ? 'sabang' : 'jogja', arah: 'pergi', f: 'sana', di: S_ ? 'BTJ' : 'YIA', ke: S_ ? 'BTJ' : 'YIA', moda: 'mobil', sama: c !== 'sendiri', koper: ['#maroon'], done: {}, kop: null, hotel: { no: '207' }, mob: 'jogja', hari: 1 };
+      const Z = __zs; const S_ = ['hutans', 'tigas', 'iboih', 'baloh', 'kmnol', 'resto', 'bungal', 'feri', 'karang', 'rubiah'].includes(m); Z.G.jp = { t: S_ ? 'sabang' : 'jogja', arah: 'pergi', f: 'sana', di: S_ ? 'BTJ' : 'YIA', ke: S_ ? 'BTJ' : 'YIA', moda: 'mobil', sama: c !== 'sendiri', koper: ['#maroon'], done: {}, kop: null, hotel: { no: '207' }, mob: 'jogja', hari: 1 };
       Object.assign(Z.febri, { vis: c !== 'sendiri', map: Z.map.id, follow: c !== 'tunggu', plane: undefined, lift: 0, pose: 'idle' }); Object.assign(Z.zila, { plane: undefined, lift: 0, pose: 'idle' });
-      Z.G.hour = Z.G.target = h; window.__cg.length = 0; Z.go(m, x, y, 0);
+      Z.G.hour = Z.G.target = h; window.__cg.length = 0; Z.zila.outfit = 'pink'; Z.febri.baju = null; Z.go(m, x, y, 0);
     }, [m, x, y, h, cara]);
     await p.waitForTimeout(500); await p.waitForFunction(m => __zs.map.id === m && !__zs.G.busy, m, { timeout: 20000 });
     await p.evaluate(([t, mau, c]) => {
@@ -68,7 +91,10 @@ const KERJA = {
       if (c === 'tunggu') Z.G.tunggu = 1; window.__r = null;
       (async () => {
         const [a, id] = t.split(':');
-        if (a === 'foto') Z.fotoBareng(); else if (a === 'pas') Z.pasJ(); else if (a === 'k') Z.capaiJ(id); else if (a === 'c') Z.CHAT[id](); else { const s = Z.SPOT.find(q => q.id === id); if (!s) { window.__r = 'ga ada: ' + Z.SPOT.map(q => q.id); return; } Z.use(s); }
+        if (a === 'foto') Z.fotoBareng(); else if (a === 'pas') Z.pasJ(); else if (a === 'diam') await new Promise(r => { const t = setInterval(() => { if (Z.G.busy) { clearInterval(t); r(); } }, 50); setTimeout(r, 45000); }); else if (a === 'r') Z.RENANG[Z.map.id].spot.find(q => q.id === id).f();
+        else if (a === 'lumba') { Z.G.jp.kapal = { k: 'aneuk', dari: 'ulee', ke: 'baloh', t: Z.KAPAL.aneuk.detik * .5, jalan: 1 }; await new Promise(r => { const t = setInterval(() => { if (Z.G.busy) { clearInterval(t); r(); } }, 50); setTimeout(r, 15000); }); }
+        else if (a === 'gelang') Z.use(Z.SPOT.find(q => q.id === 'oleh')); else if (a === 'motor') { Object.assign(Z.G.jp, { sewa: 1, helm: 1, motor: { map: 'baloh', x: 1216, y: 203 } }); Z.petaJ(); }
+        else if (a === 'baju') { await Z.G.muat(['pantaiz', 'pantaiz_g', 'pantaif', 'pantaif_g']); Z.zila.outfit = 'pantaiz'; F.baju = 'pantaif'; Z.use(Z.SPOT.find(q => q.id === 'huruf')); } else if (a === 'k') Z.capaiJ(id); else if (a === 'c') Z.CHAT[id](); else { const s = Z.SPOT.find(q => q.id === id); if (!s) { window.__r = 'ga ada: ' + Z.SPOT.map(q => q.id); return; } Z.use(s); }
         await new Promise(r => setTimeout(r, 120)); window.__r = await __main(mau, 40000);
       })();
     }, [t, mau, cara]);

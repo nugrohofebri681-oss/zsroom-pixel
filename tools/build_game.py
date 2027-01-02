@@ -8,6 +8,6 @@ rep("if (febri.follow && !febri.moving &&","if (febri.follow && !febri.hold && !
 import re as _r
 assert not _r.search(r'@@W[A-Z]+@@',t)
 open('../site/game.js','w').write(t)
-# the height maps are tiny but there is one for every place: one file for all of them (an artifact holds 512 files at most)
+# the height maps (and the small glow maps) are tiny but there is one for every place: one file for all of them (an artifact holds 512 files at most)
 import glob as _gl,base64 as _b6,json as _js,os as _os
-open('../site/tinggi.js','w').write('window.TINGGI = '+_js.dumps({_os.path.basename(f)[:-5]:_b6.b64encode(open(f,'rb').read()).decode() for f in sorted(_gl.glob('../site/art/*_h.webp'))},indent=0)+';\n')
+open('../site/tinggi.js','w').write('window.TINGGI = '+_js.dumps({_os.path.basename(f)[:-5]:_b6.b64encode(open(f,'rb').read()).decode() for f in sorted(_gl.glob('../site/art/*_[he].webp')) if f.endswith('_h.webp') or _os.path.getsize(f)<14000},indent=0)+';\n')
