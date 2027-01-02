@@ -1,6 +1,6 @@
 # Arahan ilustrasi Bromo
 
-24 ilustrasi untuk game ZsRoom (repo `zsroom-pixel`). Gamenya pixel art; ilustrasi ini muncul di bingkai polaroid waktu ada foto atau momen penting. Buat dengan alat generate/edit gambar, bukan digambar lewat kode.
+30 ilustrasi untuk game ZsRoom (repo `zsroom-pixel`). Gamenya pixel art; ilustrasi ini muncul di bingkai polaroid waktu ada foto atau momen penting. Buat dengan alat generate/edit gambar, bukan digambar lewat kode.
 
 ## Konsep utama
 
@@ -17,7 +17,7 @@ Buka semuanya sebelum mulai, dan pakai sebagai gambar acuan di setiap pembuatan 
 | `site/art/cg/sabang-rangkul.webp`, `site/art/cg/sabang-bench.webp` | Wajah, rambut, proporsi, garis, gaya gambar, pencahayaan | Bajunya dan posenya |
 | `acuan/bromo/baju.png` | Warna dan bentuk baju gunung dari depan, serong, samping, belakang; baris bawah bentuk kira-kira beberapa pose | Kotak-kotak pixel dan bentuk wajahnya |
 | `acuan/sabang/baju.png` baris A | Baju biasa | Kotak-kotak pixel dan bentuk wajahnya |
-| `acuan/bromo/lokasi-1.jpg`, `acuan/bromo/lokasi-2.jpg` | Bentuk gunung, bangunan, jeep, warna, benda di tiap lokasi | Tulisan, kotak-kotak pixel, sudut kamera dari atas |
+| `acuan/bromo/lokasi-1.jpg` sampai `lokasi-3.jpg` | Bentuk gunung, bangunan, jeep, warna, benda di tiap lokasi | Tulisan, kotak-kotak pixel, sudut kamera dari atas |
 
 Kalau teks di bawah berbeda dengan gambar acuan baju, ikuti gambarnya.
 
@@ -51,13 +51,13 @@ Dari Penanjakan, urutannya: **Batok** di depan (kerucut hijau beralur tegak), **
 - Wajah keduanya jelas dan badan tidak terpotong, kecuali disebutkan. Sisakan ruang 8% di tiap tepi.
 - Udara dingin terasa: napas berkabut tipis, pipi dan hidung agak merah.
 - Orang lain hanya figuran kecil di latar, kecuali disebutkan.
-- Tanpa tulisan, logo, watermark, atau bingkai. Papan nama dibuat polos.
+- Tanpa tulisan, logo, watermark, atau bingkai. Papan nama dibuat polos. Pengecualian: huruf besar di gambar 25.
 - Cek jari, tangan, mata, dan jumlah anggota badan. Kalau cacat, buat ulang.
 - WebP kualitas 88-90, sebaiknya di bawah 500 KB, simpan di `hd/bromo/` dengan nama persis seperti di bawah.
 
 ## Aturan repo
 
-- Kerjakan di branch `ilustrasi-bromo`, dibuat dari `main` terbaru.
+- Kerjakan di branch `ilustrasi-baru`, dibuat dari `main` terbaru.
 - Hanya menambah berkas di `hd/bromo/`. Jangan mengubah kode game, isi `site/`, atau berkas yang sudah ada.
 - Commit dan push tiap bagian selesai. Jangan merge ke `main`.
 
@@ -103,9 +103,20 @@ Gambar dekat, tangan mereka berdua terlihat, wajah tidak perlu:
 23. **dekat-rawon.webp** | lengan baju E | Meja kayu warung, dua mangkuk rawon hitam dengan tauge, sambal, telur asin, kerupuk. Satu tangan memindahkan potongan daging ke mangkuk sebelahnya.
 24. **dekat-wedang.webp** | lengan baju E | Dua tangan dari sisi berbeda membungkus satu gelas wedang jahe panas yang sama, uap tebal, latar gunung pagi yang buram.
 
+## Bagian 4: titik foto yang belum punya gambar
+
+Lokasinya ada di `lokasi-3.jpg`.
+
+25. **bromo-huruf.webp** | baju E | Siang di desa, pondok kayu beratap segitiga dan gunung di belakang. Huruf besar warna-warni **CEMORO LAWANG** (ejaan harus persis, boleh sebagian tertutup badan). Zila duduk di atas huruf, siap melompat; Febri di bawah membuka kedua tangan untuk menangkapnya.
+26. **bromo-kaki.webp** | baju E | Pagi di kaki Gunung Bromo, pasir abu-abu, kabut tipis, jeep dan kuda kecil di belakang. Febri **berlutut mengikat tali sepatu bot** Zila; Zila menepuk debu pasir dari kupluk Febri.
+27. **bromo-jeepdepan.webp** | baju E | Sore di desa pegunungan. Zila duduk di kap jeep toska beratap putih, Febri berdiri di depannya dan **mencium punggung tangan** Zila seperti pangeran. Zila menutup pipi dengan tangan satunya.
+28. **bromo-tigagunung.webp** | baju E | Siang cerah di Penanjakan, Bromo, Batok, dan Semeru terlihat utuh. Febri **mengangkat Zila tinggi** di pinggangnya; Zila merentangkan kedua tangan ke atas membentuk puncak segitiga, jadi gunung keempat.
+29. **bromo-kemah.webp** | baju E | Siang di kemah. Keduanya **tengkurap di mulut tenda** toska-oranye, kepala keluar berdampingan, dagu ditopang tangan, kaki Zila terangkat di belakang. Gunung terlihat di samping tenda.
+30. **selfie-gunung.webp** | baju E | Swafoto setengah badan dari lengan Febri yang terulur ke kamera, latar kabut dan pegunungan **buram dan umum**. Kedua pompom kupluk mereka beradu, Zila menarik lipatan kupluk Febri sampai menutupi matanya.
+
 ## Pemeriksaan tiap bagian
 
 1. Buat gambar pertama dulu, bandingkan wajahnya dengan `sabang-rangkul.webp` dan bajunya dengan gambar acuan. Kalau belum cocok, perbaiki sebelum lanjut.
-2. Setelah satu bagian selesai, buat `hd/bromo/contact-sheet-<nomor bagian>.webp`. Di Bagian 3, tambah `hd/bromo/contact-sheet-semua.webp` berisi ke-24 gambar.
+2. Setelah satu bagian selesai, buat `hd/bromo/contact-sheet-<nomor bagian>.webp`. Di Bagian 4, tambah `hd/bromo/contact-sheet-semua.webp` berisi ke-30 gambar.
 3. Periksa satu per satu: keduanya ada, wajah konsisten, baju sesuai kodenya, pose tidak mengulang Jogja dan Sabang, tidak ada tulisan, tangan tidak cacat. Buat ulang yang melenceng.
 4. Laporkan nama, ukuran piksel, dan ukuran berkas tiap gambar.
