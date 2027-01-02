@@ -10,6 +10,8 @@ Kotanya terinspirasi Lhokseumawe, bukan peta asli. Rumah dan jalan lingkungannya
 - **Masuk bangunan:** rumah dan kamar mandi, rumah Buk Ros, meunasah, minimarket, D'Mentai, Mixue, studio, butik, laundry, apotek, fotokopi, toko kue, bengkel, kampus, perpustakaan, gedung seminar, dan Islamic Center.
 - **Barang:** beli, bawa di tas, pakai, makan, masak, kasih ke orang, atau simpan di kulkas, lemari dapur, dan kamar.
 - **Keseharian:** masak dan makan, mandi, tidur sampai besok pagi, ganti baju, kuliah, skripsi, kerja di D'Mentai, merawat Oyen, naik motor. Lapar, ngantuk, dan mood cuma memengaruhi celetukan, ga ada kalah.
+- **Perjalanan jauh:** buka HP, pilih tujuan, ditelpon Febri, beresin koper, pamit, lalu berangkat lewat Bandara Malikussaleh. Terbang ke Bandara Juanda (Surabaya) atau YIA (Yogyakarta), atau gantian menjemput Febri di Malikussaleh. Sabang, Bromo, dan Bali sudah ada di HP, petanya belum.
+- **Yogyakarta:** Tugu, batik, gudeg lesehan, angkringan, gamelan, andong dan becak, main masangin di antara dua beringin, dan penginapan.
 - **Zila dan Febri:** jalan bersebelahan, ngobrol sesuai tempat dan kejadian hari itu, saling kasih kado, kegiatan berdua, dan album kenangan yang terisi dari kejadian di game.
 
 Simpanan game dan foto album ada di browser masing-masing, tidak dikirim ke mana-mana.
@@ -30,9 +32,23 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
   `_belanja.js` = katalog belanja (nama, harga, komentar tiap barang), `_duo.js` = percakapan kalau Febri lagi ada.
   `_lagi.js` = tambahan percakapan tiap benda dan orang (berdua / sendirian), `_ramai.js` = gelembung celetukan dan kegiatan kamar (Oyen, cermin, kasur, rias).
   `_ruang.js` = ruangan dalam bangunan, `_hidup.js` = keseharian (makan, mandi, tidur, simpan barang, Oyen), `_kita.js` = Febri, kado, kegiatan berdua, album.
+  `_perjalanan.js` = mesin perjalanan (kota, bandara, rute, tujuan, telepon, koper, pertemuan, pulang), `_film.js` = pemutar animasi mobil, jeep, pesawat, kereta, kapal, dan peta rute.
+  `_bandara.js` dan `_terminal.js` = isi bandara, `_jogja.js` = isi Yogyakarta.
 - `tools/*.py` : pelukis peta, orang, dan barang.
   `produk.py` = gambar semua barang di katalog.
 - `site/render.js`, `site/talks.js`, `site/pc.js` : diedit langsung.
+
+## Menambah tujuan baru
+
+HP, telepon, koper, film, dan pertemuan dipakai bersama oleh semua tujuan. Yang perlu ditambah cuma:
+
+1. `_perjalanan.js`: kota di `KOTA`, bandara di `BANDARA` (kalau belum ada), sambungan darat atau laut di `LANJUT`, dan satu entri `TUJUAN` dengan `buka: 1`.
+2. Percakapan ajakannya di kolom `ajak` pada entri itu. Salam, mood, dan penutup telepon diambil dari `KATA_J`, dipakai bersama.
+3. Peta kotanya (`bandaluar.py` bisa jadi contoh), daftarkan di `_bandara.js`, lalu isi tempatnya seperti `_jogja.js`.
+
+Siapa menjemput siapa, bandara mana, dan naik apa dihitung `rencana()` dari posisi Zila dan Febri. `node rute.js` mencetak hasilnya untuk semua tujuan.
+
+Bandara dan kota di game ini adaptasi, bukan denah asli.
 
 ## Membangun ulang
 
@@ -56,3 +72,5 @@ bash srv.sh 'node kota.js desk masjid'
 ```
 
 Mode layar: `desk`, `port`, `land`.
+
+Perjalanan: `terbang.js` (satu perjalanan utuh), `fase.js` (tutup dan buka lagi di tiap tahap), `rute.js` (titik temu), `capai.js` (semua tempat bisa dicapai), `duo.js` (tiap benda, berdua atau sendiri).

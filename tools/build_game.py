@@ -1,9 +1,10 @@
 t=open('_game_tpl.js').read();assert t.count('@@EXPLORE@@')==1
-t=t.replace('@@EXPLORE@@\n',open('_explore.js').read()+open('_luar.js').read()+open('_belanja.js').read().replace('@@PRODUK@@',open('_produk.json').read())+open('_kota.js').read()+open('_toko.js').read()+open('_kampus.js').read()+open('_pantai.js').read()+open('_masjid.js').read()+open('_ruang.js').read()+open('_duo.js').read().replace('/*@@LAGI@@*/',open('_lagi.js').read())+open('_ramai.js').read()+open('_hidup.js').read()+open('_kita.js').read()).replace('@@MAPS@@\n',open('_maps.js').read())
-for k in('utama','mart','mentai','mixue','studio','kampus','pantai','semadu','islamic','masjid','kelas','perpus','seminar','mandi','butik','laundry','apotek','fotokopi','kue','bengkel','meunasah','rumahros'): t=t.replace('@@W'+k.upper()+'@@',open('_wall_'+k+'.json').read())
+t=t.replace('@@EXPLORE@@\n',open('_explore.js').read()+open('_luar.js').read()+open('_belanja.js').read().replace('@@PRODUK@@',open('_produk.json').read())+open('_kota.js').read()+open('_toko.js').read()+open('_kampus.js').read()+open('_pantai.js').read()+open('_masjid.js').read()+open('_ruang.js').read()+open('_duo.js').read().replace('/*@@LAGI@@*/',open('_lagi.js').read())+open('_ramai.js').read()+open('_hidup.js').read()+open('_kita.js').read()+open('_film.js').read()+open('_bandara.js').read()+open('_perjalanan.js').read()+open('_terminal.js').read()+open('_jogja.js').read()).replace('@@MAPS@@\n',open('_maps.js').read())
+for k in('utama','mart','mentai','mixue','studio','kampus','pantai','semadu','islamic','masjid','kelas','perpus','seminar','mandi','butik','laundry','apotek','fotokopi','kue','bengkel','meunasah','rumahros','lsw','lswin','lswap','sub','subin','subar','yia','jogja'): t=t.replace('@@W'+k.upper()+'@@',open('_wall_'+k+'.json').read())
 def rep(a,b):
     global t
     assert t.count(a)==1,(t.count(a),a[:60]);t=t.replace(a,b)
 rep("if (febri.follow && !febri.moving &&","if (febri.follow && !febri.hold && !febri.moving &&")
-import re as _r;assert not _r.search(r'@@W[A-Z]+@@',t)
+import re as _r
+assert not _r.search(r'@@W[A-Z]+@@',t)
 open('../site/game.js','w').write(t)

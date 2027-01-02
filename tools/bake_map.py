@@ -2,7 +2,7 @@
 import sys,numpy as np,importlib
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-m=importlib.import_module(sys.argv[1]);g=m.g;n=m.NAME;out=n in('jalan','utama','kampus','pantai','semadu','islamic');zs=1 if out else 2
+m=importlib.import_module(sys.argv[1]);g=m.g;n=m.NAME;out=n in('jalan','utama','kampus','pantai','semadu','islamic','lsw','lswap','sub','jogja');zs=1 if out else 2
 def sv(j): a,k=j;Image.fromarray(a.astype(np.uint8)).save('../site/art/'+k+'.webp',lossless=True,quality=90,method=4,exact=True)
 if out: g.ao(rad=(2,4,8,14),nd=8)
 else: g.ao()

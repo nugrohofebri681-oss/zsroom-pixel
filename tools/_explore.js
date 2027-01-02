@@ -15,6 +15,7 @@ async function chat(t) { for (const [w, x] of t.l) await say(w, x); if (t.ask) {
 async function chats(title, list, extra = []) { for (;;) { const r = await menu(title, [...list.map(t => t.n), ...extra], 'Nanti lagi yaa'); if (r < 0) return -1; if (r >= list.length) return r - list.length; await chat(list[r]); } }
 /* ---- Febri ---- */
 async function call() {
+  if (telponJ()) return telponJalan();
   if (G.ride) { await park(); G.busy = true; }
   if (withF()) { await febriMenu(); return; }
   if (febri.vis) { audio.ring(); await talk([['zila', 'Sayangg.. kamu masih di mana?'], ['febri', `Masih di ${{ ...NAMA_R, kamar: 'kamar kamu', rumah: 'rumah kamu', jalan: 'jalan depan', utama: 'Jalan Utama', mart: 'Indomaret', mentai: "D'Mentai", mixue: 'Mixue', studio: 'Beauty Studio', kampus: 'kampus kamu', kelas: 'ruang kelas', perpus: 'perpustakaan', seminar: 'ruang seminar', pantai: 'Ujong Blang', semadu: 'Pulau Seumadu', islamic: 'Islamic Center', masjid: 'Islamic Center' }[febri.map]}. Tungguu, aku ke situ yaa.`, 'happy']]); febri.pose = 'idle'; await arrive(true); return; }
@@ -35,6 +36,7 @@ async function arrive(again) {
   await talk(again ? [['febri', 'Nahh.. ketemu. Yuk.', 'happy']] : [['febri', 'Sayangg.. aku udah sampe.', 'happy'], ['zila', 'Kok diem. Di telpon banyak kali ngomongnya hahaha'], ['febri', 'Iss.. aku liatin kamu dulu bentar boleh ga wkwk']]); burst((zila.x + febri.x) / 2, zila.y, 10, 1); febri.follow = true; free_();
 }
 async function leave() {
+  if (JAUH(map.id) || G.jp?.sama) return drama(next('lvJ', ['f=Pulang ke mana? Kita kan lagi jalan-jalan.|z+Ngetes aja.|f~Jantungku jangan dites.', 'z=Kamu pulang duluan gih.|f=Ga mau.|z+Bagus. Jawabannya bener.']));
   await talk([['febri', 'Aku pulang dulu yaa sayangg.'], ['zila', 'Hati-hati yaa. Nanti telpon lagi kan?'], ['febri', 'Iyaa sayangg. Kalau udah senggang, kita cerita lagi.', 'happy']]); G.busy = true; febri.follow = false; const k = map.id, s = zila.x > map.W - 420 ? -1 : 1, out = k === 'kamar' ? [545, 44] : k === 'rumah' ? [268, 224] : map.door ? [map.door[0], map.door[1] - 4] : [febri.x + s * 60, 134];
   await febri.go(...out); febri.dir = zila.x < febri.x ? 7 : 1; febri.pose = 'wave'; febri.mood = 'happy'; zila.dir = dirOf(febri.x - zila.x, febri.y - zila.y); await wait(1100); febri.pose = 'idle'; if (map.out) await febri.go(edgeX(s), KAKI[map.id]); else { febri.dir = k === 'kamar' ? 4 : 0; await wait(250); audio.click(); } febri.vis = false; free_();
 }
@@ -102,7 +104,7 @@ async function aktivitas() {
     mentai: [tel, ['Kerja: kasir atau dapur', dimas], ['Pesan dimsum', rani], ['Duduk di meja', 'meja'], [zila.outfit === 'kerja' ? 'Lepas seragam' : 'Pakai seragam', 'staf'], ['Keluar', 'keluar']],
     mixue: [tel, ['Pesan es krim', lia], ['Duduk di meja', 'meja'], ['Foto sama maskot', 'maskot'], ['Keluar', 'keluar']],
     studio: [tel, ['Rias klien', 'klien'], ['Dandan sendiri', 'rias'], ['Belanja kosmetik', 'kosmetik'], ['Coba baju', 'baju'], ['Foto-foto', 'foto'], ['Keluar', 'keluar']],
-    jalan: [tel, ['Ke Jalan Utama', 'kota'], ['Ke Islamic Center', 'islamic'], ['Ke kedai Kak Nisa', nisa], ['Duduk di warkop', 'kursi'], ['Main sama Belang', belang], ['Duduk di bawah mangga', 'mangga'], ['Masuk rumah', 'rumah'], home, tunggu(), ['Regangkan badan', stretch]] }[map.id] || [tel, ...KE_R()]; A.splice(1, 0, ...kita);
+    jalan: [tel, ['Ke Jalan Utama', 'kota'], ['Ke Islamic Center', 'islamic'], ['Ke kedai Kak Nisa', nisa], ['Duduk di warkop', 'kursi'], ['Main sama Belang', belang], ['Duduk di bawah mangga', 'mangga'], ['Masuk rumah', 'rumah'], home, tunggu(), ['Regangkan badan', stretch]] }[map.id] || [tel, ...KE_R()]; A.splice(1, 0, ...kita); if (!suci(map.id) && map.id !== 'mandi') A.splice(G.jp ? 0 : 1, 0, ...hpJ());
   const r = await menu({ kamar: 'Di kamar Zila', rumah: 'Di rumah', jalan: 'Di jalan depan', utama: 'Di Jalan Utama', mart: 'Di Indomaret', mentai: "Di D'Mentai", mixue: 'Di Mixue', studio: 'Di Beauty Studio', kampus: 'Di kampus Unimal', kelas: 'Di ruang kelas', perpus: 'Di perpustakaan', seminar: 'Di ruang seminar', pantai: 'Di Pantai Ujong Blang', semadu: 'Di Pulau Seumadu', islamic: 'Di Islamic Center', masjid: 'Di dalam masjid' }[map.id] || 'Di ' + NAMA_R[map.id], A.map(a => a[0]), 'Nanti aja'); if (r < 0) return free_(); const f = A[r][1]; if (typeof f === 'function') { await f(); return free_(); } G.busy = false; await use(f.kind ? talkTo(f) : f === 'oyen' ? { oyen: true } : spot(f));
 }
 const door = async () => { if (!turn.door) { turn.door = 1; await say('zila', 'Mmm... keluar bentar yuk', 'happy'); box.hidden = true; } await travel('rumah', 282, 24, 0); };

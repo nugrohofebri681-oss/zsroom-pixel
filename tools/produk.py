@@ -266,6 +266,29 @@ def pulpen_(): i=P();[(i.put(rot(lambda x=x:box(x-3.6,8,x+3.6,50,2),g),c,3.5,1.2
 def stiker_(): i=P();i.put(box(8,6,56,60,3),'white',4.5,.6);[M(i,k,x,y,8) for k,x,y in(('kucing',20,19),('hati',43,19),('vanila',20,44),('stroberi',43,44))];i.put(poly([(44,60),(56,48),(56,60)]),'blue',4.3,.8);return i
 def sikat_(): i=P();i.put(rot(lambda:box(27,30,37,63,4),38,32,34),'pink',3.6,1.2);b=rot(lambda:box(17,3,47,30,8),38,32,34);i.put(b,'rose',3.6,1.1,rim=7);[i.put(rot(lambda x=x,y=y:el(x,y,1.4),38,32,34),'white',4.7,.6,False) for x in range(22,46,5) for y in range(9,28,5)];return i
 def bola_(): i=P();b=el(32,34,23,22);i.put(b,'red',3.5,1.3,rim=9);[i.flat(np.abs(el(32+k*9,34+abs(k)*6-6,17+k,22))-.6,'maroon' if k%2 else 'pink',2.4 if k%2 else 4.2,.9,b+1) for k in(-3,-2,-1,0,1,2,3)];i.put(np.minimum(seg(48,49,58,54,1.2),seg(58,54,61,46,1.2)),'red',3.2,.8);i.glow(el(23,23,4,2.4),.5);return i
+def bakpia_():
+    i=kotak('maroon','hati','cream',0);i.put(el(28.5,37,14,13),'cream',4.5,.3);[i.put(el(x,y,6.4,5.2),'gold',3.9,1.2) for x,y in((23,35),(35,35),(29,42))];[i.flat(el(x-1,y-1,2.6,1.6),'oak',3.2,.55) for x,y in((23,35),(35,35),(29,42))];return i
+def batik_():
+    i=P();i.put(box(8,16,56,54,3),'oak',2.6,1.,rim=5);b=box(8,16,56,54,3)+1.6
+    for a in range(4):
+        for c in range(3):
+            x,y=14+a*12,22.5+c*12.4;[i.flat(rot(lambda g=g,x=x,y=y:el(x,y-4,2.1,3.9),g,x,y),'cream',4.1,1,b) for g in(45,135,225,315)];i.flat(el(x,y,1.1),'coklat',1.2,1,b);i.flat(el(x+6,y+6.2,1.),'gold',3.8,1,b)
+    i.put(poly([(8,42),(56,36),(56,54),(8,54)])-1,'coklat',2.5,1.,rim=5);[i.flat(rot(lambda x=x:seg(x-5,46,x+5,46,1.1),-45,x,46),'gold',3.7,1,poly([(8,42),(56,36),(56,54),(8,54)])) for x in range(8,62,8)];i.put(box(28,12,36,57,1),'red',3.2,.9);i.put(np.minimum(el(27,33,5,3),el(37,33,5,3)),'red',3.6,1.);i.put(el(32,33,2.4),'red',4,.8);return i
+def gudeg_():
+    i=P();i.put(el(32,46,28,11),'leaf',2.7,1.1);i.put(np.maximum(el(32,40,27,23),-(yy-36)),'tan',3.4,1.1,rim=8);[i.flat(seg(x,38,x+(32-x)*.3,60,.5),'oak',2.6,.6,np.maximum(el(32,40,26,22),-(yy-37))) for x in range(8,60,6)];i.put(el(32,36,27,10),'tan',4.1,.8);i.put(el(32,35.4,23,7.6),'leaf',3.2,.5,False);i.put(el(23,32,11,7.4),'white',4.5,.9);i.put(el(40,34,12,6),'oak',2.5,1.2);[i.flat(seg(x,31,x+4,37,.7),'coklat',2.2,.8,el(40,34,11.4,5.6)) for x in range(29,51,4)];i.put(el(35,26.6,6.4,5.6),'coklat',3.1,1.3);i.put(el(48,29,4.6,3),'red',3.3,1.);return i
+def wedang_(): i=gelas('maroon','jahe',0,None,False,None,'oak');i.put(np.minimum(seg(24,24,40,20,1.3),el(41,20,3)),'oak',3.,.9);return i
+def rawon_(): i=P();i.put(np.maximum(el(32,34,28,26),-(yy-34)),'white',4.2,1.1,rim=8);i.put(el(32,34,28,10),'white',4.6,.6);i.put(el(32,34.6,24,7.4),'coklat',1.1,.7);[i.put(el(x,y,5,3.4),'oak',2.5,1.2) for x,y in((22,33),(33,36),(41,31))];[i.flat(seg(x,y,x+5,y-2,.7),'lime',4.3,1) for x,y in((16,36),(27,30),(44,37),(36,29))];i.put(np.maximum(el(50,24,6,7.6),xx-50.6),'white',4.6,.8);i.put(np.maximum(el(50,24,3.2,4),xx-50),'orange',3.8,.7,False);i.flat(box(8,48,56,50.4,0),'blue',3,.9,np.maximum(el(32,34,27,25),-(yy-36)));return i
+def charger_():
+    i=P();i.put(box(8,8,32,32,4),'white',4.3,.9);[i.put(seg(x,8,x,2,1.6),'metal',3.6,.8) for x in(15,25)];i.flat(poly([(21,13),(15,21),(20,21),(18,28),(26,19),(21,19)]),'gold',3.6,1)
+    i.put(np.minimum(np.minimum(seg(20,32,20,46,1.6),np.abs(el(32,46,12,9))-1.6),seg(44,46,44,38,1.6)),'rose',3.6,.8);i.put(box(39,22,49,38,2),'rose',3.9,.9);i.put(box(41,15,47,23,1),'metal',4,.8);return i
+def jaket_():
+    i=P();b=np.minimum(box(17,12,47,58,4),np.minimum(poly([(18,13),(4,46),(12,50),(24,28)])-1.5,poly([(46,13),(60,46),(52,50),(40,28)])-1.5));i.put(b,'teal',3.,1.1,rim=7);i.put(np.maximum(el(32,13,12,10),-el(32,18,7,8)),'cream',4,.9);i.flat(seg(32,20,32,58,.7),'gold',4,1);[i.put(box(x,40,x+9,42.4,1),'teal',1.8,.6) for x in(20,35)];i.flat(box(17,54,47,58,1),'teal',1.9,.8,b);M(i,'melati',24,30,4.6);return i
+def kamera_():
+    i=P();i.put(np.abs(el(32,20,26,20))-1.4,'oak',2.8,.8);i.put(box(20,15,40,26,2),'hitam',2.6,1.);i.put(box(6,20,58,54,5),'rose',3.3,1.,rim=6);i.put(box(6,30,58,46,0),'hitam',2.2,.5,False,box(6,20,58,54,5));i.put(el(32,38,14.4),'metal',3.8,1.2);i.put(el(32,38,10.6),'hitam',1.4,.9);i.put(el(32,38,6.4),'blue',2.4,1.2);i.glow(el(29,34.6,2.4),.9);i.put(box(44,23,53,28,1.4),'gold',4.4,.6);i.put(el(14,25,2.6),'red',3.5,.9);return i
+def mukena_():
+    i=P();i.put(box(9,24,55,56,7),'white',4.5,.8,rim=8);[i.put(rot(lambda g=g,y=y:box(12,y,52,y+1.6,.8),g,32,y),'white',2.6,.3,False,box(9,24,55,56,7)+1) for y,g in((34,1),(44,-1))];i.put(np.maximum(el(32,25,17,13),yy-30),'white',4.6,.9);[M(i,'melati',x,49,5) for x in(20,32,44)];i.put(box(28,22,36,57,1),'lilac',3.8,.7);i.put(np.minimum(el(28,27,5,3),el(36,27,5,3)),'lilac',4.1,.9);return i
+def magnet_():
+    i=P();i.put(box(7,10,57,54,4),'gold',3.8,1.);b=box(10,13,54,51,2);i.put(b,'blue',4.6,.5,False);i.put(np.maximum(poly([(8,52),(26,24),(44,52)]),b),'lilac',3.,.8,False);i.put(np.maximum(el(32,58,30,12),b),'leaf',3.3,.8,False);i.put(box(30,40,40,50,1),'white',4.5,.7);i.put(box(31.6,27,38.4,41,1),'white',4.6,.7);i.put(poly([(31,28),(39,28),(35,15)]),'gold',3.9,.8);i.flat(box(33.4,42,36.6,49,1),'maroon',2,1);return i
 A={
 # es krim
 'eskrim':lambda:cone('cream'),'es_vc':lambda:stik('cream','coklat',None,gigit=True),'es_kc':lambda:stik('coklat',None,'tan'),'es_st':lambda:stik('pink',None,'red',gigit=False,bentuk='kotak'),'es_mg':lambda:stik('orange',strip=(('gold',30,48),)),'es_sm':lambda:stik('red',strip=(('white',36,40),('leaf',40,50)),bentuk='kotak',tabur=None),'es_kh':lambda:stik('lime',None,'leaf'),'es_tl':lambda:stik('ungu','lilac'),'es_pl':lambda:stik('red',strip=(('red',0,15),('gold',15,26),('leaf',26,36),('blue',36,50)),bentuk='kotak'),'es_jr':lambda:stik('orange'),'es_ck':lambda:cone('coklat',None,('tan','gold')),'es_cs':lambda:cone('pink','cream',None,'red'),'es_cm':lambda:cone('lime','leaf',None),'es_cc':lambda:cup('coklat','coklat','gold'),'es_cv':lambda:cup('cream','biskuit','blue',None,'coklat'),'es_cd':lambda:cup('gold','durian','leaf'),'es_mc':lambda:mochi('coklat','coklat'),'es_ms':lambda:mochi('pink','red'),'es_md':lambda:mochi('gold','gold'),'es_sw':lambda:lapis3('cream'),'es_tub':tub,
@@ -295,6 +318,7 @@ A={
 'nasgor':lambda:piring(nasgor_),'telurd':lambda:piring(dadar_),'panc':lambda:piring(panc_),'don_r':donr,'mi_r':mirebus,'tehm':lambda:cangkir('oak','melati','rose'),'kopit':lambda:cangkir('coklat','kopi','blue'),'kapas':kapas,
 'pawpaw':pawpaw,'gelangb':gelangb,'kado':lambda:kado_(),'kado_f':lambda:kado_('navy','gold'),'bunga':bunga_,'topi':topi_,'kaos':lambda:kaos_('navy'),'ganci':ganci,
 'vit':lambda:pump('orange','jeruk','white',False),'angin':lambda:botol('leaf','gold','mint','gold'),'madu':lambda:sendok('gold','matahari'),'notes':notes_,'pulpen':pulpen_,'stiker':stiker_,
+'bakpia':bakpia_,'batik':batik_,'gudeg':gudeg_,'wedang':wedang_,'rawon':rawon_,'magnet':magnet_,'charger':charger_,'jaket':jaket_,'kamera':kamera_,'mukena':mukena_,
 'sikat':sikat_,'bola':bola_,'sampo_k':lambda:pump('blue','kucing','orange',False),
 }
 if __name__=='__main__':

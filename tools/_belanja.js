@@ -194,8 +194,17 @@ Object.assign(BARANG, {
     madu: ['Madu sachet', 5000, 'Buat tenggorokan yang kebanyakan cerita.', 'Maniss.. tenggorokanku berterima kasih.', 'Suaranya dijaga. Itu lagu favoritku.']
   }
 });
+/* from out of town: kind of thing first */
+const LUAR_KOTA = {
+  kue: { bakpia: ['Bakpia kacang hijau', 32000, 'Isi sepuluh, masih anget dari loyang.', 'Kulitnya tipis, isinya lembut. Sepuluh itu sedikit yaa.', 'Yang ini buat Mamak. Yang kita makan satunya lagi.'] },
+  makan: { gudeg: ['Gudeg komplit', 24000, 'Nangka muda, telur, krecek pedas.', 'Manis! Nasinya manis, telurnya manis.. aku juga manis.', 'Sambal kreceknya punyaku. Kamu ga kuat.'], rawon: ['Rawon', 28000, 'Kuah hitam, tauge pendek, telur asin.', 'Hitam, tapi enak kali. Kok bisa.', 'Ini rasa rumahku.'] },
+  minum: { wedang: ['Wedang uwuh', 12000, 'Merah, ada daun dan kayunya.', 'Ini minuman apa halaman rumah? ..Tapi anget.', 'Daunnya jangan ikut dimakan.'] },
+  kado: { batik: ['Kain batik kawung', 95000, 'Motifnya irisan buah kawung. Dicanting tangan.', 'Alus kali.. ini ga boleh dipotong, dipandang aja.', 'Motifnya buat orang yang hatinya bersih. Ya kamu.'], magnet: ['Magnet kulkas Jogja', 15000, 'Tugu sama gunung. Kecil.', 'Ditempel di kulkas Mamak, biar Mamak ikut jalan-jalan.', 'Kulkas kamu nanti penuh. Aku bantuin isi.'] }
+};
 Object.assign(BARANG.kucing, { sikat: ['Sikat bulu', 18000, 'Bulunya rontok, hatinya senang.', 'Yen, sini. Salon dibuka.', 'Bulunya bisa jadi satu kucing lagi.'], bola: ['Bola lonceng', 9000, 'Kricing kricing.', 'Kricing! Oyen langsung nengok.', 'Jangan dilempar jam dua pagi yaa.'], sampo_k: ['Sampo kucing', 16000, 'Wangi bedak bayi.', 'Oyen belum tau. Jangan bilang.', 'Semoga kita selamat.'] });
 const JENIS = {}, INFO = {}; for (const c in BARANG) for (const k in BARANG[c]) { const b = INFO[k] = BARANG[c][k]; JENIS[k] = c === 'mixue' ? (['mx_c', 'sundae', 'mx_s', 'mx_m'].includes(k) ? 'es' : 'minum') : ['timun', 'esjr', 'sanger'].includes(k) ? 'minum' : c === 'kantin' || c === 'masak' && !k.startsWith('kopit') && k !== 'tehm' ? 'makan' : c === 'masak' ? 'minum' : c; ITEM[k] = [b[0], b[2]]; }
+for (const c in LUAR_KOTA) for (const k in LUAR_KOTA[c]) { const q = INFO[k] = LUAR_KOTA[c][k]; JENIS[k] = c; ITEM[k] = [q[0], q[2]]; }
+for (const [k, n, t] of [['charger', 'Charger', 'Kabelnya udah dilakban sekali.'], ['jaket', 'Jaket tebal', 'Buat kota yang dinginnya ga sopan.'], ['kamera', 'Kamera', 'Kecil. Isinya nanti kita.'], ['mukena', 'Mukena lipat', 'Muat di saku depan koper.']]) ITEM[k] = [n, t];
 for (const k of ['pisang', 'dimsum', 'mieaceh', 'rujak', 'ikan', 'kacang']) JENIS[k] = 'makan'; JENIS.bandrek = JENIS.kelapa = 'minum';
 
 const SEMUA = [...PRODUK, ...Object.keys(ITEM).filter(k => !PRODUK.includes(k))], ids = c => Object.keys(BARANG[c]), hargaOf = (k, H) => H?.[k] ?? INFO[k][1];

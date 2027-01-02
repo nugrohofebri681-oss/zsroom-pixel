@@ -1,7 +1,7 @@
 # shared street helpers, extracted from street.py; exec this inside a map module that defines g, W, D, F, Hhi, Hlo
 def solid(x0,x1,y0,y1,hi,lo=0):
     if y1<=-20 or x1<=-20: return
-    a=np.s_[max(0,int(y0)+20):int(y1)+20,max(0,int(x0)+20):int(x1)+20];q=Hhi[a]<hi;Hlo[a]=np.where(q,np.where((Hhi[a]>lo)&(lo>0),np.minimum(Hlo[a],lo),lo),Hlo[a]);Hhi[a]=np.maximum(Hhi[a],hi)
+    a=np.s_[max(0,int(y0)+20):max(0,int(y1)+20),max(0,int(x0)+20):int(x1)+20];q=Hhi[a]<hi;Hlo[a]=np.where(q,np.where((Hhi[a]>lo)&(lo>0),np.minimum(Hlo[a],lo),lo),Hlo[a]);Hhi[a]=np.maximum(Hhi[a],hi)
 def blob(x,y,r,ry,hi,lo,seed=0,dens=.35):
     yy,xx=np.mgrid[0:D+40,0:W+40];d=np.hypot((xx-20-x)/r,(yy-20-y)/ry);n=vn(xx*.28,yy*.28,seed+5);q=(d+.55*(vn(xx*.11,yy*.11,seed)-.5)<1)&(n>dens)&(Hhi<hi);Hhi[q]=hi-10*d[q];Hlo[q]=np.where(Hhi[q]>0,lo,lo)
 def grass(X,Y,lx,lv,w,h,w3=None):
@@ -64,7 +64,7 @@ def rooftile(x0,x1,ez,eY,rz,rY,hipl=46,hipr=46,rn='terra',seed=0,ov=0,rows=5.4):
     t=3.2+1.5*np.cos(u*pi)-.9*(f<.20)+.35*(f>.8)-1.0*(np.abs(u)>.44)+(h2(i,row,seed)-.5)*1.1+.5*(vn(x*.03,v*.05,seed+1)-.5)*2-.35*s+.2*(h2(X,V,3)-.5);t=np.where((f<.2)&(np.abs(u)<.3),t-.3,t);r=full(x,rn);mo=(h2(i,row,seed+2)>.985-.10*(vn(x*.05,v*.08,seed+7)>.7));t=t-.9*mo;dk=(vn(x*.03,v*.02,seed+4)-.5)*1.1;t=t-dk*.8*s
     lap=np.minimum(x-L_,R_-x);cap_=(lap<3.2)|(s>1-3.4/(y0-y1));q=np.where(s>1-3.4/(y0-y1),x/4.4,(y0-v)/4.4)%1;t=np.where(cap_,4.1+.9*np.cos((q-.4)*5)-.9*(q<.14)-.5*(lap<.8),t)
     g.obj();g.put(X[m],V[m],Z[m],(u[m]*.5,.55,.8),r[m],t[m])
-    g.obj(2);g.front(x0,x1,ez-4,ez,eY,('white',.2));g.front(x0,x1,ez-5,ez-4,eY-.5,('walnut',-1.5),False);solid(x0,x1,rY,eY,ez+6,ez-4);yy,xx=np.mgrid[0:D+40,0:W+40];sy=np.clip((eY-(yy-20))/(eY-rY),0,1);a=np.s_[0:int(eY)+20,int(x0)+20:int(x1)+20];Hhi[a]=np.maximum(Hhi[a],(ez+(rz-ez)*sy)[a])
+    g.obj(2);g.front(x0,x1,ez-4,ez,eY,('white',.2));g.front(x0,x1,ez-5,ez-4,eY-.5,('walnut',-1.5),False);solid(x0,x1,rY,eY,ez+6,ez-4);yy,xx=np.mgrid[0:D+40,0:W+40];sy=np.clip((eY-(yy-20))/(eY-rY),0,1);a=np.s_[0:max(0,int(eY)+20),int(x0)+20:int(x1)+20];Hhi[a]=np.maximum(Hhi[a],(ez+(rz-ez)*sy)[a])
 def plaster(rn,rn2,zb,d=0.,d2=0.):
     def f(X,V,lx,lv,w,h,w3=None):
         z=V/K;t=d+.35*(vn(X*.03,V*.04,5)-.5)+.25*(h2(X,V,6)-.5);r=full(X,rn);r,t=mix(r,t,z<zb,rn2,d2+.35*(vn(X*.05,V*.05,8)-.5)+.25*(h2(X,V,6)-.5));t=t+np.where(np.abs(z-zb)<.5,-1,0)+np.where((z>zb+.5)&(z<zb+1.5),.7,0);st=(vn(X*.09,0*V,9)>.66)*np.clip(1-(z-8)/14,0,1)*.8;return r,t-st-np.where(z>88,.7*(z-88)/12,0),0
