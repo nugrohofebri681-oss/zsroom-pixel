@@ -76,6 +76,7 @@ python3 bake_map.py ruang butik   # gambar ulang satu ruangan kecil
 python3 people5.py gamis        # gambar ulang satu orang
 python3 barang.py               # ikon tas
 python3 build_game.py           # gabung kode jadi site/game.js
+                                # dan semua art/*_h.webp jadi site/tinggi.js, jalankan lagi tiap habis gambar peta
 ```
 
 ## Tes
