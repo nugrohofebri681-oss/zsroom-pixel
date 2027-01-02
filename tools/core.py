@@ -44,6 +44,7 @@ ramp('orange','4a1a1c','943a24','d8702c','f4a44c','fcd890')
 ramp('sand','5c4038','a07c62','d2ae86','efd6aa','fff0d0')
 ramp('pasir','6c5c60','b6a498','e0d2bc','f6ecda','fffcf2')
 ramp('laut','0c2a54','175e8c','2b9aae','6ccec4','ccf2de')
+ramp('hitam','2e2830','5c5258','8c7e7c','b8a89a','ddcdb6')
 def finish(): return np.array(RC)
 
 def h2(a,b,s=0):

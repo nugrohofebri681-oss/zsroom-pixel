@@ -171,6 +171,11 @@ def fabric(rname,pat=None,d=0,c2='white'):
         if pat=='dot': q=np.hypot(np.mod(a+(np.floor(z/3.4)%2)*1.7,3.4)-1.7,np.mod(z,3.4)-1.7)<.62;r=np.where(q,R(c2),r);t=np.where(q,t+.9,t)
         if pat=='flower': a2=np.mod(a+(np.floor(z/5)%2)*2.5,5)-2.5;z2=np.mod(z,5)-2.5;dd=np.hypot(a2,z2);q=dd<1.1+.45*C(np.arctan2(z2,a2)*5);r=np.where(q,R(c2),r);t=np.where(q,t+.8,t);q=dd<.5;r=np.where(q,R('gold'),r)
         if pat=='knit': t+=.35*S(z*3.1)*1+.25*S(az*26)
+        if pat=='kawung':
+            u=np.mod(a,4.4)-2.2;v=np.mod(z,4.4)-2.2;q=np.zeros(x.shape,bool)
+            for c in(1,-1): p=(u+v*c)/1.414;k=(u-v*c)/1.414;q|=np.hypot((np.abs(p)-1.25)/1.15,k/.62)<1
+            r=np.where(q,R(c2),r);t=np.where(q,t+.7,t)
+        if pat=='parang': q=np.mod(a*.8+z+.9*S(z*1.6-a),4.2);e=q<1.5;r=np.where(e,R(c2),r);t=np.where(e,t+.5,t-.2);e=np.hypot(q-2.9,np.mod(z-a,2.6)-1.3)<.5;r=np.where(e,R('gold'),r);t=np.where(e,t+.8,t)
         if pat=='plaid': q=(np.mod(z,5)<.8)|(np.mod(a,4)<.6);t+=np.where(q,.8,0)
         return r,t
     return m

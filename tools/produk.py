@@ -289,6 +289,28 @@ def mukena_():
     i=P();i.put(box(9,24,55,56,7),'white',4.5,.8,rim=8);[i.put(rot(lambda g=g,y=y:box(12,y,52,y+1.6,.8),g,32,y),'white',2.6,.3,False,box(9,24,55,56,7)+1) for y,g in((34,1),(44,-1))];i.put(np.maximum(el(32,25,17,13),yy-30),'white',4.6,.9);[M(i,'melati',x,49,5) for x in(20,32,44)];i.put(box(28,22,36,57,1),'lilac',3.8,.7);i.put(np.minimum(el(28,27,5,3),el(36,27,5,3)),'lilac',4.1,.9);return i
 def magnet_():
     i=P();i.put(box(7,10,57,54,4),'gold',3.8,1.);b=box(10,13,54,51,2);i.put(b,'blue',4.6,.5,False);i.put(np.maximum(poly([(8,52),(26,24),(44,52)]),b),'lilac',3.,.8,False);i.put(np.maximum(el(32,58,30,12),b),'leaf',3.3,.8,False);i.put(box(30,40,40,50,1),'white',4.5,.7);i.put(box(31.6,27,38.4,41,1),'white',4.6,.7);i.put(poly([(31,28),(39,28),(35,15)]),'gold',3.9,.8);i.flat(box(33.4,42,36.6,49,1),'maroon',2,1);return i
+# --- Yogyakarta, the long way round
+def jamu_(): i=botol('gold','leaf','jahe','oak');return i
+def joss_():
+    i=gelas('hitam',None,0,None,False,None,'oak');b=el(33,24,8,5);i.put(b,'hitam',1.6,1.2);i.flat(el(32,23.4,4.6,2.2),'orange',3.6,1,b);i.flat(el(33,23.2,2.2,1),'gold',4.4,1,b)
+    for x in(24,32,40): i.put(np.abs(xx-x-np.sin(yy*.5+x)*1.8)-.8,'white',4.6,.3,False,box(0,2,64,15,0))
+    return i
+def ronde_(): i=P();i.put(np.maximum(el(32,34,26,26),-(yy-34)),'blue',4.1,1.1,rim=8);i.put(el(32,34,26,9),'white',4.6,.6);i.put(el(32,34.6,22,6.6),'gold',2.6,.7);[i.put(el(x,y,4.6,3.8),c,4.,1.2) for x,y,c in((20,32,'pink'),(31,36,'white'),(42,32,'lime'))];[i.flat(el(x,y,1.3,.8),'oak',3.3,1) for x,y in((26,31),(37,31),(25,38),(39,38))];[i.put(np.abs(xx-x-np.sin(yy*.5+x)*1.8)-.8,'white',4.6,.3,False,box(0,8,64,23,0)) for x in(24,32,40)];return i
+def pecel_(i): i.put(el(32,40,20,8),'leaf',3.,.9);[i.put(rot(lambda x=x,y=y:el(x,y,8,2.6),g,x,y),c,3.6,1.) for x,y,g,c in((22,38,-20,'leaf'),(40,38,18,'lime'),(30,43,4,'leaf'))];[i.flat(rot(lambda x=x,y=y:seg(x-4,y,x+4,y,.8),g,x,y),'white',4.5,1) for x,y,g in((22,42,20),(28,36,-30),(38,42,-14),(43,36,30))];b=el(32,36,13,5.4);i.put(b,'oak',3.,1.3);[i.flat(el(x,y,1.1,.8),'tan',4.2,1) for x,y in((26,35),(31,38),(36,34),(39,37))];i.put(el(50,30,7,8),'tan',4.1,1.)
+def jajan_():
+    i=P();i.put(el(32,46,30,13),'leaf',3.,1.);i.flat(seg(4,46,60,46,.6),'lime',3.8,.8);[i.put(box(x-7,y-6,x+7,y+6,2),c,3.8,1.) for x,y,c in((17,36,'pink'),(33,32,'lime'),(48,37,'cream'))];[i.put(box(x-7,y-1,x+7,y+6,1),'white',4.5,.5) for x,y in((17,36),(33,32))];i.put(el(24,48,8,6),'leaf',3.8,1.2);[i.flat(el(x,y,1.1,.6),'white',4.8,1) for x,y in((20,45),(25,44),(28,47),(22,49))];i.put(el(42,49,8,5.6),'oak',3.,1.2);i.flat(el(41,47,3,1.6),'gold',4,.8);return i
+def kucnas_(): i=P();i.put(poly([(8,50),(32,8),(56,50),(32,60)])-1,'tan',3.7,1.1,rim=8);i.put(poly([(8,50),(32,8),(32,60)])-.5,'tan',4.2,.9,False);i.flat(seg(32,10,32,59,.6),'oak',3.,.8);b=poly([(18,46),(32,22),(46,46),(32,52)]);i.put(b,'white',4.6,.6);[i.flat(el(x,y,1.8,1.),c,3.3,1,b) for x,y,c in((29,38,'red'),(35,41,'red'),(31,44,'orange'),(36,36,'leaf'),(27,43,'red'))];i.put(rot(lambda:seg(20,30,44,30,1.),-58,32,30),'oak',3.8,.8);return i
+def blang_():
+    i=P();b=np.maximum(el(32,40,24,26),yy-50);i.put(b,'coklat',2.6,1.1,rim=9);[i.flat(rot(lambda x=x,y=y,g=g:el(x,y-2.6,1.4,2.6),g,x,y),'gold',3.9,1,b+2) for x in(16,26,36,46) for y in(24,34,44) for g in(45,135,225,315)];i.put(np.maximum(poly([(6,52),(8,42),(32,50),(56,42),(58,52),(32,60)])-1,-99),'maroon',2.6,1.);[i.flat(seg(x,46+abs(32-x)*-.18+4,x+4,50+abs(32-x)*-.18+4,.8),'gold',3.8,1) for x in range(10,54,8)];i.put(el(56,38,6,5),'coklat',3.2,1.2);return i
+def wayang_():
+    i=P();i.put(seg(32,20,32,63,1.5),'oak',3.4,.8);b=np.minimum(np.minimum(poly([(18,50),(26,26),(40,26),(46,50),(32,54)])-1,el(30,19,8,8)),poly([(24,19),(12,23),(25,26)])-.6);i.put(b,'gold',3.3,1.,rim=5);i.put(np.minimum(poly([(26,14),(34,2),(50,6),(40,18)])-1,el(47,9,5)),'maroon',3.1,1.);i.put(seg(40,30,54,42,1.5),'gold',3.4,.8);i.put(seg(54,42,46,54,1.3),'gold',3.4,.8);i.put(seg(24,32,12,42,1.5),'gold',3.4,.8);[i.flat(el(x,y,1.3),'red',3,1,b) for x,y in((29,32),(35,32),(32,38),(27,44),(37,44),(32,48))];i.flat(seg(20,48,45,48,.9),'teal',3.,1,b);i.flat(el(26,19,1.2,.7),'hitam',.6,1);return i
+def lurik_():
+    i=P();i.put(np.maximum(np.abs(el(32,24,13,18))-1.6,yy-26),'oak',3.,.9);b=box(10,22,54,58,4);i.put(b,'maroon',3.1,1.,rim=6)
+    for n,x in enumerate(range(12,54,4)): i.flat(np.abs(xx-x)-(.9 if n%2 else .5),('gold','teal','cream')[n%3],3.9,.9,b+1)
+    i.put(box(26,20,38,28,2),'oak',3.4,.9);i.put(el(32,27,1.6),'gold',4.4,.7);return i
+def bukut_(): i=P();i.put(box(8,10,54,58,2),'oak',2.6,1.);i.put(box(12,12,56,56,1),'tan',4.3,.6);i.put(box(8,8,52,54,2),'teal',2.8,1.,rim=5);i.put(box(8,8,15,54,1),'oak',2.9,.9);i.put(box(20,15,47,30,1),'cream',4.3,.5);teks(i,23,19,20,'oak',2);teks(i,23,24,14,'oak',2.4);i.put(poly([(33,50),(26,42),(33,34),(40,42)])-.5,'gold',3.8,.9);i.put(el(33,42,2.4),'maroon',3,.8);return i
+def kitir_(): i=P();i.put(seg(32,30,36,63,1.6),'oak',3.8,.8);[i.put(rot(lambda:poly([(32,28),(32,4),(48,12)])-1,g,32,28),c,3.7,1.1) for g,c in((0,'rose'),(90,'gold'),(180,'teal'),(270,'lilac'))];i.put(el(32,28,3.6),'white',4.4,.9);return i
+def andongm_(): i=P();[i.put(np.abs(el(x,46,9))-1.5,'gold',3.6,.9) for x in(20,42)];[i.put(seg(x-8,46,x+8,46,.7),'oak',3.4,.6) for x in(20,42)];[i.put(seg(x,38,x,54,.7),'oak',3.4,.6) for x in(20,42)];i.put(box(10,30,52,42,3),'maroon',3.1,1.);i.put(box(12,20,26,32,2),'rose',3.7,1.);i.put(np.maximum(el(30,14,25,10),yy-15),'hitam',2.4,1.1);[i.put(seg(x,14,x,31,1),'gold',3.8,.7) for x in(12,48)];i.put(seg(51,38,62,34,1.2),'oak',3.5,.8);i.put(el(54,24,3),'gold',4.4,.9);return i
 A={
 # es krim
 'eskrim':lambda:cone('cream'),'es_vc':lambda:stik('cream','coklat',None,gigit=True),'es_kc':lambda:stik('coklat',None,'tan'),'es_st':lambda:stik('pink',None,'red',gigit=False,bentuk='kotak'),'es_mg':lambda:stik('orange',strip=(('gold',30,48),)),'es_sm':lambda:stik('red',strip=(('white',36,40),('leaf',40,50)),bentuk='kotak',tabur=None),'es_kh':lambda:stik('lime',None,'leaf'),'es_tl':lambda:stik('ungu','lilac'),'es_pl':lambda:stik('red',strip=(('red',0,15),('gold',15,26),('leaf',26,36),('blue',36,50)),bentuk='kotak'),'es_jr':lambda:stik('orange'),'es_ck':lambda:cone('coklat',None,('tan','gold')),'es_cs':lambda:cone('pink','cream',None,'red'),'es_cm':lambda:cone('lime','leaf',None),'es_cc':lambda:cup('coklat','coklat','gold'),'es_cv':lambda:cup('cream','biskuit','blue',None,'coklat'),'es_cd':lambda:cup('gold','durian','leaf'),'es_mc':lambda:mochi('coklat','coklat'),'es_ms':lambda:mochi('pink','red'),'es_md':lambda:mochi('gold','gold'),'es_sw':lambda:lapis3('cream'),'es_tub':tub,
@@ -320,9 +342,11 @@ A={
 'vit':lambda:pump('orange','jeruk','white',False),'angin':lambda:botol('leaf','gold','mint','gold'),'madu':lambda:sendok('gold','matahari'),'notes':notes_,'pulpen':pulpen_,'stiker':stiker_,
 'bakpia':bakpia_,'batik':batik_,'gudeg':gudeg_,'wedang':wedang_,'rawon':rawon_,'magnet':magnet_,'charger':charger_,'jaket':jaket_,'kamera':kamera_,'mukena':mukena_,
 'sikat':sikat_,'bola':bola_,'sampo_k':lambda:pump('blue','kucing','orange',False),
+# keliling Yogyakarta
+'jamu':jamu_,'joss':joss_,'ronde':ronde_,'pecel':lambda:piring(pecel_),'jajan':jajan_,'kucnas':kucnas_,'blang':blang_,'wayang':wayang_,'lurik':lurik_,'bukut':bukut_,'kitir':kitir_,'andongm':andongm_,
 }
 if __name__=='__main__':
     K=list(A);W=16;H=-(-len(K)//W);sh=np.zeros((H*64,W*64,4))
     for n,k in enumerate(K): i=A[k]();sh[n//W*64:n//W*64+64,n%W*64:n%W*64+64]=np.dstack([np.clip(i.c,0,255),i.a*255])
     im=Image.fromarray(sh.round().astype(np.uint8));im.save('../site/art/produk.webp',lossless=True,exact=True);json.dump(K,open('_produk.json','w'));print(len(K),'barang',im.size,len(np.unique(sh[...,:3].reshape(-1,3).round(),axis=0)),'warna')
-    bg=Image.new('RGBA',im.size,(246,211,196,255));bg.alpha_composite(im);b2=bg.resize((im.width*2,im.height*2),0);b2.crop((0,0,2048,b2.height//2)).save('../out/produk1.png');b2.crop((0,b2.height//2,2048,b2.height)).save('../out/produk2.png')
+    bg=Image.new('RGBA',im.size,(246,211,196,255));bg.alpha_composite(im);b2=bg.resize((im.width*2,im.height*2),0);b2.crop((0,0,2048,b2.height//2)).save('out/produk1.png');b2.crop((0,b2.height//2,2048,b2.height)).save('out/produk2.png')

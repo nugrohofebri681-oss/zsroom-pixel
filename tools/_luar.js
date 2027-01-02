@@ -32,7 +32,7 @@ function traffic(dt) {
   let near_ = 0, pitch = 60; for (let i = CARS.length; i--;) { const c = CARS[i]; c.t += dt; let want = c.top; for (const p of [...ACT.filter(here), ...CARS]) { if (p === c || Math.abs(p.y - c.y) > (p.half ? 8 : 20) || p.half && p.s !== c.s) continue; const gap = (p.x - c.x) * c.s - c.half - (p.half || 8); if (gap > -20 && gap < 80) { want = Math.min(want, gap < 16 ? 0 : gap); if (!p.half && !G.ride && gap < 34 && !(c.horn > 0)) { c.horn = 5; if (G.on) { audio.tone(440, audio.at(), .12, .05, 'square', .1); audio.tone(440, audio.at() + .17, .16, .05, 'square', .1); } } } }
     c.horn -= dt; c.v += clamp(want - c.v, -dt * 130, dt * 46); c.x += c.v * c.s * dt; if (c.x < -120 || c.x > map.W + 120) { CARS.splice(i, 1); continue; } const d = Math.max(0, 1 - Math.abs(c.x - zila.x) / 330); if (d > near_) { near_ = d; pitch = [78, 70, 48, 54, 82][c.k] + c.v * .25; }
     if (G.hour > 17.9 || G.hour < 6.2) { const z = [34, 21, 21, 19, 34][c.k]; for (let j = 0; j < 2; j++) G.parts.push({ x: c.x + c.s * (c.half * .82 + j * 26), y: c.y - z + j * 13, vx: 0, vy: 0, life: .03, t: 0, k: 0, s: j ? 70 : 26, c: j ? [.22, .18, .10, 1] : [1.5, 1.2, .7, 1] }); } }
-  if (G.ride) { near_ = Math.max(near_, zila.moving ? .62 : .34); pitch = zila.moving ? 92 : 58; } audio.engine(G.on ? near_ * near_ : 0, pitch);
+  if (G.ride && !G.kend) { near_ = Math.max(near_, zila.moving ? .62 : .34); pitch = zila.moving ? 92 : 58; } audio.engine(G.on ? near_ * near_ : 0, pitch);
 }
 /* ---------- the bag: kept with the save, the same on every map ---------- */
 const rp = n => 'Rp' + n.toLocaleString('id-ID');

@@ -96,7 +96,7 @@ vec3 sea(vec2 q,vec3 P,vec3 al,float e,vec3 L,float sunlit){ float d=e*2.-1.; d=
  return mix(c,skyH*.80+skyT*.10,smoothstep(.86,1.,far)*.45); }
 #endif
 void main(){ ivec2 f=ivec2(gl_FragCoord.xy); vec4 a=texelFetch(A,f,0), g=texelFetch(Gt,f,0); vec2 q=vec2(gl_FragCoord.x+cam.x, view.y-gl_FragCoord.y+cam.y); ivec2 iq=ivec2(q);
- bool inb=iq.x>=0&&iq.y>=0&&iq.x<size.x&&iq.y<size.y; float isA=g.a; bool kol=inb&&isA<.5&&kolam(iq); vec3 E=inb?texelFetch(roomE,kol?riak(iq):iq,0).rgb:vec3(0.); int gr=int(E.g*255./20.+.5);
+ bool inb=iq.x>=0&&iq.y>=0&&iq.x<size.x&&iq.y<size.y; float isA=g.a; bool kol=inb&&isA<.5&&kolam(iq); vec3 E=inb?texelFetch(roomE,kol?riak(iq):iq,0).rgb:vec3(0.); int gr=isA>.5?0:int(E.g*255./20.+.5); /* whoever stands in front of the sky is not sky */
  vec3 al=lin(a.rgb); float nx=(g.r*2.-1.), nz=(g.g*2.-1.); vec3 N=vec3(nx,sqrt(max(.02,1.-nx*nx-nz*nz)),nz); float z=g.b*zs;
  vec3 P=vec3((q.x-org.x)/2.,(q.y-org.y)/2.+z,z); float bay=float((iq.x&1)*2+((iq.x+iq.y)&1))/4.;
  vec3 L=mix(ambG,ambS,N.z*.5+.5)*(.9+.1*N.y); vec3 P0=P+N*2.2; float sunlit=0.;

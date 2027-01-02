@@ -11,7 +11,9 @@ Kotanya terinspirasi Lhokseumawe, bukan peta asli. Rumah dan jalan lingkungannya
 - **Barang:** beli, bawa di tas, pakai, makan, masak, kasih ke orang, atau simpan di kulkas, lemari dapur, dan kamar.
 - **Keseharian:** masak dan makan, mandi, tidur sampai besok pagi, ganti baju, kuliah, skripsi, kerja di D'Mentai, merawat Oyen, naik motor. Lapar, ngantuk, dan mood cuma memengaruhi celetukan, ga ada kalah.
 - **Perjalanan jauh:** buka HP, pilih tujuan, ditelpon Febri, beresin koper, pamit, lalu berangkat lewat Bandara Malikussaleh. Terbang ke Bandara Juanda (Surabaya) atau YIA (Yogyakarta), atau gantian menjemput Febri di Malikussaleh. Sabang, Bromo, dan Bali sudah ada di HP, petanya belum.
-- **Yogyakarta:** Tugu, batik, gudeg lesehan, angkringan, gamelan, andong dan becak, main masangin di antara dua beringin, dan penginapan.
+- **Yogyakarta:** Malioboro, Tugu, Pasar Beringharjo, Taman Sari, angkringan, Alun-Alun Kidul, Parangtritis, dan hotel yang bisa ditinggali. Pindah tempat lewat Peta Jogja: mobil, andong, becak, atau jalan kaki kalau dekat.
+  Bisa coba dan beli batik, cari oleh-oleh, makan gudeg, minum kopi joss, gowes mobil lampu, main masangin, naik kuda, nunggu sunset, dan menginap.
+- **Album perjalanan:** kegiatan di tiap kota tersimpan dengan foto, tempat, hari, dan jam di dalam game.
 - **Zila dan Febri:** jalan bersebelahan, ngobrol sesuai tempat dan kejadian hari itu, saling kasih kado, kegiatan berdua, dan album kenangan yang terisi dari kejadian di game.
 
 Simpanan game dan foto album ada di browser masing-masing, tidak dikirim ke mana-mana.
@@ -33,7 +35,8 @@ Lalu buka http://localhost:8123 (butuh browser dengan WebGL2).
   `_lagi.js` = tambahan percakapan tiap benda dan orang (berdua / sendirian), `_ramai.js` = gelembung celetukan dan kegiatan kamar (Oyen, cermin, kasur, rias).
   `_ruang.js` = ruangan dalam bangunan, `_hidup.js` = keseharian (makan, mandi, tidur, simpan barang, Oyen), `_kita.js` = Febri, kado, kegiatan berdua, album.
   `_perjalanan.js` = mesin perjalanan (kota, bandara, rute, tujuan, telepon, koper, pertemuan, pulang), `_film.js` = pemutar animasi mobil, jeep, pesawat, kereta, kapal, dan peta rute.
-  `_bandara.js` dan `_terminal.js` = isi bandara, `_jogja.js` = isi Yogyakarta.
+  `_bandara.js` dan `_terminal.js` = isi bandara, `_jogja.js` = isi tiap tempat di Yogyakarta.
+  `_keliling.js` = dalam kota: peta, kendaraan, hotel, daftar kegiatan, album perjalanan.
 - `tools/*.py` : pelukis peta, orang, dan barang.
   `produk.py` = gambar semua barang di katalog.
 - `site/render.js`, `site/talks.js`, `site/pc.js` : diedit langsung.
@@ -45,6 +48,7 @@ HP, telepon, koper, film, dan pertemuan dipakai bersama oleh semua tujuan. Yang 
 1. `_perjalanan.js`: kota di `KOTA`, bandara di `BANDARA` (kalau belum ada), sambungan darat atau laut di `LANJUT`, dan satu entri `TUJUAN` dengan `buka: 1`.
 2. Percakapan ajakannya di kolom `ajak` pada entri itu. Salam, mood, dan penutup telepon diambil dari `KATA_J`, dipakai bersama.
 3. Peta kotanya (`bandaluar.py` bisa jadi contoh), daftarkan di `_bandara.js`, lalu isi tempatnya seperti `_jogja.js`.
+4. Supaya ada peta kota dan album: petanya di `KOTA_P`, tempat parkirnya di `PARKIR_J`, letaknya di `KOTA_J`, dan kegiatannya di `ACARA` (`_keliling.js`).
 
 Siapa menjemput siapa, bandara mana, dan naik apa dihitung `rencana()` dari posisi Zila dan Febri. `node rute.js` mencetak hasilnya untuk semua tujuan.
 
@@ -73,4 +77,8 @@ bash srv.sh 'node kota.js desk masjid'
 
 Mode layar: `desk`, `port`, `land`.
 
-Perjalanan: `terbang.js` (satu perjalanan utuh), `fase.js` (tutup dan buka lagi di tiap tahap), `rute.js` (titik temu), `capai.js` (semua tempat bisa dicapai), `duo.js` (tiap benda, berdua atau sendiri).
+Perjalanan: `terbang.js` (satu perjalanan utuh), `fase.js` (tutup dan buka lagi di tiap tahap), `rute.js` (titik temu), `capai.js` (semua tempat bisa dicapai), `duo.js` (tiap benda, berdua atau sendiri), `LIBUR=0-11 node terbang.js ...` (liburan di Jogja), `albumj.js` (foto album), `kai.js` (kereta dan jalan kaki antartempat), `hotelp.js` (pulang dari hotel).
+
+## Kredit
+
+Tulisan aksara Jawa di papan nama memakai Noto Sans Javanese (SIL Open Font License, lihat `tools/font/OFL.txt`).
